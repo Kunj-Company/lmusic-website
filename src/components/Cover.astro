@@ -1,0 +1,87 @@
+---
+/** A generated cover, drawn the way the app's Cover studio makes pattern covers. */
+interface Props { art: string; accent: string; label?: string; class?: string; }
+const { art, accent, label, class: cls } = Astro.props;
+const ink = '#18181b';
+const paper = '#fafaf9';
+---
+<svg class:list={['cover', cls]} viewBox="0 0 200 200" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} preserveAspectRatio="xMidYMid slice">
+  <rect width="200" height="200" fill={accent} />
+  {art === 'rings' && (
+    <g fill="none" stroke={paper} stroke-width="6">
+      <circle cx="140" cy="130" r="150" opacity=".18" /><circle cx="140" cy="130" r="112" opacity=".3" />
+      <circle cx="140" cy="130" r="76" opacity=".5" /><circle cx="140" cy="130" r="42" opacity=".8" />
+      <circle cx="140" cy="130" r="12" fill={ink} stroke="none" />
+    </g>
+  )}
+  {art === 'bars' && (
+    <g fill={paper}>
+      {[70, 118, 92, 150, 60, 104, 136, 84].map((h, i) => (
+        <rect x={18 + i * 21.5} y={(200 - h) / 2} width="12" height={h} rx="6" opacity={0.35 + (i % 3) * 0.3} />
+      ))}
+      <circle cx="82.5" cy="25" r="9" fill={ink} />
+    </g>
+  )}
+  {art === 'lines' && (
+    <g stroke={paper} stroke-width="10" stroke-linecap="round">
+      <path d="M24 52h110" opacity=".35" /><path d="M24 84h150" opacity=".35" />
+      <path d="M24 116h128" stroke={ink} /><path d="M24 148h96" opacity=".35" /><path d="M24 180h140" opacity=".2" />
+    </g>
+  )}
+  {art === 'grid' && (
+    <g>
+      {Array.from({ length: 16 }, (_, i) => (
+        <rect x={20 + (i % 4) * 42} y={20 + Math.floor(i / 4) * 42} width="34" height="34" rx="8"
+          fill={[5, 10].includes(i) ? ink : paper} opacity={[5, 10].includes(i) ? 1 : 0.18 + ((i * 7) % 5) * 0.14} />
+      ))}
+    </g>
+  )}
+  {art === 'dots' && (
+    <g fill={paper}>
+      {Array.from({ length: 49 }, (_, i) => {
+        const x = i % 7, y = Math.floor(i / 7);
+        const r = 3 + (((x * 3 + y * 5) % 7) / 6) * 8;
+        return <circle cx={22 + x * 26} cy={22 + y * 26} r={r} opacity={0.3 + r / 16} fill={x === 4 && y === 2 ? ink : paper} />;
+      })}
+    </g>
+  )}
+  {art === 'leaf' && (
+    <g>
+      <path d="M100 185V70" stroke={ink} stroke-width="6" stroke-linecap="round" />
+      <path d="M100 120C60 120 38 96 34 62c36-2 62 16 66 58Z" fill={paper} opacity=".85" />
+      <path d="M100 96c38 0 60-22 64-54-34-2-60 14-64 54Z" fill={paper} opacity=".55" />
+      <path d="M100 160c-26 0-42-14-46-36 24-2 42 10 46 36Z" fill={paper} opacity=".4" />
+    </g>
+  )}
+  {art === 'orbit' && (
+    <g fill="none">
+      <circle cx="100" cy="100" r="78" stroke={paper} stroke-width="14" opacity=".28" />
+      <path d="M100 22a78 78 0 0 1 67.5 39" stroke={paper} stroke-width="14" stroke-linecap="round" />
+      <circle cx="100" cy="100" r="40" fill={ink} />
+      <path d="M92 84v32l26-16Z" fill={paper} />
+    </g>
+  )}
+  {art === 'waves' && (
+    <g fill="none" stroke={paper} stroke-width="8" stroke-linecap="round">
+      <path d="M-10 60q26-30 52 0t52 0 52 0 52 0 52 0" opacity=".3" />
+      <path d="M-10 100q26-30 52 0t52 0 52 0 52 0 52 0" opacity=".9" />
+      <path d="M-10 140q26-30 52 0t52 0 52 0 52 0 52 0" opacity=".5" />
+      <circle cx="146" cy="100" r="13" fill={ink} stroke="none" />
+    </g>
+  )}
+  {art === 'stack' && (
+    <g>
+      <rect x="34" y="118" width="132" height="48" rx="12" fill={paper} opacity=".3" />
+      <rect x="34" y="76" width="132" height="48" rx="12" fill={paper} opacity=".55" />
+      <rect x="34" y="34" width="132" height="48" rx="12" fill={paper} />
+      <path d="M58 58h54M58 100h40M58 142h66" stroke={ink} stroke-width="8" stroke-linecap="round" />
+    </g>
+  )}
+  {art === 'spark' && (
+    <g>
+      <path d="M100 18c8 52 30 74 82 82-52 8-74 30-82 82-8-52-30-74-82-82 52-8 74-30 82-82Z" fill={paper} opacity=".9" />
+      <circle cx="100" cy="100" r="16" fill={ink} />
+      <circle cx="164" cy="38" r="8" fill={paper} opacity=".5" /><circle cx="40" cy="162" r="6" fill={paper} opacity=".5" />
+    </g>
+  )}
+</svg>

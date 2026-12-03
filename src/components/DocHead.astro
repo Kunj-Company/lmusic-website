@@ -1,0 +1,28 @@
+---
+import Cover from '@/components/Cover.astro';
+import { longDate, isoDate } from '@/lib/routes';
+interface Props {
+  trail: { name: string; path: string }[];
+  kicker: string;
+  title: string;
+  answer?: string;
+  updated?: Date;
+  art?: string;
+  accent?: string;
+}
+const { trail, kicker, title, answer, updated, art = 'rings', accent = '#C2410C' } = Astro.props;
+---
+<header class="doc-head">
+  <nav aria-label="Breadcrumb">
+    <ol class="crumbs">
+      {trail.map((t, i) => (
+        <li>{i < trail.length - 1 ? <a href={t.path}>{t.name}</a> : <span aria-current="page">{t.name}</span>}</li>
+      ))}
+    </ol>
+  </nav>
+  <div class="doc-title"><Cover art={art} accent={accent} /><p class="kicker">{kicker}</p></div>
+  <h1>{title}</h1>
+  {answer && <p class="answer" id="answer">{answer}</p>}
+  {updated && <p class="meta-line">Last updated <time datetime={isoDate(updated)}>{longDate(updated)}</time></p>}
+  <slot />
+</header>
