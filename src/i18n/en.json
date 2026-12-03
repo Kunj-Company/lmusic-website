@@ -225,7 +225,7 @@
   },
   "press": {
     "icon": "App icon",
-    "iconAlt": "The LMusic app icon: a rounded blue play triangle with a music note inside it",
+    "iconAlt": "The LMusic app icon: a white letter L with an orange dot, on a dark rounded square",
     "iconDownload": "Download the icon (PNG, 512 × 512)",
     "colours": "Colours",
     "colourNames": ["Ink", "Paper", "Ember", "Mint", "Lavender", "Peach"]

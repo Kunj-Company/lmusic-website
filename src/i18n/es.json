@@ -225,7 +225,7 @@
   },
   "press": {
     "icon": "Icono de la app",
-    "iconAlt": "El icono de la app LMusic: un triángulo de reproducción azul y redondeado con una nota musical dentro",
+    "iconAlt": "El icono de la app LMusic: una letra L blanca con un punto naranja sobre un cuadrado oscuro redondeado",
     "iconDownload": "Descargar el icono (PNG, 512 × 512)",
     "colours": "Colores",
     "colourNames": ["Tinta", "Papel", "Brasa", "Menta", "Lavanda", "Durazno"]

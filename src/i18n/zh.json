@@ -225,7 +225,7 @@
   },
   "press": {
     "icon": "应用图标",
-    "iconAlt": "LMusic 应用图标：一个蓝色的圆角播放三角形，里面有一个音符",
+    "iconAlt": "LMusic 应用图标：深色圆角方块上的白色字母 L 和一个橙色圆点",
     "iconDownload": "下载图标（PNG，512 × 512）",
     "colours": "颜色",
     "colourNames": ["墨色", "纸色", "余烬橙", "薄荷", "薰衣草", "蜜桃"]

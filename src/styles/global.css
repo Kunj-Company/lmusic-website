@@ -173,7 +173,8 @@ button {
 .brand img {
   width: 30px;
   height: 30px;
-  border-radius: 9px;
+  border-radius: 7px;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 22%, transparent);
 }
 .nav {
   display: flex;

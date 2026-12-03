@@ -79,6 +79,7 @@ const fontFaces = `
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.png" type="image/png" sizes="48x48" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -113,7 +114,7 @@ const fontFaces = `
     <header class="site-header">
       <div class="wrap">
         <a class="brand" href={L('/')} aria-label={t.nav.home}>
-          <img src="/icon-64.png" alt="" width="30" height="30" />
+          <img src="/icon.svg" alt="" width="30" height="30" />
           LMusic
         </a>
         <nav class="nav" aria-label={t.nav.main}>
@@ -143,7 +144,7 @@ const fontFaces = `
       <div class="wrap">
         <div class="cols">
           <div>
-            <a class="brand" href={L('/')}><img src="/icon-64.png" alt="" width="30" height="30" loading="lazy" />LMusic</a>
+            <a class="brand" href={L('/')}><img src="/icon.svg" alt="" width="30" height="30" loading="lazy" />LMusic</a>
             <p style="margin-top:14px;max-width:34ch">{t.footer.blurb}</p>
           </div>
           <nav aria-label={t.footer.product}>
