@@ -3,8 +3,8 @@ title: Personvern
 seoTitle: 'Personvern i LMusic: hva appen og nettstedet samler'
 description: LMusic har ingen konto, analyse eller reklame. Se nøyaktig når appen går på nett, hvorfor den ber om hver tillatelse, og hva dette nettstedet samler inn.
 kicker: Personvern
-answer: LMusic samler ikke inn noe om deg. Appen har ingen konto, ingen analyse og ingen reklameprogramvare, og biblioteket, lyttehistorikken og innstillingene blir på mobilen din. Dette nettstedet setter ingen informasjonskapsler og kjører ingen sporere.
-updated: 2026-12-03
+answer: "LMusic samler ikke inn noe om deg. Appen har ingen konto, ingen analyse og ingen reklameprogramvare, og biblioteket, lyttehistorikken og innstillingene blir på mobilen din. {{siteSentence}}"
+updated: 2026-12-04
 ---
 
 ## Hva samler appen inn?
@@ -44,13 +44,3 @@ Tillatelsene blir bedt om første gang du bruker funksjonen som trenger dem, og 
 ## Hva står i en feilrapport?
 
 En rapport klargjøres på mobilen din og vises til deg før noe skjer. Passord, tokener, lenkeparametere, e-post- og IP-adresser og mappenavn fjernes. Ingenting sendes automatisk. Du publiserer den selv, med din egen GitHub-konto.
-
-## Hva samler dette nettstedet inn?
-
-Dette nettstedet er et sett med statiske sider. Det setter ingen informasjonskapsler, har ingen analyse- eller reklameskript og laster ingen skrifter eller skript fra tredjeparter. Valget ditt mellom lyst og mørkt lagres i nettleserens lokale lagring og forlater den aldri. Lyddemoen lages i nettleseren din og laster ikke ned noe.
-
-Nettstedet ligger hos Vercel, som fører vanlige serverlogger (IP-adresse, tidspunkt, forespurt side) for å drive og beskytte tjenesten. Nedlastingsknappen lenker til en fil på GitHub, som har sin egen personvernerklæring.
-
-## Hvem spør jeg?
-
-Opprett en sak på [GitHub]({{issuesUrl}}). Fordi koden er offentlig, kan alle sjekke disse påstandene mot [kildekoden]({{repo}}).

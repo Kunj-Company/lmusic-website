@@ -5,7 +5,7 @@ import display from '@fontsource-variable/anybody/files/anybody-latin-wdth-norma
 import text from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
 import displayExt from '@fontsource-variable/anybody/files/anybody-latin-ext-wdth-normal.woff2?url';
 import textExt from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-ext-wght-normal.woff2?url';
-import { site, abs } from '@/data/site';
+import { site, abs, analyticsOn } from '@/data/site';
 import { ui, lp, tx, localeTag, LOCALES, type Locale } from '@/i18n';
 import { activeLocales } from '@/lib/routes';
 import { ogSlugFor } from '@/lib/og';
@@ -185,7 +185,10 @@ const fontFaces = `
         {t.site.appNote && <p class="app-note">{t.site.appNote}</p>}
         <div class="fine">
           <span>{tx(locale, t.footer.copyright)}</span>
-          <span><a href="/rss.xml">{t.footer.rss}</a> · <a href="/sitemap-index.xml">{t.footer.sitemap}</a> · <a href="/llms.txt">llms.txt</a></span>
+          <span>
+            <a href="/rss.xml">{t.footer.rss}</a> · <a href="/sitemap-index.xml">{t.footer.sitemap}</a> · <a href="/llms.txt">llms.txt</a>
+            {analyticsOn && <> · <button type="button" class="linklike" data-consent-open>{t.consent.settings}</button></>}
+          </span>
         </div>
       </div>
     </footer>
@@ -209,8 +212,18 @@ const fontFaces = `
         </button>
       </div>
     </div>
+    {analyticsOn && (
+      <div class="consent" id="consent" role="region" aria-label={t.consent.aria} data-ga={site.analytics.ga4} data-clarity={site.analytics.clarity} data-hosts={site.analytics.hosts.join(',')} hidden>
+        <p>{t.consent.text} <a href={L('/privacy/') + '#website'}>{t.consent.more}</a></p>
+        <div class="consent-actions">
+          <button type="button" class="btn small ghost" data-consent="denied">{t.consent.decline}</button>
+          <button type="button" class="btn small" data-consent="granted">{t.consent.accept}</button>
+        </div>
+      </div>
+    )}
     <script>
       import '@/scripts/site.ts';
+      import '@/scripts/consent.ts';
     </script>
   </body>
 </html>

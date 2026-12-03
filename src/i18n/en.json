@@ -79,7 +79,15 @@
       "curve": "Frequency response curve of the current equalizer settings",
       "band": "{{label}} hertz band, in decibels",
       "presets": "Presets",
-      "presetNames": ["Flat", "Bass boost", "Vocal", "Rock", "Electronic", "Small speakers", "Late night"],
+      "presetNames": [
+        "Flat",
+        "Bass boost",
+        "Vocal",
+        "Rock",
+        "Electronic",
+        "Small speakers",
+        "Late night"
+      ],
       "hear": "Hear it",
       "hint": "Drag a band while the loop plays. These are the app's own preset values."
     },
@@ -102,7 +110,14 @@
       "field": "Field",
       "now": "Now",
       "new": "New",
-      "fields": ["Title", "Artist", "Album", "Album artist", "Year", "Track"],
+      "fields": [
+        "Title",
+        "Artist",
+        "Album",
+        "Album artist",
+        "Year",
+        "Track"
+      ],
       "unknown": "Unknown",
       "empty": "Empty",
       "foot": "Press Autofill. In the app you tick the fields you want before anything is saved."
@@ -114,7 +129,15 @@
       "sub": "listened · 142 plays · 9% skipped",
       "bars": "Sample listening minutes by weekday",
       "minutes": "{{n}} minutes",
-      "days": ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+      "days": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat",
+        "Sun"
+      ],
       "topSong": "Top song",
       "topArtist": "Top artist",
       "streak": "Streak",
@@ -154,7 +177,11 @@
       "file": "LMusic backup",
       "contents": "Playlists · likes · history · lyrics · equalizer · settings",
       "caption": "On a new phone, each song is matched by",
-      "steps": ["File path", "Title and artist", "Album and length"],
+      "steps": [
+        "File path",
+        "Title and artist",
+        "Album and length"
+      ],
       "foot": "So your play counts land on the right songs."
     },
     "widgets": {
@@ -228,7 +255,14 @@
     "iconAlt": "The LMusic app icon: a white letter L with an orange dot, on a dark rounded square",
     "iconDownload": "Download the icon (PNG, 512 × 512)",
     "colours": "Colours",
-    "colourNames": ["Ink", "Paper", "Ember", "Mint", "Lavender", "Peach"]
+    "colourNames": [
+      "Ink",
+      "Paper",
+      "Ember",
+      "Mint",
+      "Lavender",
+      "Peach"
+    ]
   },
   "faq": {
     "byFeature": "Questions about a feature",
@@ -351,5 +385,31 @@
     "more": "More",
     "whatItDoes": "What LMusic does",
     "time": "Time: about {{n}} minutes."
+  },
+  "consent": {
+    "aria": "Cookie choice",
+    "text": "May this site count visits? With your OK, it uses Google Analytics and Microsoft Clarity to see which pages help people. Nothing loads until you choose.",
+    "accept": "Allow",
+    "decline": "No thanks",
+    "more": "Details",
+    "settings": "Cookie settings"
+  },
+  "privacy": {
+    "answerNone": "This website sets no cookies and runs no trackers.",
+    "answerAnalytics": "This website uses analytics only if you allow it.",
+    "siteTitle": "What does this website collect?",
+    "siteNone": [
+      "This site is a set of static pages. It sets no cookies, has no analytics or advertising scripts and loads no third-party fonts or scripts. Your light or dark choice is saved in your browser's local storage and never leaves it. The sound demo is generated in your browser and downloads nothing.",
+      "The site is hosted by Vercel, which keeps standard server logs (IP address, time, page requested) to run and protect the service. The download button links to a file on GitHub, which has its own privacy statement."
+    ],
+    "siteOther": "Everything else stays in your browser. Your light or dark choice and your cookie choice are saved in local storage and never leave it. The sound demo is generated in your browser and downloads nothing.",
+    "siteAnalytics": [
+      "Only what you allow. On your first visit, a notice asks whether this site may use two analytics tools. Until you choose <strong>Allow</strong>, neither tool is loaded and no cookie is set. If your browser sends a Global Privacy Control signal, that counts as <strong>No thanks</strong>.",
+      "<strong>Google Analytics</strong> counts visits: which pages are read, the country and language, the kind of device, where visitors came from, and whether the download button or the sound demo was used. Google keeps this for up to 14 months and does not store IP addresses. See <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google's privacy policy</a>.",
+      "<strong>Microsoft Clarity</strong> records how pages are used, such as clicks, scrolling and replays of visits, so that confusing layouts can be fixed. This site has no forms, so there is nothing typed to record. See <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">Microsoft's privacy statement</a>.",
+      "Neither tool is used for advertising. You can change your choice at any time with <strong>Cookie settings</strong> at the bottom of every page. Choosing <strong>No thanks</strong> stops both tools and deletes their cookies."
+    ],
+    "askTitle": "Who do I ask?",
+    "ask": "Open an issue on <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Because the code is public, anyone can check these statements against the <a href=\"{{repo}}\" rel=\"noopener\">source</a>."
   }
 }

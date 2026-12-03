@@ -79,7 +79,15 @@
       "curve": "Kurva respons frekuensi dari pengaturan equalizer saat ini",
       "band": "Pita {{label}} hertz, dalam desibel",
       "presets": "Preset",
-      "presetNames": ["Datar", "Penguat bass", "Vokal", "Rock", "Elektronik", "Speaker kecil", "Larut malam"],
+      "presetNames": [
+        "Datar",
+        "Penguat bass",
+        "Vokal",
+        "Rock",
+        "Elektronik",
+        "Speaker kecil",
+        "Larut malam"
+      ],
       "hear": "Dengarkan",
       "hint": "Geser satu pita saat loop diputar. Nilainya sama dengan nilai preset di aplikasi."
     },
@@ -102,7 +110,14 @@
       "field": "Kolom",
       "now": "Sekarang",
       "new": "Baru",
-      "fields": ["Judul", "Artis", "Album", "Artis album", "Tahun", "Nomor lagu"],
+      "fields": [
+        "Judul",
+        "Artis",
+        "Album",
+        "Artis album",
+        "Tahun",
+        "Nomor lagu"
+      ],
       "unknown": "Tidak diketahui",
       "empty": "Kosong",
       "foot": "Tekan Isi otomatis. Di aplikasi, Anda mencentang kolom yang diinginkan sebelum ada yang disimpan."
@@ -114,7 +129,15 @@
       "sub": "didengarkan · 142 pemutaran · 9% dilewati",
       "bars": "Contoh menit mendengarkan per hari",
       "minutes": "{{n}} menit",
-      "days": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+      "days": [
+        "Sen",
+        "Sel",
+        "Rab",
+        "Kam",
+        "Jum",
+        "Sab",
+        "Min"
+      ],
       "topSong": "Lagu teratas",
       "topArtist": "Artis teratas",
       "streak": "Streak",
@@ -154,7 +177,11 @@
       "file": "Cadangan LMusic",
       "contents": "Playlist · suka · riwayat · lirik · equalizer · pengaturan",
       "caption": "Di ponsel baru, tiap lagu dicocokkan lewat",
-      "steps": ["Lokasi berkas", "Judul dan artis", "Album dan durasi"],
+      "steps": [
+        "Lokasi berkas",
+        "Judul dan artis",
+        "Album dan durasi"
+      ],
       "foot": "Jadi jumlah pemutaran Anda jatuh ke lagu yang tepat."
     },
     "widgets": {
@@ -228,7 +255,14 @@
     "iconAlt": "Ikon aplikasi LMusic: huruf L putih dengan titik oranye di atas persegi gelap bersudut membulat",
     "iconDownload": "Unduh ikon (PNG, 512 × 512)",
     "colours": "Warna",
-    "colourNames": ["Ink", "Paper", "Ember", "Mint", "Lavender", "Peach"]
+    "colourNames": [
+      "Ink",
+      "Paper",
+      "Ember",
+      "Mint",
+      "Lavender",
+      "Peach"
+    ]
   },
   "faq": {
     "byFeature": "Pertanyaan tentang satu fitur",
@@ -351,5 +385,31 @@
     "more": "Selengkapnya",
     "whatItDoes": "Yang dilakukan LMusic",
     "time": "Waktu: sekitar {{n}} menit."
+  },
+  "consent": {
+    "aria": "Pilihan cookie",
+    "text": "Bolehkah situs ini menghitung kunjungan? Dengan izin Anda, situs ini memakai Google Analytics dan Microsoft Clarity untuk melihat halaman mana yang membantu. Tidak ada yang dimuat sebelum Anda memilih.",
+    "accept": "Izinkan",
+    "decline": "Tidak, terima kasih",
+    "more": "Detail",
+    "settings": "Pengaturan cookie"
+  },
+  "privacy": {
+    "answerNone": "Situs web ini tidak memasang cookie dan tidak menjalankan pelacak.",
+    "answerAnalytics": "Situs web ini hanya memakai analitik jika Anda mengizinkannya.",
+    "siteTitle": "Apa yang dikumpulkan situs web ini?",
+    "siteNone": [
+      "Situs ini adalah kumpulan halaman statis. Situs ini tidak memasang cookie, tidak punya skrip analitik atau iklan, dan tidak memuat font atau skrip pihak ketiga. Pilihan tema terang atau gelap Anda disimpan di penyimpanan lokal browser dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.",
+      "Situs ini di-hosting oleh Vercel, yang menyimpan log server standar (alamat IP, waktu, halaman yang diminta) untuk menjalankan dan melindungi layanannya. Tombol unduh menaut ke berkas di GitHub, yang punya pernyataan privasinya sendiri."
+    ],
+    "siteOther": "Semua hal lain tetap di browser Anda. Pilihan tema terang atau gelap dan pilihan cookie Anda disimpan di penyimpanan lokal dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.",
+    "siteAnalytics": [
+      "Hanya yang Anda izinkan. Saat pertama kali berkunjung, sebuah pemberitahuan menanyakan apakah situs ini boleh memakai dua alat analitik. Sebelum Anda memilih <strong>Izinkan</strong>, tidak ada alat yang dimuat dan tidak ada cookie yang dipasang. Jika browser Anda mengirim sinyal Global Privacy Control, itu dianggap sebagai <strong>Tidak, terima kasih</strong>.",
+      "<strong>Google Analytics</strong> menghitung kunjungan: halaman mana yang dibaca, negara dan bahasa, jenis perangkat, dari mana pengunjung datang, serta apakah tombol unduh atau demo suara dipakai. Google menyimpan data ini hingga 14 bulan dan tidak menyimpan alamat IP. Lihat <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">kebijakan privasi Google</a>.",
+      "<strong>Microsoft Clarity</strong> merekam cara halaman dipakai, seperti klik, gulir, dan rekaman kunjungan, agar tata letak yang membingungkan bisa diperbaiki. Situs ini tidak punya formulir, jadi tidak ada ketikan yang direkam. Lihat <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">pernyataan privasi Microsoft</a>.",
+      "Kedua alat ini tidak dipakai untuk iklan. Anda bisa mengubah pilihan kapan saja lewat <strong>Pengaturan cookie</strong> di bagian bawah setiap halaman. Memilih <strong>Tidak, terima kasih</strong> menghentikan kedua alat dan menghapus cookie-nya."
+    ],
+    "askTitle": "Kepada siapa saya bertanya?",
+    "ask": "Buat issue di <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Karena kodenya terbuka, siapa pun bisa memeriksa pernyataan ini dengan membandingkannya dengan <a href=\"{{repo}}\" rel=\"noopener\">kode sumbernya</a>."
   }
 }

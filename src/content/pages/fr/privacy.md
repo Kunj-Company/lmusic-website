@@ -3,8 +3,8 @@ title: "Confidentialité"
 seoTitle: "Confidentialité de LMusic : données collectées"
 description: "LMusic n'a ni compte, ni analyse, ni publicité. Voyez quand l'application se connecte, pourquoi elle demande chaque autorisation et ce que collecte ce site."
 kicker: "Confidentialité"
-answer: "LMusic ne collecte rien sur vous. L'application n'a ni compte, ni outil d'analyse, ni logiciel publicitaire, et votre bibliothèque, votre historique d'écoute et vos réglages restent sur votre téléphone. Ce site ne dépose aucun cookie et n'utilise aucun traceur."
-updated: 2026-12-03
+answer: "LMusic ne collecte rien sur vous. L'application n'a ni compte, ni outil d'analyse, ni logiciel publicitaire, et votre bibliothèque, votre historique d'écoute et vos réglages restent sur votre téléphone. {{siteSentence}}"
+updated: 2026-12-04
 ---
 
 ## Que collecte l'application ?
@@ -44,13 +44,3 @@ Les autorisations sont demandées la première fois que vous utilisez la fonctio
 ## Que contient un rapport de bug ?
 
 Un rapport est préparé sur votre téléphone et vous est montré avant toute action. Les mots de passe, les jetons, les paramètres de liens, les adresses e-mail et IP et les noms de dossiers sont retirés. Rien n'est envoyé automatiquement. Vous le publiez vous-même, avec votre propre compte GitHub.
-
-## Que collecte ce site ?
-
-Ce site est un ensemble de pages statiques. Il ne dépose aucun cookie, n'a aucun script d'analyse ou de publicité et ne charge aucune police ni aucun script tiers. Votre choix du thème clair ou sombre est enregistré dans le stockage local de votre navigateur et n'en sort jamais. La démo sonore est générée dans votre navigateur et ne télécharge rien.
-
-Le site est hébergé par Vercel, qui conserve des journaux de serveur standards (adresse IP, heure, page demandée) pour faire fonctionner et protéger le service. Le bouton de téléchargement pointe vers un fichier hébergé sur GitHub, qui a sa propre déclaration de confidentialité.
-
-## À qui poser mes questions ?
-
-Ouvrez un ticket sur [GitHub]({{issuesUrl}}). Le code étant public, chacun peut vérifier ces affirmations dans le [code source]({{repo}}).

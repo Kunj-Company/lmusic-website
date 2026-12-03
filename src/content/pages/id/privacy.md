@@ -3,8 +3,8 @@ title: Privasi
 seoTitle: 'Privasi LMusic: data yang dikumpulkan aplikasi'
 description: LMusic tidak punya akun, analitik, atau iklan. Lihat kapan tepatnya aplikasi online, mengapa tiap izin diminta, dan apa yang dikumpulkan situs ini.
 kicker: Privasi
-answer: LMusic tidak mengumpulkan apa pun tentang Anda. Aplikasi ini tidak punya akun, analitik, atau perangkat lunak iklan, dan koleksi, riwayat mendengarkan, serta pengaturan Anda tetap di ponsel. Situs web ini tidak memasang cookie dan tidak menjalankan pelacak.
-updated: 2026-12-03
+answer: "LMusic tidak mengumpulkan apa pun tentang Anda. Aplikasi ini tidak punya akun, analitik, atau perangkat lunak iklan, dan koleksi, riwayat mendengarkan, serta pengaturan Anda tetap di ponsel. {{siteSentence}}"
+updated: 2026-12-04
 ---
 
 ## Apa yang dikumpulkan aplikasi?
@@ -44,13 +44,3 @@ Izin diminta saat Anda pertama kali memakai fitur yang membutuhkannya, dan bagia
 ## Apa isi laporan bug?
 
 Laporan disiapkan di ponsel Anda dan ditunjukkan kepada Anda sebelum apa pun terjadi. Kata sandi, token, parameter tautan, alamat e-mail dan IP, serta nama folder dihapus. Tidak ada yang dikirim secara otomatis. Anda sendiri yang mengirimnya, dengan akun GitHub Anda.
-
-## Apa yang dikumpulkan situs web ini?
-
-Situs ini adalah kumpulan halaman statis. Situs ini tidak memasang cookie, tidak punya skrip analitik atau iklan, dan tidak memuat font atau skrip pihak ketiga. Pilihan tema terang atau gelap Anda disimpan di penyimpanan lokal browser dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.
-
-Situs ini di-hosting oleh Vercel, yang menyimpan log server standar (alamat IP, waktu, halaman yang diminta) untuk menjalankan dan melindungi layanannya. Tombol unduh menaut ke berkas di GitHub, yang punya pernyataan privasinya sendiri.
-
-## Kepada siapa saya bertanya?
-
-Buat issue di [GitHub]({{issuesUrl}}). Karena kodenya terbuka, siapa pun bisa memeriksa pernyataan ini dengan membandingkannya dengan [kode sumbernya]({{repo}}).
