@@ -1,0 +1,38 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import Toc from '@/components/Toc.astro';
+import { getPage, pageInfo, localePaths } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { ui } from '@/i18n';
+import { ogSlugFor } from '@/lib/og';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const t = ui(locale);
+const page = await getPage(locale, 'compare');
+const { Content, headings } = await render(page.entry);
+const info = await pageInfo(locale, '/compare/lmusic-vs-pixelplayer/');
+const trail = [{ name: 'LMusic', path: '/' }, { name: page.data.title, path: info.key }];
+const S = await schemaFor(locale);
+const schema = S.graph(
+  S.webPage({ path: info.key, title: info.title, description: info.description, modified: info.lastmod, speakable: ['#answer'] }),
+  S.article({ path: info.key, title: info.title, description: info.description, published: info.lastmod, modified: info.lastmod, image: `/og/${ogSlugFor(info.key, locale)}.png` }),
+  S.breadcrumbs(trail), S.faqPage(page.data.faqs, info.key),
+);
+---
+<Base locale={locale} pageKey={info.key} title={info.title} description={info.description} schema={schema} md={info.md} accent="#E2603A" ogType="article" modified={info.lastmod}>
+  <article class="doc wrap" style="--accent:#E2603A">
+    <DocHead locale={locale} trail={trail} kicker={page.data.kicker} title={page.data.title} art="grid" accent="#E2603A" updated={info.lastmod} answer={page.data.answer} />
+    <div class="doc-grid">
+      <div class="prose">
+        <Content />
+        <h2 id="faq">{t.doc.questions}</h2>
+        <Faq items={page.data.faqs} open={1} />
+      </div>
+      <aside><Toc locale={locale} headings={headings} extra={[{ slug: 'faq', text: t.doc.questions }]} /></aside>
+    </div>
+  </article>
+</Base>

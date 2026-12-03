@@ -1,0 +1,73 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import Toc from '@/components/Toc.astro';
+import { getFeatures, activeLocales } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { site, apkUrl } from '@/data/site';
+import { ui, lp, tx } from '@/i18n';
+import { ogSlugFor } from '@/lib/og';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const l of activeLocales()) {
+    const features = await getFeatures(l.code);
+    features.forEach((f, i) => out.push({
+      params: { locale: l.code === 'en' ? undefined : l.code, slug: f.slug },
+      props: { locale: l.code, f, prev: features[i - 1], next: features[i + 1] },
+    }));
+  }
+  return out;
+}
+const { locale, f, prev, next } = Astro.props;
+const t = ui(locale);
+const d = f.data;
+const { Content, headings } = await render(f.entry);
+const key = `/features/${f.slug}/`;
+const L = (p: string) => lp(locale, p);
+const pad = (n: number) => String(n).padStart(2, '0');
+const trail = [{ name: 'LMusic', path: '/' }, { name: t.nav.features, path: '/features/' }, { name: d.short, path: key }];
+const faqTitle = tx(locale, t.doc.questionsAbout, { name: d.short });
+const S = await schemaFor(locale);
+const schema = S.graph(
+  S.webPage({ path: key, title: d.title, description: d.description, modified: d.updated, speakable: ['#answer'] }),
+  S.article({ path: key, title: d.title, description: d.description, published: d.published, modified: d.updated, image: `/og/${ogSlugFor(key, locale)}.png` }),
+  S.breadcrumbs(trail),
+  S.faqPage(d.faqs, key),
+);
+---
+<Base locale={locale} pageKey={key} title={d.seoTitle ?? d.title} description={d.description} schema={schema} md={L(`/features/${f.slug}.md`)} accent={d.accent} ogType="article" modified={d.updated}
+  prev={L(prev ? `/features/${prev.slug}/` : '/features/')} next={L(next ? `/features/${next.slug}/` : '/download/')}>
+  <article class="doc wrap" style={`--accent:${d.accent}`}>
+    <DocHead locale={locale} trail={trail} kicker={`${tx(locale, t.doc.track, { n: pad(d.track) })} · ${d.kicker}`} title={d.title} answer={d.answer} updated={d.updated} art={d.art} accent={d.accent}>
+      <dl class="facts">
+        {d.facts.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}
+      </dl>
+    </DocHead>
+    <div class="doc-grid">
+      <div class="prose">
+        <Content />
+        <h2 id="faq">{faqTitle}</h2>
+        <Faq items={d.faqs} open={1} />
+      </div>
+      <aside>
+        <Toc locale={locale} headings={headings} extra={[{ slug: 'faq', text: t.doc.questions }]} />
+        <nav class="side-card" aria-label={t.doc.otherTracks}>
+          <h2>{t.doc.keepListening}</h2>
+          <ul>
+            {prev && <li><a href={L(`/features/${prev.slug}/`)}>← {pad(prev.data.track)} {prev.data.short}</a></li>}
+            {next && <li><a href={L(`/features/${next.slug}/`)}>{pad(next.data.track)} {next.data.short} →</a></li>}
+            <li><a href={L('/features/')}>{t.doc.allFeatures}</a></li>
+          </ul>
+        </nav>
+        <div class="side-card">
+          <h2>{t.doc.getLmusic}</h2>
+          <p style="font-size:.9375rem;color:var(--ink-2);margin-bottom:14px">{tx(locale, t.doc.freeFor)}</p>
+          <a class="btn small" href={apkUrl} data-download>{tx(locale, t.doc.downloadVersion)}</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>

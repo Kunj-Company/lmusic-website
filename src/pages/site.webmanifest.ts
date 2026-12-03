@@ -1,12 +1,13 @@
 import type { APIRoute } from 'astro';
 import { site } from '@/data/site';
+import { getPage } from '@/lib/routes';
 
-export const GET: APIRoute = () =>
+export const GET: APIRoute = async () =>
   new Response(
     JSON.stringify({
       name: site.name,
       short_name: site.name,
-      description: site.description,
+      description: (await getPage('en', 'home')).data.description,
       start_url: '/',
       display: 'browser',
       background_color: '#fafaf9',

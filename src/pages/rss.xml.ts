@@ -5,7 +5,7 @@ import { getChangelog } from '@/lib/routes';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 export const GET: APIRoute = async () => {
-  const releases = await getChangelog();
+  const releases = await getChangelog('en');
   const items = releases
     .map((r) => {
       const url = `${abs('/changelog/')}#v${r.data.version}`;

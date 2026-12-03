@@ -1,0 +1,12 @@
+---
+import { ui, type Locale } from '@/i18n';
+interface Props { locale: Locale; headings: { depth: number; slug: string; text: string }[]; extra?: { slug: string; text: string }[]; }
+const { locale, headings, extra = [] } = Astro.props;
+const items = [...headings.filter((h) => h.depth === 2), ...extra];
+---
+{items.length > 0 && (
+  <nav class="side-card" aria-label={ui(locale).doc.onThisPage}>
+    <h2>{ui(locale).doc.onThisPage}</h2>
+    <ul>{items.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ul>
+  </nav>
+)}

@@ -982,3 +982,68 @@ table.plain th {
   display: block;
   padding: 8px 10px;
 }
+
+/* ---------- languages ---------- */
+.langs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 36px;
+  font-size: 0.875rem;
+}
+.langs span {
+  font-weight: 600;
+  color: var(--ink);
+}
+.langs a[aria-current] {
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: underline;
+}
+.app-note {
+  margin-top: 16px;
+  font-size: 0.8125rem;
+  max-width: 70ch;
+}
+.hero-note + .app-note {
+  margin-top: -12px;
+  color: var(--ink-3);
+}
+
+/* ---------- long words and long labels (translations run longer than English) ---------- */
+h1,
+h2,
+h3,
+p,
+li,
+dd,
+td,
+th {
+  overflow-wrap: break-word;
+}
+.prose code {
+  overflow-wrap: anywhere;
+}
+.btn {
+  max-width: 100%;
+}
+@media (max-width: 520px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    padding-block: 10px;
+    line-height: 1.25;
+  }
+}
+.doc-head {
+  grid-template-columns: minmax(0, 1fr);
+}
+.doc-head h1 {
+  hyphens: auto;
+}
+.crumbs li {
+  min-width: 0;
+}
+.chip {
+  max-width: 100%;
+}

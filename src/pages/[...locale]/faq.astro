@@ -1,0 +1,55 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import { getFeatures, getPage, pageInfo, localePaths } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { ui, lp, tx } from '@/i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const t = ui(locale);
+const page = await getPage(locale, 'faq');
+const { Content } = await render(page.entry);
+const info = await pageInfo(locale, '/faq/');
+const features = await getFeatures(locale);
+const groups = t.faq.groups.map((g, i) => ({ id: `group-${i + 1}`, title: g.title, items: g.items.map((x) => ({ q: x.q, a: tx(locale, x.a) })) }));
+const trail = [{ name: 'LMusic', path: '/' }, { name: t.nav.faq, path: '/faq/' }];
+const S = await schemaFor(locale);
+const schema = S.graph(
+  S.webPage({ path: info.key, title: info.title, description: info.description, modified: info.lastmod, speakable: ['.faq summary h3', '.faq details p'] }),
+  S.faqPage(groups.flatMap((g) => g.items), info.key),
+  S.breadcrumbs(trail),
+);
+---
+<Base locale={locale} pageKey={info.key} title={info.title} description={info.description} schema={schema} md={info.md} accent="#8B7CF6" modified={info.lastmod}>
+  <div class="doc wrap" style="--accent:#8B7CF6">
+    <DocHead locale={locale} trail={trail} kicker={page.data.kicker} title={page.data.title} art="lines" accent="#8B7CF6" updated={info.lastmod} answer={page.data.answer} />
+    <div class="doc-grid">
+      <div class="prose">
+        {groups.map((g, i) => (
+          <>
+            <h2 id={g.id}>{g.title}</h2>
+            <Faq items={g.items} open={i === 0 ? 1 : 0} />
+          </>
+        ))}
+        <h2 id="features">{t.faq.byFeature}</h2>
+        <p>{t.faq.byFeatureIntro}</p>
+        <ul>
+          {features.map((f) => <li><a href={lp(locale, `/features/${f.slug}/`) + '#faq'}>{f.data.short}</a>: {f.data.faqs[0].q}</li>)}
+        </ul>
+        <Content />
+      </div>
+      <aside>
+        <nav class="side-card" aria-label={t.doc.onThisPage}>
+          <h2>{t.doc.onThisPage}</h2>
+          <ul>
+            {groups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+            <li><a href="#features">{t.faq.byFeature}</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</Base>

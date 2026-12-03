@@ -1,0 +1,41 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import { getChangelog, getPage, pageInfo, localePaths, isoDate } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { ui, tx, longDate } from '@/i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const t = ui(locale);
+const releases = await Promise.all((await getChangelog(locale)).map(async (r) => ({ ...r, Content: (await render(r.entry)).Content })));
+const page = await getPage(locale, 'changelog');
+const info = await pageInfo(locale, '/changelog/');
+const trail = [{ name: 'LMusic', path: '/' }, { name: t.nav.changelog, path: '/changelog/' }];
+const S = await schemaFor(locale);
+const schema = S.graph(S.webPage({ path: info.key, title: info.title, description: info.description, modified: info.lastmod, speakable: ['#answer'] }), S.breadcrumbs(trail));
+---
+<Base locale={locale} pageKey={info.key} title={info.title} description={info.description} schema={schema} md={info.md} accent="#18A37A" modified={info.lastmod}>
+  <div class="doc wrap" style="--accent:#18A37A">
+    <DocHead locale={locale} trail={trail} kicker={page.data.kicker} title={page.data.title} art="dots" accent="#18A37A" updated={info.lastmod}
+      answer={tx(locale, page.data.answer, { releaseCount: releases.length })}>
+      <p class="meta-line" set:html={t.changelog.rss} />
+    </DocHead>
+    <div style="margin-top:40px">
+      {releases.map((r) => (
+        <section class="release" id={`v${r.data.version}`} data-track data-track-title={tx(locale, t.changelog.version, { v: r.data.version })}>
+          <div class="release-meta">
+            <b>{r.data.version}</b>
+            <time datetime={isoDate(r.data.date)}>{longDate(r.data.date, locale)}</time>
+          </div>
+          <div class="prose">
+            <h2>{r.data.title}</h2>
+            <p>{r.data.summary}</p>
+            <r.Content />
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

@@ -1,0 +1,355 @@
+{
+  "site": {
+    "tagline": "Musikkspilleren som spiller din musikk først.",
+    "ogAlt": "{{title}}. LMusic, en musikkspiller for Android og Wear OS.",
+    "ogFooter": "Gratis musikkspiller for Android og Wear OS",
+    "appNote": "Deler av LMusic-appen er oversatt til norsk. Resten av skjermene vises på engelsk."
+  },
+  "nav": {
+    "features": "Funksjoner",
+    "guides": "Veiledninger",
+    "changelog": "Endringslogg",
+    "faq": "Spørsmål",
+    "download": "Last ned",
+    "about": "Om",
+    "menu": "Meny",
+    "main": "Hovedmeny",
+    "skip": "Hopp til innholdet",
+    "theme": "Bytt mellom lyst og mørkt",
+    "home": "LMusic, forsiden",
+    "breadcrumb": "Brødsmulesti",
+    "language": "Språk"
+  },
+  "footer": {
+    "blurb": "Musikkspilleren som spiller din musikk først. Gratis og åpen kildekode, for Android 13+ og Wear OS.",
+    "product": "Produkt",
+    "help": "Hjelp",
+    "project": "Prosjekt",
+    "compare": "LMusic vs PixelPlayer",
+    "howToInstall": "Slik installerer du",
+    "report": "Meld fra om et problem",
+    "press": "Pressemateriell",
+    "privacy": "Personvern",
+    "source": "Kildekode",
+    "copyright": "© 2026 {{author}}. LMusic er utgitt under MIT-lisensen.",
+    "rss": "RSS",
+    "sitemap": "Nettstedskart"
+  },
+  "player": {
+    "region": "Sidens spiller",
+    "play": "Spill en kort lofi-loop som lages i nettleseren din",
+    "prev": "Forrige del",
+    "next": "Neste del"
+  },
+  "home": {
+    "downloadApk": "Last ned APK",
+    "seeTracklist": "Se sporlisten",
+    "note": "Versjon {{version}} · {{apkMb}} MB · utgitt {{versionDate}}",
+    "howToInstall": "slik installerer du",
+    "facts": {
+      "price": "Pris",
+      "priceValue": "Gratis, uten reklame",
+      "licence": "Lisens",
+      "licenceValue": "MIT, åpen kildekode",
+      "phone": "Mobil",
+      "watch": "Klokke"
+    },
+    "phone": {
+      "aria": "En tegning av LMusics «spilles nå»-skjerm. Den følger delen du leser.",
+      "nowPlaying": "Spilles nå",
+      "track": "spor {{n}}",
+      "hint": "Trykk på play. Loopen lages i nettleseren din, slik LMusics lofi-rom lager musikk på mobilen."
+    },
+    "tracklist": {
+      "title": "Ti spor. Én spiller.",
+      "intro": "Denne siden er bygd opp som et album. Hvert spor er én ting LMusic gjør. Rull for å spole, eller velg et spor.",
+      "readingTime": "Lesetid for hele siden"
+    },
+    "linerNotes": "Omslagsnotater: {{name}}",
+    "library": {
+      "airplane": "Flymodus på",
+      "stillPlaying": "Spiller fortsatt",
+      "foot": "Oppdiktede sanger, tegnet for denne siden. Her kommer ditt eget bibliotek."
+    },
+    "eq": {
+      "caption": "Grafisk · 10 bånd",
+      "undo": "Angre",
+      "compare": "Hold for å sammenligne",
+      "compareTitle": "Hold for å høre lyden uten equalizeren",
+      "curve": "Frekvensresponskurve for equalizer-innstillingene akkurat nå",
+      "band": "Båndet på {{label}} hertz, i desibel",
+      "presets": "Forhåndsinnstillinger",
+      "presetNames": ["Flat", "Mer bass", "Vokal", "Rock", "Elektronisk", "Små høyttalere", "Sent på kvelden"],
+      "hear": "Hør det",
+      "hint": "Dra i et bånd mens loopen spiller. Dette er appens egne forhåndsinnstillinger."
+    },
+    "lyrics": {
+      "synced": "Synkronisert",
+      "caption": "Følger loopen når den spiller",
+      "lines": [
+        "Flymodus på, og sangen spiller ennå",
+        "Hver fil ligger der jeg la den",
+        "Tretti sekunder, så teller den",
+        "Litt varmere bass på toget",
+        "Omslaget låner rommet sin farge",
+        "Ett klikk på rammen, én sang videre",
+        "Ingenting her ringer hjem",
+        "Trykk på play, den er din"
+      ]
+    },
+    "tags": {
+      "autofill": "Fyll ut automatisk",
+      "field": "Felt",
+      "now": "Nå",
+      "new": "Nytt",
+      "fields": ["Tittel", "Artist", "Album", "Albumartist", "År", "Spor"],
+      "unknown": "Ukjent",
+      "empty": "Tomt",
+      "foot": "Trykk på Fyll ut automatisk. I appen krysser du av for feltene du vil ha før noe lagres."
+    },
+    "stats": {
+      "thisWeek": "Denne uken",
+      "sample": "Eksempeldata",
+      "total": "{{h}} t {{m}} min",
+      "sub": "lyttet · 142 avspillinger · 9 % hoppet over",
+      "bars": "Eksempel på lytteminutter per ukedag",
+      "minutes": "{{n}} minutter",
+      "days": ["man", "tir", "ons", "tor", "fre", "lør", "søn"],
+      "topSong": "Mest spilte sang",
+      "topArtist": "Mest spilte artist",
+      "streak": "Dager på rad",
+      "streakValue": "12 dager"
+    },
+    "spaces": {
+      "pill": "Lofi-rom",
+      "caption": "Lages i nettleseren din",
+      "lead": "Bygg loopen lag for lag.",
+      "layers": "Lagene i lofi-loopen",
+      "drums": "Trommer",
+      "melody": "Melodi",
+      "crackle": "Knitring",
+      "rain": "Regn",
+      "play": "Spill loopen",
+      "hint": "Generatoren i appen har også stemning, tempo, toneart, swing, båndsvaiing og varme."
+    },
+    "watch": {
+      "aria": "En tegning av klokkeappen. Bruk piltastene eller knappene for å dreie rammen.",
+      "click": "Klikk",
+      "back": "Drei rammen ett klikk tilbake",
+      "forward": "Drei rammen ett klikk fram",
+      "foot": "Dra i rammen. Ett klikk flytter én sang, som på klokken."
+    },
+    "stream": {
+      "query": "nattbuss",
+      "where": "Hvor det skal søkes",
+      "library": "Biblioteket ditt",
+      "online": "På nett",
+      "onPhone": "på mobilen din",
+      "onlineTag": "på nett",
+      "station": "Stasjon",
+      "noteOff": "Ingenting har forlatt mobilen. Slå på På nett for å søke videre.",
+      "noteOn": "Nå spør søket også nettkilden du valgte."
+    },
+    "backup": {
+      "file": "LMusic-sikkerhetskopi",
+      "contents": "Spillelister · likte sanger · historikk · sangtekster · equalizer · innstillinger",
+      "caption": "På en ny mobil kobles hver sang etter",
+      "steps": ["Filbane", "Tittel og artist", "Album og lengde"],
+      "foot": "Slik havner avspillingstallene på riktige sanger."
+    },
+    "widgets": {
+      "aria": "En tegning av LMusics widgeter på startskjermen",
+      "thisWeek": "Denne uken",
+      "queue": "Kø",
+      "garden": "Hage",
+      "day": "Dag 30"
+    },
+    "outro": {
+      "kicker": "Spørsmål",
+      "title": "Korte svar",
+      "lede": "Kortversjonen. Det står mer i <a href=\"{{faq}}\">alle spørsmål og svar</a>."
+    },
+    "origin": {
+      "kicker": "Hvor den kommer fra",
+      "title": "Bygd på PixelPlayer, i full åpenhet",
+      "p1": "LMusic tar utgangspunkt i <a href=\"{{compare}}\">PixelPlayer</a>, en Android-spiller med åpen kildekode av theovilardo og bidragsytere, i den siste versjonen med MIT-lisens. LMusic legger til Yuyu-designet, equalizeren, en grundigere taggeditor, statistikk for all tid, Spaces og en klokkeapp som klarer seg på egen hånd.",
+      "p2": "Den lages av <a href=\"{{about}}\">{{author}}</a> og utgis av {{org}}. <a href=\"{{repo}}\" rel=\"noopener\">Kildekoden</a> er offentlig, og hver versjon står i <a href=\"{{changelog}}\">endringsloggen</a>."
+    },
+    "finale": {
+      "title": "Musikken din ligger allerede på mobilen. Trykk på play.",
+      "button": "Last ned LMusic {{version}}",
+      "more": "Krav og sjekksum",
+      "note": "Gratis. Ingen konto. {{minAndroid}} eller nyere."
+    }
+  },
+  "doc": {
+    "updated": "Sist oppdatert",
+    "onThisPage": "På denne siden",
+    "questions": "Spørsmål",
+    "questionsAbout": "{{name}}: spørsmål og svar",
+    "keepListening": "Hør videre",
+    "otherTracks": "Andre spor",
+    "allFeatures": "Alle funksjoner",
+    "getLmusic": "Skaff deg LMusic",
+    "freeFor": "Gratis, for {{minAndroid}} og nyere.",
+    "downloadVersion": "Last ned {{version}}",
+    "track": "Spor {{n}}",
+    "feature": "Funksjon",
+    "guide": "Veiledning",
+    "guideKicker": "Veiledning · ca. {{n}} min",
+    "guideMeta": "{{steps}} steg · ca. {{n}} min",
+    "whatYouNeed": "Dette trenger du",
+    "steps": "Steg",
+    "commonQuestions": "Vanlige spørsmål",
+    "relatedFeatures": "Beslektede funksjoner",
+    "moreGuides": "Flere veiledninger",
+    "readMore": "Les mer"
+  },
+  "download": {
+    "button": "Last ned {{apkName}}",
+    "installGuide": "Installasjonsveiledning",
+    "version": "Versjon",
+    "released": "Utgitt",
+    "size": "Størrelse",
+    "requires": "Krever",
+    "price": "Pris",
+    "free": "Gratis",
+    "licence": "Lisens",
+    "newIn": "Nytt i {{version}}",
+    "newInText": "Meld fra om et problem fra Settings, og en mykere fullskjermspiller. <a href=\"{{changelog}}\">Se endringsloggen</a>.",
+    "faqTitle": "Spørsmål om installering"
+  },
+  "changelog": {
+    "rss": "Følg nye versjoner med <a href=\"/rss.xml\">RSS-feeden</a>.",
+    "version": "Versjon {{v}}"
+  },
+  "press": {
+    "icon": "Appikon",
+    "iconAlt": "Appikonet til LMusic: en avrundet blå avspillingstrekant med en note inni",
+    "iconDownload": "Last ned ikonet (PNG, 512 × 512)",
+    "colours": "Farger",
+    "colourNames": ["Blekk", "Papir", "Ember", "Mynte", "Lavendel", "Fersken"]
+  },
+  "faq": {
+    "byFeature": "Spørsmål om en funksjon",
+    "byFeatureIntro": "Hver funksjonsside slutter med egne spørsmål og svar.",
+    "groups": [
+      {
+        "title": "Det grunnleggende",
+        "items": [
+          {
+            "q": "Hva er LMusic?",
+            "a": "LMusic er en gratis musikkspiller med åpen kildekode for Android 13 og nyere, med en følgeapp for Wear OS. Den spiller lydfilene på mobilen din først. I tillegg har den innebygd equalizer, synkroniserte sangtekster, taggeditor, lyttestatistikk for all tid og valgfri strømming fra nettkilder."
+          },
+          {
+            "q": "Er LMusic gratis?",
+            "a": "Ja. LMusic er gratis å laste ned og bruke, uten reklame, abonnement eller kjøp i appen. Kildekoden er offentlig under MIT-lisensen."
+          },
+          {
+            "q": "Hvem lager LMusic?",
+            "a": "LMusic lages av Abhiram NJ (Twilight Abhi) og utgis av Kunj Company. Den er bygd på PixelPlayer av theovilardo og bidragsytere, med utgangspunkt i den siste versjonen som ble utgitt under MIT-lisensen."
+          },
+          {
+            "q": "Har LMusic åpen kildekode?",
+            "a": "Ja. Hele kildekoden til mobil- og klokkeappen ligger på GitHub under MIT-lisensen. Alle kan lese den, bygge den eller bidra."
+          },
+          {
+            "q": "Hvilke enheter støtter LMusic?",
+            "a": "Mobiler med Android 13 eller nyere, og klokker med Wear OS 2 eller nyere med rund eller firkantet skjerm. Det finnes ingen versjon for iPhone, Windows eller nettleser."
+          }
+        ]
+      },
+      {
+        "title": "Installering og oppdatering",
+        "items": [
+          {
+            "q": "Hvordan installerer jeg LMusic?",
+            "a": "Last ned APK-filen på mobilen, åpne den og tillat installeringen når Android spør. Det tar omtrent to minutter. LMusic finnes ikke i Google Play-butikken."
+          },
+          {
+            "q": "Finnes LMusic i Google Play-butikken eller på F-Droid?",
+            "a": "Nei. Foreløpig distribueres LMusic bare som en APK-fil fra utgivelsessiden på GitHub."
+          },
+          {
+            "q": "Sletter en oppdatering spillelistene eller statistikken min?",
+            "a": "Nei. Hver versjon er signert med samme nøkkel og installeres oppå den du har. Biblioteket, spillelistene, lyttestatistikken og innstillingene blir som de er."
+          },
+          {
+            "q": "Hvor stor er nedlastingen?",
+            "a": "APK-filen for versjon {{version}} er på omtrent {{apkMb}} MB."
+          },
+          {
+            "q": "Hvordan får jeg vite at det har kommet en ny versjon?",
+            "a": "LMusic ser etter en ny versjon én gang i uken og viser et varsel. Du kan slå det av i Settings › About. Endringsloggen på dette nettstedet viser hver versjon og har en RSS-feed."
+          }
+        ]
+      },
+      {
+        "title": "Personvern",
+        "items": [
+          {
+            "q": "Samler LMusic inn data om meg?",
+            "a": "Nei. LMusic inneholder ingen analyse- eller reklameprogramvare og har ikke noe kontosystem. Biblioteket, lyttehistorikken og innstillingene lagres på mobilen din."
+          },
+          {
+            "q": "Når kobler LMusic seg til internett?",
+            "a": "Bare for funksjoner som trenger det: oppslag av synkroniserte sangtekster for sangen som spilles, automatisk utfylling av tagger når du trykker på det, den ukentlige oppdateringssjekken, vær på skjermspareren og strømming når du velger en nettkilde. Alt dette kan slås av, eller du kan la være å bruke det."
+          },
+          {
+            "q": "Virker LMusic i flymodus?",
+            "a": "Ja. Alt som gjelder musikken som er lagret på mobilen, virker helt uten tilkobling."
+          },
+          {
+            "q": "Hvorfor ber LMusic om tilgang til kamera, posisjon eller enheter i nærheten?",
+            "a": "Hver tillatelse blir bare bedt om når du bruker funksjonen som trenger den. Kameraet skanner QR-koder for festkø og smaksmatch, posisjonen gir skjermspareren vær, og enheter i nærheten lar LMusic se Bluetooth-høyttalere, klokken din og cast-enheter."
+          }
+        ]
+      },
+      {
+        "title": "Bruke LMusic",
+        "items": [
+          {
+            "q": "Kan LMusic erstatte musikkspilleren jeg bruker nå?",
+            "a": "Ja, hvis musikken din ligger som filer på mobilen. LMusic dekker det viktigste (bibliotek, spillelister, kø, avspilling uten pauser mellom sporene, crossfade, innsovningstimer, widgeter, Android Auto, Chromecast) og legger til equalizer, taggeditor, sangtekster og statistikk."
+          },
+          {
+            "q": "Støtter LMusic FLAC og høyoppløst lyd?",
+            "a": "Ja. LMusic spiller FLAC-filer, og Hi-Fi-modus sender høyoppløst lyd videre i flyttall når equalizeren er av."
+          },
+          {
+            "q": "Kan jeg importere spillelister?",
+            "a": "Ja. Spillelister fra en sikkerhetskopi gjenopprettes, og spillelister og album fra nettkilder kan importeres til biblioteket ditt."
+          },
+          {
+            "q": "Hvordan melder jeg en feil eller ber om en funksjon?",
+            "a": "Åpne Settings › About › Report a problem i appen. Den klargjør en GitHub-sak der private opplysninger er fjernet, og viser den til deg før noe sendes. Du kan også opprette en sak direkte på GitHub."
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "category": "Musikkspiller",
+    "os": "Android 13 eller nyere, Wear OS 2 eller nyere",
+    "features": [
+      "Avspilling av lokale lydfiler uten nett",
+      "Innebygd equalizer med grafisk og parametrisk modus",
+      "Tidssynkroniserte sangtekster",
+      "Taggeditor som skriver til filen",
+      "Lyttestatistikk og oppsummeringer",
+      "Følgeapp for Wear OS som virker uten mobilen",
+      "Sikkerhetskopier som kobler statistikken til sangene på en ny mobil",
+      "Widgeter for startskjermen, Android Auto og Chromecast"
+    ],
+    "keywords": "musikkspiller for Android, offline musikkspiller, equalizer Android, musikkspiller Wear OS, synkroniserte sangtekster, taggeditor musikk, musikkspiller åpen kildekode"
+  },
+  "md": {
+    "source": "Kilde",
+    "updated": "Sist oppdatert",
+    "download": "Last ned",
+    "fullPage": "Hele siden",
+    "more": "Mer",
+    "whatItDoes": "Dette gjør LMusic",
+    "time": "Tid: ca. {{n}} minutter."
+  }
+}

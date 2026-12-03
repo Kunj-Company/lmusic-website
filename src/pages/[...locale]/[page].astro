@@ -1,0 +1,52 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Toc from '@/components/Toc.astro';
+import { getPage, pageInfo, activeLocales } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { ui, tx } from '@/i18n';
+import { PAGE_LOOK } from '@/data/looks';
+
+export function getStaticPaths() {
+  return activeLocales().flatMap((l) =>
+    Object.keys(PAGE_LOOK).map((page) => ({ params: { locale: l.code === 'en' ? undefined : l.code, page }, props: { locale: l.code, slug: page } })),
+  );
+}
+const { locale, slug } = Astro.props;
+const t = ui(locale);
+const look = PAGE_LOOK[slug];
+const page = await getPage(locale, slug);
+const { Content, headings } = await render(page.entry);
+const info = await pageInfo(locale, `/${slug}/`);
+const trail = [{ name: 'LMusic', path: '/' }, { name: page.data.title, path: info.key }];
+const S = await schemaFor(locale);
+const schema = S.graph(
+  S.webPage({ path: info.key, title: info.title, description: info.description, modified: info.lastmod, type: look.type, speakable: ['#answer'] }),
+  ...(slug === 'about' ? [S.app()] : []),
+  S.breadcrumbs(trail),
+);
+const colours = ['#18181B', '#FAFAF9', '#C2410C', '#7EE8C4', '#B9AEFF', '#FDE7C8'];
+---
+<Base locale={locale} pageKey={info.key} title={info.title} description={info.description} schema={schema} accent={look.accent} modified={info.lastmod}>
+  <article class="doc wrap" style={`--accent:${look.accent}`}>
+    <DocHead locale={locale} trail={trail} kicker={page.data.kicker} title={page.data.title} art={look.art} accent={look.accent} updated={info.lastmod} answer={tx(locale, page.data.answer)} />
+    <div class="doc-grid">
+      <div class="prose">
+        <Content />
+        {slug === 'press' && (
+          <>
+            <h2 id="icon">{t.press.icon}</h2>
+            <p><img src="/icon-512.png" alt={t.press.iconAlt} width="160" height="160" loading="lazy" style="border-radius:36px;border:1px solid var(--border)" /></p>
+            <p><a href="/icon-512.png" download>{t.press.iconDownload}</a></p>
+            <h2 id="colours">{t.press.colours}</h2>
+            <ul class="swatches">
+              {colours.map((hex, i) => <li><i style={`background:${hex}`}></i><span><b>{t.press.colourNames[i]}</b><br />{hex}</span></li>)}
+            </ul>
+          </>
+        )}
+      </div>
+      <aside><Toc locale={locale} headings={headings} /></aside>
+    </div>
+  </article>
+</Base>
