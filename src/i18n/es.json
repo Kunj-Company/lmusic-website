@@ -1,0 +1,355 @@
+{
+  "site": {
+    "tagline": "El reproductor que pone tu música primero.",
+    "ogAlt": "{{title}}. LMusic, un reproductor de música para Android y Wear OS.",
+    "ogFooter": "Reproductor de música gratis para Android y Wear OS",
+    "appNote": "Algunas partes de la app LMusic están traducidas al español; el resto de las pantallas aparece en inglés."
+  },
+  "nav": {
+    "features": "Funciones",
+    "guides": "Guías",
+    "changelog": "Novedades",
+    "faq": "Preguntas",
+    "download": "Descargar",
+    "about": "Acerca de",
+    "menu": "Menú",
+    "main": "Principal",
+    "skip": "Saltar al contenido",
+    "theme": "Cambiar entre claro y oscuro",
+    "home": "Inicio de LMusic",
+    "breadcrumb": "Ruta de navegación",
+    "language": "Idioma"
+  },
+  "footer": {
+    "blurb": "El reproductor que pone tu música primero. Gratis y de código abierto, para Android 13+ y Wear OS.",
+    "product": "Producto",
+    "help": "Ayuda",
+    "project": "Proyecto",
+    "compare": "LMusic vs PixelPlayer",
+    "howToInstall": "Cómo instalarlo",
+    "report": "Informar de un problema",
+    "press": "Kit de prensa",
+    "privacy": "Privacidad",
+    "source": "Código fuente",
+    "copyright": "© 2026 {{author}}. LMusic se publica bajo la licencia MIT.",
+    "rss": "RSS",
+    "sitemap": "Mapa del sitio"
+  },
+  "player": {
+    "region": "Reproductor de la página",
+    "play": "Reproducir un bucle lofi corto creado en tu navegador",
+    "prev": "Sección anterior",
+    "next": "Sección siguiente"
+  },
+  "home": {
+    "downloadApk": "Descargar APK",
+    "seeTracklist": "Ver la lista de pistas",
+    "note": "Versión {{version}} · {{apkMb}} MB · publicada el {{versionDate}}",
+    "howToInstall": "cómo instalarlo",
+    "facts": {
+      "price": "Precio",
+      "priceValue": "Gratis, sin anuncios",
+      "licence": "Licencia",
+      "licenceValue": "MIT, código abierto",
+      "phone": "Teléfono",
+      "watch": "Reloj"
+    },
+    "phone": {
+      "aria": "Un dibujo de la pantalla de reproducción de LMusic. Sigue la sección que estás leyendo.",
+      "nowPlaying": "Reproduciendo",
+      "track": "pista {{n}}",
+      "hint": "Toca play. El bucle se genera en tu navegador, igual que el espacio lofi de LMusic crea música en el teléfono."
+    },
+    "tracklist": {
+      "title": "Diez pistas. Un reproductor.",
+      "intro": "Esta página está organizada como un álbum. Cada pista es una cosa que hace LMusic. Desplázate para avanzar o elige una pista.",
+      "readingTime": "Tiempo de lectura de la página completa"
+    },
+    "linerNotes": "Notas del disco: {{name}}",
+    "library": {
+      "airplane": "Modo avión activado",
+      "stillPlaying": "Sigue sonando",
+      "foot": "Canciones inventadas, dibujadas para esta página. Aquí va tu biblioteca."
+    },
+    "eq": {
+      "caption": "Gráfico · 10 bandas",
+      "undo": "Deshacer",
+      "compare": "Mantén para comparar",
+      "compareTitle": "Mantén presionado para oír el sonido sin el ecualizador",
+      "curve": "Curva de respuesta en frecuencia de los ajustes actuales del ecualizador",
+      "band": "Banda de {{label}} hercios, en decibelios",
+      "presets": "Preajustes",
+      "presetNames": ["Plano", "Más graves", "Voz", "Rock", "Electrónica", "Altavoces pequeños", "Noche"],
+      "hear": "Escúchalo",
+      "hint": "Arrastra una banda mientras suena el bucle. Son los mismos valores de los preajustes de la app."
+    },
+    "lyrics": {
+      "synced": "Sincronizadas",
+      "caption": "Sigue al bucle cuando suena",
+      "lines": [
+        "Modo avión y la canción sigue sonando",
+        "Cada archivo justo donde lo dejé",
+        "Treinta segundos, y ya cuenta",
+        "Graves algo más cálidos en el tren",
+        "La portada le presta su color al cuarto",
+        "Un clic del bisel, una canción menos",
+        "Aquí dentro nada llama a casa",
+        "Toca play, es tuya"
+      ]
+    },
+    "tags": {
+      "autofill": "Autocompletar",
+      "field": "Campo",
+      "now": "Ahora",
+      "new": "Nuevo",
+      "fields": ["Título", "Artista", "Álbum", "Artista del álbum", "Año", "Pista"],
+      "unknown": "Desconocido",
+      "empty": "Vacío",
+      "foot": "Toca Autocompletar. En la app marcas los campos que quieres antes de que se guarde nada."
+    },
+    "stats": {
+      "thisWeek": "Esta semana",
+      "sample": "Datos de ejemplo",
+      "total": "{{h}} h {{m}} min",
+      "sub": "de escucha · 142 reproducciones · 9 % saltadas",
+      "bars": "Minutos de escucha de ejemplo por día de la semana",
+      "minutes": "{{n}} minutos",
+      "days": ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+      "topSong": "Canción más escuchada",
+      "topArtist": "Artista más escuchado",
+      "streak": "Racha",
+      "streakValue": "12 días"
+    },
+    "spaces": {
+      "pill": "Espacio lofi",
+      "caption": "Creado en tu navegador",
+      "lead": "Arma el bucle con sus capas.",
+      "layers": "Capas del bucle lofi",
+      "drums": "Batería",
+      "melody": "Melodía",
+      "crackle": "Crepitar",
+      "rain": "Lluvia",
+      "play": "Reproducir el bucle",
+      "hint": "El generador de la app añade ambiente, tempo, tonalidad, swing, oscilación de cinta y calidez."
+    },
+    "watch": {
+      "aria": "Un dibujo de la app del reloj. Usa las flechas del teclado o los botones para girar el bisel.",
+      "click": "Clic",
+      "back": "Girar el bisel un clic hacia atrás",
+      "forward": "Girar el bisel un clic hacia delante",
+      "foot": "Arrastra el bisel. Un clic avanza una canción, como en el reloj."
+    },
+    "stream": {
+      "query": "night bus",
+      "where": "Dónde buscar",
+      "library": "Tu biblioteca",
+      "online": "En línea",
+      "onPhone": "en tu teléfono",
+      "onlineTag": "en línea",
+      "station": "Emisora",
+      "noteOff": "Nada ha salido del teléfono. Activa En línea para buscar más allá.",
+      "noteOn": "Ahora la búsqueda también consulta la fuente en línea que elegiste."
+    },
+    "backup": {
+      "file": "Copia de seguridad de LMusic",
+      "contents": "Playlists · me gusta · historial · letras · ecualizador · ajustes",
+      "caption": "En un teléfono nuevo, cada canción se empareja por",
+      "steps": ["Ruta del archivo", "Título y artista", "Álbum y duración"],
+      "foot": "Así tus reproducciones quedan en las canciones correctas."
+    },
+    "widgets": {
+      "aria": "Un dibujo de los widgets de LMusic para la pantalla de inicio",
+      "thisWeek": "Esta semana",
+      "queue": "Cola",
+      "garden": "Jardín",
+      "day": "Día 30"
+    },
+    "outro": {
+      "kicker": "Preguntas",
+      "title": "Respuestas rápidas",
+      "lede": "La versión corta. En las <a href=\"{{faq}}\">preguntas frecuentes</a> hay más."
+    },
+    "origin": {
+      "kicker": "De dónde viene",
+      "title": "Basado en PixelPlayer, a la vista de todos",
+      "p1": "LMusic parte de <a href=\"{{compare}}\">PixelPlayer</a>, un reproductor de código abierto para Android de theovilardo y colaboradores, en su última versión con licencia MIT. Añade el diseño Yuyu, el ecualizador, un editor de etiquetas más completo, estadísticas de por vida, Spaces y una app para el reloj que funciona por sí sola.",
+      "p2": "Lo crea <a href=\"{{about}}\">{{author}}</a> y lo publica {{org}}. El <a href=\"{{repo}}\" rel=\"noopener\">código fuente</a> es público, y cada versión aparece en el <a href=\"{{changelog}}\">historial de cambios</a>."
+    },
+    "finale": {
+      "title": "Tu música ya está en tu teléfono. Toca play.",
+      "button": "Descargar LMusic {{version}}",
+      "more": "Requisitos y suma de verificación",
+      "note": "Gratis. Sin cuenta. {{minAndroid}} o posterior."
+    }
+  },
+  "doc": {
+    "updated": "Última actualización",
+    "onThisPage": "En esta página",
+    "questions": "Preguntas",
+    "questionsAbout": "{{name}}: preguntas y respuestas",
+    "keepListening": "Sigue escuchando",
+    "otherTracks": "Otras pistas",
+    "allFeatures": "Todas las funciones",
+    "getLmusic": "Consigue LMusic",
+    "freeFor": "Gratis, para {{minAndroid}} y posteriores.",
+    "downloadVersion": "Descargar {{version}}",
+    "track": "Pista {{n}}",
+    "feature": "Función",
+    "guide": "Guía",
+    "guideKicker": "Guía · unos {{n}} min",
+    "guideMeta": "{{steps}} pasos · unos {{n}} min",
+    "whatYouNeed": "Qué necesitas",
+    "steps": "Pasos",
+    "commonQuestions": "Preguntas habituales",
+    "relatedFeatures": "Funciones relacionadas",
+    "moreGuides": "Más guías",
+    "readMore": "Leer más"
+  },
+  "download": {
+    "button": "Descargar {{apkName}}",
+    "installGuide": "Guía de instalación",
+    "version": "Versión",
+    "released": "Publicada",
+    "size": "Tamaño",
+    "requires": "Requiere",
+    "price": "Precio",
+    "free": "Gratis",
+    "licence": "Licencia",
+    "newIn": "Novedades de la {{version}}",
+    "newInText": "Informa de un problema desde Settings y disfruta de un reproductor completo más fluido. <a href=\"{{changelog}}\">Consulta el historial de cambios</a>.",
+    "faqTitle": "Preguntas sobre la instalación"
+  },
+  "changelog": {
+    "rss": "Sigue las nuevas versiones con el <a href=\"/rss.xml\">canal RSS</a>.",
+    "version": "Versión {{v}}"
+  },
+  "press": {
+    "icon": "Icono de la app",
+    "iconAlt": "El icono de la app LMusic: un triángulo de reproducción azul y redondeado con una nota musical dentro",
+    "iconDownload": "Descargar el icono (PNG, 512 × 512)",
+    "colours": "Colores",
+    "colourNames": ["Tinta", "Papel", "Brasa", "Menta", "Lavanda", "Durazno"]
+  },
+  "faq": {
+    "byFeature": "Preguntas sobre una función",
+    "byFeatureIntro": "La página de cada función termina con sus propias preguntas y respuestas.",
+    "groups": [
+      {
+        "title": "Lo básico",
+        "items": [
+          {
+            "q": "¿Qué es LMusic?",
+            "a": "LMusic es un reproductor de música gratuito y de código abierto para Android 13 y posteriores, con una app complementaria para Wear OS. Reproduce primero los archivos de audio de tu teléfono y añade un ecualizador integrado, letras sincronizadas, un editor de etiquetas, estadísticas de escucha de por vida y streaming opcional desde fuentes en línea."
+          },
+          {
+            "q": "¿LMusic es gratis?",
+            "a": "Sí. LMusic se descarga y se usa gratis, sin anuncios, sin suscripción y sin compras dentro de la app. El código fuente es público bajo la licencia MIT."
+          },
+          {
+            "q": "¿Quién hace LMusic?",
+            "a": "LMusic lo crea Abhiram NJ (Twilight Abhi) y lo publica Kunj Company. Está basado en PixelPlayer, de theovilardo y colaboradores, a partir de la última versión publicada bajo la licencia MIT."
+          },
+          {
+            "q": "¿LMusic es de código abierto?",
+            "a": "Sí. Todo el código fuente de las apps del teléfono y del reloj está en GitHub bajo la licencia MIT, y cualquiera puede leerlo, compilarlo o colaborar."
+          },
+          {
+            "q": "¿Con qué dispositivos funciona LMusic?",
+            "a": "Con teléfonos con Android 13 o posterior y relojes con Wear OS 2 o posterior, de pantalla redonda o cuadrada. No hay versión para iPhone, Windows ni la web."
+          }
+        ]
+      },
+      {
+        "title": "Instalar y actualizar",
+        "items": [
+          {
+            "q": "¿Cómo instalo LMusic?",
+            "a": "Descarga el archivo APK en tu teléfono, ábrelo y permite la instalación cuando Android te lo pida. Lleva unos dos minutos. LMusic no está en Google Play Store."
+          },
+          {
+            "q": "¿LMusic está en Google Play Store o en F-Droid?",
+            "a": "No. Por ahora LMusic se distribuye solo como archivo APK desde su página de versiones en GitHub."
+          },
+          {
+            "q": "¿Una actualización borra mis playlists o mis estadísticas?",
+            "a": "No. Cada versión está firmada con la misma clave y se instala sobre la que ya tienes. Tu biblioteca, tus playlists, tus estadísticas de escucha y tus ajustes quedan como están."
+          },
+          {
+            "q": "¿Cuánto pesa la descarga?",
+            "a": "El APK de la versión {{version}} pesa unos {{apkMb}} MB."
+          },
+          {
+            "q": "¿Cómo sé cuándo sale una versión nueva?",
+            "a": "LMusic busca una versión nueva una vez por semana y muestra una notificación. Puedes desactivarlo en Settings › About. El historial de cambios de este sitio recoge todas las versiones y tiene un canal RSS."
+          }
+        ]
+      },
+      {
+        "title": "Privacidad",
+        "items": [
+          {
+            "q": "¿LMusic recopila mis datos?",
+            "a": "No. LMusic no contiene software de analítica ni de publicidad y no tiene sistema de cuentas. Tu biblioteca, tu historial de escucha y tus ajustes se guardan en tu teléfono."
+          },
+          {
+            "q": "¿Cuándo se conecta LMusic a internet?",
+            "a": "Solo para las funciones que lo necesitan: buscar letras sincronizadas de la canción que suena, autocompletar etiquetas cuando lo tocas, la comprobación semanal de actualizaciones, el clima del protector de pantalla y el streaming cuando eliges una fuente en línea. Cada una se puede desactivar o, simplemente, no usar."
+          },
+          {
+            "q": "¿LMusic funciona en modo avión?",
+            "a": "Sí. Todo lo que tiene que ver con la música guardada en tu teléfono funciona sin ninguna conexión."
+          },
+          {
+            "q": "¿Por qué LMusic pide permiso de cámara, ubicación o dispositivos cercanos?",
+            "a": "Cada permiso se pide solo cuando usas la función que lo necesita. La cámara escanea códigos QR para la cola de fiesta y la afinidad musical, la ubicación da el clima al protector de pantalla, y los dispositivos cercanos permiten que LMusic vea altavoces Bluetooth, tu reloj y dispositivos de transmisión."
+          }
+        ]
+      },
+      {
+        "title": "Usar LMusic",
+        "items": [
+          {
+            "q": "¿LMusic puede reemplazar a mi reproductor de música actual?",
+            "a": "Si tu música está en archivos en tu teléfono, sí. LMusic cubre lo esencial (biblioteca, playlists, cola, reproducción sin pausas, crossfade, temporizador de apagado, widgets, Android Auto, Chromecast) y añade un ecualizador, un editor de etiquetas, letras y estadísticas."
+          },
+          {
+            "q": "¿LMusic es compatible con FLAC y audio de alta resolución?",
+            "a": "Sí. LMusic reproduce archivos FLAC, y el modo Hi-Fi deja pasar el audio de alta resolución en coma flotante cuando el ecualizador está apagado."
+          },
+          {
+            "q": "¿Puedo importar playlists?",
+            "a": "Sí. Las playlists de una copia de seguridad se restauran, y las playlists y los álbumes de fuentes en línea se pueden importar a tu biblioteca."
+          },
+          {
+            "q": "¿Cómo informo de un error o pido una función?",
+            "a": "En la app, abre Settings › About › Report a problem. Prepara un informe para GitHub sin los datos privados y te lo muestra antes de enviar nada. También puedes abrir un informe directamente en GitHub."
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "category": "Reproductor de música",
+    "os": "Android 13 o posterior, Wear OS 2 o posterior",
+    "features": [
+      "Reproducción sin conexión de archivos de audio locales",
+      "Ecualizador integrado con modos gráfico y paramétrico",
+      "Letras sincronizadas con la canción",
+      "Editor de etiquetas que escribe en el archivo",
+      "Estadísticas de escucha y resúmenes",
+      "App complementaria para Wear OS que funciona sin el teléfono",
+      "Copias de seguridad que emparejan las estadísticas en un teléfono nuevo",
+      "Widgets para la pantalla de inicio, Android Auto y Chromecast"
+    ],
+    "keywords": "reproductor de música para Android, reproductor de música sin conexión, ecualizador para Android, reproductor de música para Wear OS, letras sincronizadas, editor de etiquetas de música, reproductor de música de código abierto"
+  },
+  "md": {
+    "source": "Fuente",
+    "updated": "Última actualización",
+    "download": "Descargar",
+    "fullPage": "Página completa",
+    "more": "Más",
+    "whatItDoes": "Qué hace LMusic",
+    "time": "Tiempo: unos {{n}} minutos."
+  }
+}
