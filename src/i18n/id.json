@@ -1,0 +1,355 @@
+{
+  "site": {
+    "tagline": "Pemutar musik yang mengutamakan musik Anda.",
+    "ogAlt": "{{title}}. LMusic, pemutar musik untuk Android dan Wear OS.",
+    "ogFooter": "Pemutar musik gratis untuk Android dan Wear OS",
+    "appNote": "Sebagian aplikasi LMusic sudah diterjemahkan ke bahasa Indonesia. Layar lainnya masih tampil dalam bahasa Inggris."
+  },
+  "nav": {
+    "features": "Fitur",
+    "guides": "Panduan",
+    "changelog": "Catatan perubahan",
+    "faq": "Tanya jawab",
+    "download": "Unduh",
+    "about": "Tentang",
+    "menu": "Menu",
+    "main": "Utama",
+    "skip": "Langsung ke konten",
+    "theme": "Ganti tema terang atau gelap",
+    "home": "Beranda LMusic",
+    "breadcrumb": "Jejak navigasi",
+    "language": "Bahasa"
+  },
+  "footer": {
+    "blurb": "Pemutar musik yang mengutamakan musik Anda. Gratis dan open source, untuk Android 13+ dan Wear OS.",
+    "product": "Produk",
+    "help": "Bantuan",
+    "project": "Proyek",
+    "compare": "LMusic vs PixelPlayer",
+    "howToInstall": "Cara memasang",
+    "report": "Laporkan masalah",
+    "press": "Kit pers",
+    "privacy": "Privasi",
+    "source": "Kode sumber",
+    "copyright": "© 2026 {{author}}. LMusic dirilis dengan lisensi MIT.",
+    "rss": "RSS",
+    "sitemap": "Peta situs"
+  },
+  "player": {
+    "region": "Pemutar halaman",
+    "play": "Putar loop lofi pendek yang dibuat di browser Anda",
+    "prev": "Bagian sebelumnya",
+    "next": "Bagian berikutnya"
+  },
+  "home": {
+    "downloadApk": "Unduh APK",
+    "seeTracklist": "Lihat daftar lagu",
+    "note": "Versi {{version}} · {{apkMb}} MB · dirilis {{versionDate}}",
+    "howToInstall": "cara memasang",
+    "facts": {
+      "price": "Harga",
+      "priceValue": "Gratis, tanpa iklan",
+      "licence": "Lisensi",
+      "licenceValue": "MIT, open source",
+      "phone": "Ponsel",
+      "watch": "Jam tangan"
+    },
+    "phone": {
+      "aria": "Gambar layar sedang diputar di LMusic. Isinya mengikuti bagian yang sedang Anda baca.",
+      "nowPlaying": "Sedang diputar",
+      "track": "lagu {{n}}",
+      "hint": "Tekan putar. Loop ini dibuat di browser Anda, sama seperti ruang lofi LMusic membuat musik di ponsel."
+    },
+    "tracklist": {
+      "title": "Sepuluh lagu. Satu pemutar.",
+      "intro": "Halaman ini disusun seperti album. Tiap lagu adalah satu hal yang bisa dilakukan LMusic. Gulir untuk maju, atau pilih satu lagu.",
+      "readingTime": "Waktu baca seluruh halaman"
+    },
+    "linerNotes": "Catatan album: {{name}}",
+    "library": {
+      "airplane": "Mode pesawat aktif",
+      "stillPlaying": "Tetap diputar",
+      "foot": "Lagu rekaan, digambar untuk halaman ini. Di sinilah koleksi Anda sendiri akan tampil."
+    },
+    "eq": {
+      "caption": "Grafis · 10 pita",
+      "undo": "Urungkan",
+      "compare": "Tahan untuk membandingkan",
+      "compareTitle": "Tahan untuk mendengar suara tanpa equalizer",
+      "curve": "Kurva respons frekuensi dari pengaturan equalizer saat ini",
+      "band": "Pita {{label}} hertz, dalam desibel",
+      "presets": "Preset",
+      "presetNames": ["Datar", "Penguat bass", "Vokal", "Rock", "Elektronik", "Speaker kecil", "Larut malam"],
+      "hear": "Dengarkan",
+      "hint": "Geser satu pita saat loop diputar. Nilainya sama dengan nilai preset di aplikasi."
+    },
+    "lyrics": {
+      "synced": "Tersinkron",
+      "caption": "Mengikuti loop saat diputar",
+      "lines": [
+        "Mode pesawat, lagunya tetap mengalun",
+        "Semua berkas di tempat kutinggalkan",
+        "Tiga puluh detik, baru dihitung",
+        "Bass sedikit lebih hangat di kereta",
+        "Sampul meminjamkan warna ke ruangan",
+        "Satu klik bezel, satu lagu berlalu",
+        "Tak ada yang diam-diam melapor",
+        "Tekan putar, ini milikmu"
+      ]
+    },
+    "tags": {
+      "autofill": "Isi otomatis",
+      "field": "Kolom",
+      "now": "Sekarang",
+      "new": "Baru",
+      "fields": ["Judul", "Artis", "Album", "Artis album", "Tahun", "Nomor lagu"],
+      "unknown": "Tidak diketahui",
+      "empty": "Kosong",
+      "foot": "Tekan Isi otomatis. Di aplikasi, Anda mencentang kolom yang diinginkan sebelum ada yang disimpan."
+    },
+    "stats": {
+      "thisWeek": "Minggu ini",
+      "sample": "Data contoh",
+      "total": "{{h}} j {{m}} mnt",
+      "sub": "didengarkan · 142 pemutaran · 9% dilewati",
+      "bars": "Contoh menit mendengarkan per hari",
+      "minutes": "{{n}} menit",
+      "days": ["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"],
+      "topSong": "Lagu teratas",
+      "topArtist": "Artis teratas",
+      "streak": "Streak",
+      "streakValue": "12 hari"
+    },
+    "spaces": {
+      "pill": "Ruang lofi",
+      "caption": "Dibuat di browser Anda",
+      "lead": "Susun loop dari lapisan-lapisannya.",
+      "layers": "Lapisan loop lofi",
+      "drums": "Drum",
+      "melody": "Melodi",
+      "crackle": "Kresek piringan",
+      "rain": "Hujan",
+      "play": "Putar loop",
+      "hint": "Generator di aplikasi menambahkan suasana, tempo, nada dasar, swing, goyangan pita, dan kehangatan."
+    },
+    "watch": {
+      "aria": "Gambar aplikasi jam tangan. Gunakan tombol panah atau tombol di layar untuk memutar bezel.",
+      "click": "Klik",
+      "back": "Putar bezel mundur satu klik",
+      "forward": "Putar bezel maju satu klik",
+      "foot": "Seret bezel. Satu klik berpindah satu lagu, sama seperti di jam tangan."
+    },
+    "stream": {
+      "query": "bus malam",
+      "where": "Tempat mencari",
+      "library": "Koleksi Anda",
+      "online": "Online",
+      "onPhone": "di ponsel Anda",
+      "onlineTag": "online",
+      "station": "Stasiun",
+      "noteOff": "Tidak ada yang keluar dari ponsel. Aktifkan Online untuk mencari lebih jauh.",
+      "noteOn": "Sekarang pencarian juga bertanya ke sumber online yang Anda pilih."
+    },
+    "backup": {
+      "file": "Cadangan LMusic",
+      "contents": "Playlist · suka · riwayat · lirik · equalizer · pengaturan",
+      "caption": "Di ponsel baru, tiap lagu dicocokkan lewat",
+      "steps": ["Lokasi berkas", "Judul dan artis", "Album dan durasi"],
+      "foot": "Jadi jumlah pemutaran Anda jatuh ke lagu yang tepat."
+    },
+    "widgets": {
+      "aria": "Gambar widget layar utama LMusic",
+      "thisWeek": "Minggu ini",
+      "queue": "Antrean",
+      "garden": "Taman",
+      "day": "Hari ke-30"
+    },
+    "outro": {
+      "kicker": "Pertanyaan",
+      "title": "Jawaban singkat",
+      "lede": "Ini versi ringkasnya. Selengkapnya ada di <a href=\"{{faq}}\">halaman tanya jawab</a>."
+    },
+    "origin": {
+      "kicker": "Asal-usulnya",
+      "title": "Dibangun di atas PixelPlayer, secara terbuka",
+      "p1": "LMusic berangkat dari <a href=\"{{compare}}\">PixelPlayer</a>, pemutar Android open source karya theovilardo dan para kontributor, pada versi terakhirnya yang berlisensi MIT. LMusic menambahkan desain Yuyu, equalizer, editor tag yang lebih lengkap, statistik seumur hidup, Spaces, dan aplikasi jam tangan yang bisa berjalan sendiri.",
+      "p2": "LMusic dibuat oleh <a href=\"{{about}}\">{{author}}</a> dan diterbitkan oleh {{org}}. <a href=\"{{repo}}\" rel=\"noopener\">Kode sumbernya</a> terbuka untuk umum, dan setiap rilis tercantum di <a href=\"{{changelog}}\">catatan perubahan</a>."
+    },
+    "finale": {
+      "title": "Musik Anda sudah ada di ponsel. Tekan putar.",
+      "button": "Unduh LMusic {{version}}",
+      "more": "Persyaratan dan checksum",
+      "note": "Gratis. Tanpa akun. {{minAndroid}} atau yang lebih baru."
+    }
+  },
+  "doc": {
+    "updated": "Terakhir diperbarui",
+    "onThisPage": "Di halaman ini",
+    "questions": "Pertanyaan",
+    "questionsAbout": "{{name}}: tanya jawab",
+    "keepListening": "Lanjut mendengarkan",
+    "otherTracks": "Lagu lainnya",
+    "allFeatures": "Semua fitur",
+    "getLmusic": "Dapatkan LMusic",
+    "freeFor": "Gratis, untuk {{minAndroid}} dan yang lebih baru.",
+    "downloadVersion": "Unduh {{version}}",
+    "track": "Lagu {{n}}",
+    "feature": "Fitur",
+    "guide": "Panduan",
+    "guideKicker": "Panduan · sekitar {{n}} menit",
+    "guideMeta": "{{steps}} langkah · sekitar {{n}} menit",
+    "whatYouNeed": "Yang Anda butuhkan",
+    "steps": "Langkah-langkah",
+    "commonQuestions": "Pertanyaan umum",
+    "relatedFeatures": "Fitur terkait",
+    "moreGuides": "Panduan lainnya",
+    "readMore": "Baca selengkapnya"
+  },
+  "download": {
+    "button": "Unduh {{apkName}}",
+    "installGuide": "Panduan pemasangan",
+    "version": "Versi",
+    "released": "Dirilis",
+    "size": "Ukuran",
+    "requires": "Memerlukan",
+    "price": "Harga",
+    "free": "Gratis",
+    "licence": "Lisensi",
+    "newIn": "Yang baru di {{version}}",
+    "newInText": "Laporkan masalah dari Settings, dan pemutar penuh yang lebih mulus. <a href=\"{{changelog}}\">Lihat catatan perubahan</a>.",
+    "faqTitle": "Pertanyaan seputar pemasangan"
+  },
+  "changelog": {
+    "rss": "Ikuti rilis baru lewat <a href=\"/rss.xml\">umpan RSS</a>.",
+    "version": "Versi {{v}}"
+  },
+  "press": {
+    "icon": "Ikon aplikasi",
+    "iconAlt": "Ikon aplikasi LMusic: segitiga putar biru bersudut membulat dengan not musik di dalamnya",
+    "iconDownload": "Unduh ikon (PNG, 512 × 512)",
+    "colours": "Warna",
+    "colourNames": ["Ink", "Paper", "Ember", "Mint", "Lavender", "Peach"]
+  },
+  "faq": {
+    "byFeature": "Pertanyaan tentang satu fitur",
+    "byFeatureIntro": "Setiap halaman fitur ditutup dengan tanya jawabnya sendiri.",
+    "groups": [
+      {
+        "title": "Hal dasar",
+        "items": [
+          {
+            "q": "Apa itu LMusic?",
+            "a": "LMusic adalah pemutar musik gratis dan open source untuk Android 13 ke atas, dengan aplikasi pendamping untuk Wear OS. LMusic mengutamakan berkas audio di ponsel Anda, lalu menambahkan equalizer bawaan, lirik tersinkron, editor tag, statistik mendengarkan seumur hidup, dan streaming opsional dari sumber online."
+          },
+          {
+            "q": "Apakah LMusic gratis?",
+            "a": "Ya. LMusic gratis diunduh dan dipakai, tanpa iklan, tanpa langganan, dan tanpa pembelian dalam aplikasi. Kode sumbernya terbuka dengan lisensi MIT."
+          },
+          {
+            "q": "Siapa pembuat LMusic?",
+            "a": "LMusic dibuat oleh Abhiram NJ (Twilight Abhi) dan diterbitkan oleh Kunj Company. LMusic dibangun di atas PixelPlayer karya theovilardo dan para kontributor, mulai dari versi terakhir yang dirilis dengan lisensi MIT."
+          },
+          {
+            "q": "Apakah LMusic open source?",
+            "a": "Ya. Seluruh kode sumber aplikasi ponsel dan jam tangan ada di GitHub dengan lisensi MIT. Siapa pun bisa membacanya, mem-build-nya, atau ikut berkontribusi."
+          },
+          {
+            "q": "Perangkat apa saja yang didukung LMusic?",
+            "a": "Ponsel dengan Android 13 ke atas, dan jam tangan dengan Wear OS 2 ke atas, baik berlayar bulat maupun persegi. Tidak ada versi untuk iPhone, Windows, atau web."
+          }
+        ]
+      },
+      {
+        "title": "Memasang dan memperbarui",
+        "items": [
+          {
+            "q": "Bagaimana cara memasang LMusic?",
+            "a": "Unduh berkas APK di ponsel Anda, buka, lalu izinkan pemasangan saat Android bertanya. Prosesnya sekitar dua menit. LMusic tidak ada di Google Play Store."
+          },
+          {
+            "q": "Apakah LMusic ada di Google Play Store atau F-Droid?",
+            "a": "Tidak. Saat ini LMusic hanya dibagikan sebagai berkas APK dari halaman rilisnya di GitHub."
+          },
+          {
+            "q": "Apakah pembaruan akan menghapus playlist atau statistik saya?",
+            "a": "Tidak. Setiap rilis ditandatangani dengan kunci yang sama dan dipasang di atas versi yang sudah ada. Koleksi, playlist, statistik mendengarkan, dan pengaturan Anda tetap seperti semula."
+          },
+          {
+            "q": "Berapa ukuran unduhannya?",
+            "a": "APK versi {{version}} berukuran sekitar {{apkMb}} MB."
+          },
+          {
+            "q": "Bagaimana saya tahu ada versi baru?",
+            "a": "LMusic memeriksa versi baru seminggu sekali dan menampilkan notifikasi. Anda bisa mematikannya di Settings › About. Catatan perubahan di situs ini memuat setiap rilis dan punya umpan RSS."
+          }
+        ]
+      },
+      {
+        "title": "Privasi",
+        "items": [
+          {
+            "q": "Apakah LMusic mengumpulkan data saya?",
+            "a": "Tidak. LMusic tidak berisi perangkat lunak analitik atau iklan dan tidak punya sistem akun. Koleksi, riwayat mendengarkan, dan pengaturan Anda disimpan di ponsel."
+          },
+          {
+            "q": "Kapan LMusic terhubung ke internet?",
+            "a": "Hanya untuk fitur yang memerlukannya: mencari lirik tersinkron untuk lagu yang sedang diputar, isi otomatis tag saat Anda mengetuknya, pemeriksaan pembaruan mingguan, cuaca di screensaver, dan streaming saat Anda memilih sumber online. Masing-masing bisa dimatikan atau cukup tidak dipakai."
+          },
+          {
+            "q": "Apakah LMusic berfungsi dalam mode pesawat?",
+            "a": "Ya. Semua hal yang menyangkut musik yang tersimpan di ponsel Anda berfungsi tanpa koneksi sama sekali."
+          },
+          {
+            "q": "Mengapa LMusic meminta izin kamera, lokasi, atau perangkat di sekitar?",
+            "a": "Setiap izin hanya diminta saat Anda memakai fitur yang membutuhkannya. Kamera memindai kode QR untuk antrean pesta dan cocok selera, lokasi memberi cuaca pada screensaver, dan perangkat di sekitar membuat LMusic bisa melihat speaker Bluetooth, jam tangan Anda, dan perangkat cast."
+          }
+        ]
+      },
+      {
+        "title": "Memakai LMusic",
+        "items": [
+          {
+            "q": "Bisakah LMusic menggantikan pemutar musik saya sekarang?",
+            "a": "Kalau musik Anda berupa berkas di ponsel, bisa. LMusic punya semua hal pokok (koleksi, playlist, antrean, pemutaran tanpa jeda, crossfade, timer tidur, widget, Android Auto, Chromecast) dan menambahkan equalizer, editor tag, lirik, dan statistik."
+          },
+          {
+            "q": "Apakah LMusic mendukung FLAC dan audio resolusi tinggi?",
+            "a": "Ya. LMusic memutar berkas FLAC, dan mode Hi-Fi meneruskan audio resolusi tinggi dalam floating point saat equalizer mati."
+          },
+          {
+            "q": "Bisakah saya mengimpor playlist?",
+            "a": "Bisa. Playlist dari cadangan dipulihkan, dan playlist serta album dari sumber online bisa diimpor ke koleksi Anda."
+          },
+          {
+            "q": "Bagaimana cara melaporkan bug atau meminta fitur?",
+            "a": "Di aplikasi, buka Settings › About › Report a problem. LMusic menyiapkan issue GitHub dengan detail pribadi yang sudah dihapus dan menampilkannya kepada Anda sebelum ada yang dikirim. Anda juga bisa langsung membuat issue di GitHub."
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "category": "Pemutar musik",
+    "os": "Android 13 atau lebih baru, Wear OS 2 atau lebih baru",
+    "features": [
+      "Pemutaran offline berkas audio lokal",
+      "Equalizer bawaan dengan mode grafis dan parametrik",
+      "Lirik tersinkron dengan waktu",
+      "Editor tag yang menulis langsung ke berkas",
+      "Statistik mendengarkan dan rekap",
+      "Aplikasi pendamping Wear OS yang berfungsi tanpa ponsel",
+      "Cadangan dengan pencocokan statistik di ponsel baru",
+      "Widget layar utama, Android Auto, dan Chromecast"
+    ],
+    "keywords": "pemutar musik Android, pemutar musik offline, equalizer Android, pemutar musik Wear OS, lirik tersinkron, editor tag musik, pemutar musik open source"
+  },
+  "md": {
+    "source": "Sumber",
+    "updated": "Terakhir diperbarui",
+    "download": "Unduh",
+    "fullPage": "Halaman lengkap",
+    "more": "Selengkapnya",
+    "whatItDoes": "Yang dilakukan LMusic",
+    "time": "Waktu: sekitar {{n}} menit."
+  }
+}
