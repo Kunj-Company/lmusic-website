@@ -19,8 +19,10 @@
   --r-md: 16px;
   --r-lg: 20px;
   --r-xl: 24px;
-  --display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
-  --text: 'Figtree Variable', 'Figtree', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: 'Anybody Variable', 'Anybody', ui-sans-serif, system-ui, sans-serif;
+  --text: 'Hanken Grotesk Variable', 'Hanken Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Heading width. Anybody runs from 50% (very narrow) to 150% (very wide). Phones use a narrower cut so long words fit. */
+  --head-width: 108%;
   --mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
   --gutter: clamp(16px, 4vw, 40px);
   --wide: 1240px;
@@ -91,9 +93,10 @@ h2,
 h3,
 h4 {
   font-family: var(--display);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-stretch: var(--head-width);
+  line-height: 1.06;
+  letter-spacing: -0.015em;
   margin: 0;
   text-wrap: balance;
 }
@@ -1047,4 +1050,45 @@ th {
 }
 .chip {
   max-width: 100%;
+}
+
+/* ---------- type: Anybody for display, Hanken Grotesk for text ---------- */
+@media (max-width: 700px) {
+  :root {
+    --head-width: 84%;
+  }
+}
+.brand {
+  font-stretch: 112%;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+.doc-head h1 {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+.prose h2,
+.prose h3,
+.tile h2,
+.tile h3,
+.steps h3,
+.release h2 {
+  font-stretch: 100%;
+  font-weight: 750;
+  letter-spacing: -0.01em;
+}
+.facts dd,
+.release-meta b {
+  font-stretch: 100%;
+}
+.kicker,
+.side-card h2,
+.site-footer h2,
+.prose th,
+table.plain th,
+.release h3 {
+  font-family: var(--display);
+  font-stretch: 125%;
+  font-weight: 650;
+  letter-spacing: 0.06em;
 }
