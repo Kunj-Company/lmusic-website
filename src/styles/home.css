@@ -15,9 +15,10 @@
 .hero h1 {
   font-size: clamp(2.25rem, 6.6vw, 5.25rem);
   hyphens: auto;
-  font-weight: 800;
-  line-height: 0.96;
-  letter-spacing: -0.045em;
+  font-weight: 900;
+  font-stretch: var(--head-width);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
 }
 .hero h1 em {
   font-style: normal;
@@ -235,8 +236,9 @@
   border-radius: var(--r-sm);
 }
 .track-no {
-  font: 800 3.25rem/0.8 var(--display);
-  letter-spacing: -0.05em;
+  font: 900 3.25rem/0.8 var(--display);
+  font-stretch: 150%;
+  letter-spacing: -0.02em;
   color: transparent;
   -webkit-text-stroke: 1.5px var(--ink);
 }
@@ -1008,4 +1010,69 @@ main:has(.finale) + .site-footer {
 }
 .diff tbody th {
   white-space: normal;
+}
+
+/* ---------- type ---------- */
+.tl-head h2,
+.track h2,
+.outro h2,
+.origin h2,
+.finale h2 {
+  font-weight: 900;
+  letter-spacing: -0.025em;
+}
+.finale h2 {
+  font-stretch: 125%;
+  max-width: 14ch;
+}
+.tl-title,
+.phone-meta b,
+.spaces-lead,
+.lyrics li,
+.watch-screen b {
+  font-stretch: 100%;
+}
+.stat-big b,
+.w-stat b {
+  font-stretch: 120%;
+}
+.tl-no,
+.tl-time {
+  font-family: var(--display);
+  font-stretch: 130%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 700px) {
+  .finale h2 {
+    font-stretch: 90%;
+  }
+  .track-no {
+    font-stretch: 120%;
+  }
+}
+/* While the loop plays, the track numbers breathe in width on the beat (74 bpm). */
+.track-no {
+  display: inline-block;
+  width: 2.1em;
+  white-space: nowrap;
+}
+.is-playing .track-no {
+  animation: beat 0.8108s cubic-bezier(0.2, 0.8, 0.3, 1) infinite;
+}
+@keyframes beat {
+  0% {
+    font-stretch: 150%;
+  }
+  35% {
+    font-stretch: 96%;
+  }
+  100% {
+    font-stretch: 150%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-playing .track-no {
+    animation: none;
+  }
 }
