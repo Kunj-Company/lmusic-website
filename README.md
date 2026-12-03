@@ -24,7 +24,8 @@ so the `npm run` commands work even when the system Node is slightly older.
 | Path | What it holds |
 |---|---|
 | `src/data/facts.mjs` | The site address, app version, APK size and checksum, links, and the list of languages |
-| `src/data/site.ts` | Search-engine verification codes and the IndexNow key |
+| `src/data/site.ts` | Analytics IDs, search-engine verification codes and the IndexNow key |
+| `src/scripts/consent.ts` | The consent notice, analytics loading and events |
 | `src/i18n/<language>.json` | Interface text, the general FAQ and the home page demos |
 | `src/content/features/<language>/` | One Markdown file per feature (the ten "tracks") |
 | `src/content/guides/<language>/` | Step-by-step guides |
@@ -88,6 +89,30 @@ appear in English. Keep that note (`site.appNote`) until the app's translations 
 The site check (`npm run check`) verifies titles, descriptions, canonical URLs, one `<h1>` per
 page, valid structured data, image alt text, internal links, reciprocal `hreflang`, leftover English
 on translated pages and that the sitemap matches the pages.
+
+## Analytics
+
+Google Analytics 4 and Microsoft Clarity are wired in but off until their IDs are set. Set them in
+`src/data/site.ts` (`analytics.ga4`, `analytics.clarity`), or as the environment variables
+`PUBLIC_GA4_ID` and `PUBLIC_CLARITY_ID` in Vercel's project settings, then redeploy.
+
+- **Nothing loads before consent.** With an ID set, a notice asks every new visitor. Neither tool
+  loads, and no cookie is set, until they choose Allow. A Global Privacy Control signal counts as
+  "No thanks". The choice is kept in `localStorage` (`lm-consent`), and **Cookie settings** in the
+  footer reopens the notice. Choosing No thanks later stops both tools and deletes their cookies.
+- **Only on the real site.** Analytics runs only on the hosts in `analytics.hosts`
+  (`lmusic.kunj.company`, `lmusic-website.vercel.app`), never on localhost or preview deployments.
+- **The privacy page follows the setting.** Without IDs it says the site sets no cookies; with IDs
+  it describes both tools. The text is in `privacy` in `src/i18n/<language>.json`.
+- **Page views are sent by the site**, on every page change (`src/scripts/consent.ts`), because pages
+  change without a full reload. In GA4, turn **off** "Page changes based on browser history events"
+  in the data stream's Enhanced measurement settings, or page views are counted twice.
+- **Events:** `download_apk` (file name and version), `eq_preset`, `lofi_play` and
+  `language_switch`. Every event carries `page_language`; page views carry `content_group` set to
+  the language. Mark `download_apk` as a key event in GA4.
+
+To test locally: `PUBLIC_GA4_ID=G-TEST PUBLIC_CLARITY_ID=test PUBLIC_ANALYTICS_HOSTS=localhost npm run build`
+and `npm run preview`.
 
 ## Deploying
 
