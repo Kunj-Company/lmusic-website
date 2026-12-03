@@ -1,0 +1,30 @@
+{
+  "name": "lmusic-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The website for LMusic, a free and open-source music player for Android and Wear OS.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/check-site.mjs",
+    "preview": "astro preview",
+    "check": "node scripts/check-site.mjs",
+    "indexnow": "node scripts/indexnow.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/figtree": "^5.3.0",
+    "@fontsource/bricolage-grotesque": "^5.3.0",
+    "@fontsource/figtree": "^5.3.0",
+    "astro": "^7.4.14",
+    "satori": "^0.64.3",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "node": "^22.23.5"
+  }
+}
