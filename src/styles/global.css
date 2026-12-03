@@ -1009,3 +1009,41 @@ table.plain th {
   margin-top: -12px;
   color: var(--ink-3);
 }
+
+/* ---------- long words and long labels (translations run longer than English) ---------- */
+h1,
+h2,
+h3,
+p,
+li,
+dd,
+td,
+th {
+  overflow-wrap: break-word;
+}
+.prose code {
+  overflow-wrap: anywhere;
+}
+.btn {
+  max-width: 100%;
+}
+@media (max-width: 520px) {
+  .btn {
+    white-space: normal;
+    text-align: center;
+    padding-block: 10px;
+    line-height: 1.25;
+  }
+}
+.doc-head {
+  grid-template-columns: minmax(0, 1fr);
+}
+.doc-head h1 {
+  hyphens: auto;
+}
+.crumbs li {
+  min-width: 0;
+}
+.chip {
+  max-width: 100%;
+}

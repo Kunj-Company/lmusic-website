@@ -13,7 +13,8 @@
   gap: 24px;
 }
 .hero h1 {
-  font-size: clamp(2.75rem, 6.6vw, 5.25rem);
+  font-size: clamp(2.25rem, 6.6vw, 5.25rem);
+  hyphens: auto;
   font-weight: 800;
   line-height: 0.96;
   letter-spacing: -0.045em;
@@ -947,7 +948,8 @@ html:not(.js) .diff td:last-child {
   justify-items: center;
 }
 .finale h2 {
-  font-size: clamp(2.25rem, 6.4vw, 5.25rem);
+  font-size: clamp(2rem, 6.4vw, 5.25rem);
+  hyphens: auto;
   font-weight: 800;
   letter-spacing: -0.045em;
   line-height: 0.98;
@@ -978,4 +980,32 @@ main:has(.finale) + .site-footer {
   .origin-grid {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* long translated labels */
+.eq-actions {
+  flex-wrap: wrap;
+}
+.demo-bar > *,
+.track-copy > *,
+.hero-copy > * {
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 520px) {
+  .demo .chip {
+    white-space: normal;
+    padding-block: 6px;
+    line-height: 1.2;
+  }
+}
+.diff {
+  table-layout: fixed;
+}
+.diff th,
+.diff td {
+  overflow-wrap: anywhere;
+}
+.diff tbody th {
+  white-space: normal;
 }
