@@ -1,0 +1,49 @@
+---
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import { faqGroups, allGeneralFaqs } from '@/data/faq';
+import { allPages, getFeatures } from '@/lib/routes';
+import { graph, breadcrumbs, webPage, faqPage } from '@/lib/schema';
+
+const info = (await allPages()).find((p) => p.path === '/faq/')!;
+const features = await getFeatures();
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'FAQ', path: '/faq/' }];
+const schema = graph(
+  webPage({ path: info.path, title: info.title, description: info.description, modified: info.lastmod, speakable: ['.faq summary h3', '.faq details p'] }),
+  faqPage(allGeneralFaqs, info.path),
+  breadcrumbs(trail),
+);
+---
+<Base title="LMusic FAQ: price, privacy, installing and devices" description={info.description} path={info.path} og="faq" schema={schema} md={info.md} accent="#8B7CF6" modified={info.lastmod}>
+  <div class="doc wrap" style="--accent:#8B7CF6">
+    <DocHead trail={trail} kicker="Questions" title="Frequently asked questions" art="lines" accent="#8B7CF6" updated={info.lastmod}
+      answer="LMusic is a free, open-source music player for Android 13+ and Wear OS that plays the files on your phone first. It has no ads, no account and no tracking, and is installed from an APK file." />
+    <div class="doc-grid">
+      <div class="prose">
+        {faqGroups.map((g) => (
+          <>
+            <h2 id={g.id}>{g.title}</h2>
+            <Faq items={g.items} open={g.id === 'basics' ? 1 : 0} />
+          </>
+        ))}
+        <h2 id="features">Questions about a feature</h2>
+        <p>Each feature page ends with its own questions and answers.</p>
+        <ul>
+          {features.map((f) => <li><a href={`/features/${f.id}/#faq`}>{f.data.short}</a>: {f.data.faqs[0].q}</li>)}
+        </ul>
+        <h2 id="more">Still stuck?</h2>
+        <p>Read the <a href="/guides/">guides</a>, or use <strong>Settings › About › Report a problem</strong> in the app.</p>
+      </div>
+      <aside>
+        <nav class="side-card" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            {faqGroups.map((g) => <li><a href={`#${g.id}`}>{g.title}</a></li>)}
+            <li><a href="#features">By feature</a></li>
+          </ul>
+        </nav>
+      </aside>
+    </div>
+  </div>
+</Base>

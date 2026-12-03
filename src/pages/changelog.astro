@@ -1,0 +1,37 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import { allPages, getChangelog, longDate, isoDate } from '@/lib/routes';
+import { graph, breadcrumbs, webPage } from '@/lib/schema';
+import { site } from '@/data/site';
+
+const releases = await Promise.all((await getChangelog()).map(async (r) => ({ ...r, Content: (await render(r)).Content })));
+const info = (await allPages()).find((p) => p.path === '/changelog/')!;
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'Changelog', path: '/changelog/' }];
+const schema = graph(webPage({ path: info.path, title: info.title, description: info.description, modified: info.lastmod }), breadcrumbs(trail));
+const first = releases[releases.length - 1];
+---
+<Base title="LMusic changelog: every release" description={info.description} path={info.path} og="changelog" schema={schema} md={info.md} accent="#18A37A" modified={info.lastmod}>
+  <div class="doc wrap" style="--accent:#18A37A">
+    <DocHead trail={trail} kicker="Release history" title="Changelog" art="dots" accent="#18A37A" updated={info.lastmod}
+      answer={`The latest version of LMusic is ${site.version}, released on ${longDate(new Date(site.versionDate))}. LMusic has had ${releases.length} releases since version ${first.data.version} on ${longDate(first.data.date)}. Every release installs over the previous one and keeps your data.`}>
+      <p class="meta-line">Follow new releases with the <a href="/rss.xml">RSS feed</a>.</p>
+    </DocHead>
+    <div style="margin-top:40px">
+      {releases.map((r) => (
+        <section class="release" id={`v${r.data.version}`} data-track data-track-title={`Version ${r.data.version}`}>
+          <div class="release-meta">
+            <b>{r.data.version}</b>
+            <time datetime={isoDate(r.data.date)}>{longDate(r.data.date)}</time>
+          </div>
+          <div class="prose">
+            <h2>{r.data.title}</h2>
+            <p>{r.data.summary}</p>
+            <r.Content />
+          </div>
+        </section>
+      ))}
+    </div>
+  </div>
+</Base>

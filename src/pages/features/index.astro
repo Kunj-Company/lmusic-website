@@ -1,0 +1,39 @@
+---
+import Base from '@/layouts/Base.astro';
+import Cover from '@/components/Cover.astro';
+import DocHead from '@/components/DocHead.astro';
+import { allPages, getFeatures } from '@/lib/routes';
+import { graph, breadcrumbs, webPage } from '@/lib/schema';
+import { abs } from '@/data/site';
+
+const features = await getFeatures();
+const info = (await allPages()).find((p) => p.path === '/features/')!;
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'Features', path: '/features/' }];
+const schema = graph(
+  webPage({ path: info.path, title: info.title, description: info.description, modified: info.lastmod, type: 'CollectionPage', speakable: ['#answer'] }),
+  breadcrumbs(trail),
+  {
+    '@type': 'ItemList',
+    name: 'LMusic features',
+    itemListElement: features.map((f) => ({ '@type': 'ListItem', position: f.data.track, name: f.data.title, url: abs(`/features/${f.id}/`) })),
+  },
+);
+---
+<Base title="LMusic features: everything the player does" description={info.description} path={info.path} og="features" schema={schema} md={info.md} modified={info.lastmod}>
+  <div class="doc wrap">
+    <DocHead trail={trail} kicker="The full album" title="Everything LMusic does" updated={info.lastmod}
+      answer="LMusic is an offline-first music player for Android and Wear OS. Its main features are a local library with gapless playback, a built-in equalizer, synced lyrics, a tag editor with autofill, lifetime listening stats, Spaces for lofi and focus, a standalone watch app, optional streaming, and backups." />
+    <ol class="grid-cards">
+      {features.map((f) => (
+        <li style={`--accent:${f.data.accent}`}>
+          <a class="tile" href={`/features/${f.id}/`}>
+            <Cover art={f.data.art} accent={f.data.accent} />
+            <span class="tile-meta">Track {String(f.data.track).padStart(2, '0')} · {f.data.kicker}</span>
+            <h2>{f.data.short}</h2>
+            <p>{f.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Base>

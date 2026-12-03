@@ -1,0 +1,67 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import { getFeatures } from '@/lib/routes';
+import { graph, breadcrumbs, webPage, article, faqPage } from '@/lib/schema';
+import { site, apkUrl } from '@/data/site';
+
+export async function getStaticPaths() {
+  const features = await getFeatures();
+  return features.map((entry, i) => ({
+    params: { slug: entry.id },
+    props: { entry, prev: features[i - 1], next: features[i + 1] },
+  }));
+}
+const { entry, prev, next } = Astro.props;
+const f = entry.data;
+const { Content, headings } = await render(entry);
+const path = `/features/${entry.id}/`;
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'Features', path: '/features/' }, { name: f.short, path }];
+const schema = graph(
+  webPage({ path, title: f.title, description: f.description, modified: f.updated, speakable: ['#answer'] }),
+  article({ path, title: f.title, description: f.description, published: f.published, modified: f.updated, image: `/og/features/${entry.id}.png` }),
+  breadcrumbs(trail),
+  faqPage(f.faqs, path),
+);
+---
+<Base title={f.title} description={f.description} path={path} og={`features/${entry.id}`} schema={schema} md={`/features/${entry.id}.md`} accent={f.accent} ogType="article" modified={f.updated}
+  prev={prev ? `/features/${prev.id}/` : '/features/'} next={next ? `/features/${next.id}/` : '/download/'}>
+  <article class="doc wrap" style={`--accent:${f.accent}`}>
+    <DocHead trail={trail} kicker={`Track ${String(f.track).padStart(2, '0')} · ${f.kicker}`} title={f.title} answer={f.answer} updated={f.updated} art={f.art} accent={f.accent}>
+      <dl class="facts">
+        {f.facts.map((x) => <div><dt>{x.label}</dt><dd>{x.value}</dd></div>)}
+      </dl>
+    </DocHead>
+    <div class="doc-grid">
+      <div class="prose">
+        <Content />
+        <h2 id="faq">Questions about {f.short.toLowerCase()}</h2>
+        <Faq items={f.faqs} open={1} />
+      </div>
+      <aside>
+        <nav class="side-card" aria-label="On this page">
+          <h2>On this page</h2>
+          <ul>
+            {headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}
+            <li><a href="#faq">Questions</a></li>
+          </ul>
+        </nav>
+        <nav class="side-card" aria-label="Other tracks">
+          <h2>Keep listening</h2>
+          <ul>
+            {prev && <li><a href={`/features/${prev.id}/`}>← {String(prev.data.track).padStart(2, '0')} {prev.data.short}</a></li>}
+            {next && <li><a href={`/features/${next.id}/`}>{String(next.data.track).padStart(2, '0')} {next.data.short} →</a></li>}
+            <li><a href="/features/">All features</a></li>
+          </ul>
+        </nav>
+        <div class="side-card">
+          <h2>Get LMusic</h2>
+          <p style="font-size:.9375rem;color:var(--ink-2);margin-bottom:14px">Free, for {site.minAndroid} and newer.</p>
+          <a class="btn small" href={apkUrl} data-download>Download {site.version}</a>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>

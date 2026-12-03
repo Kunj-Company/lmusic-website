@@ -1,0 +1,33 @@
+---
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import { allPages, getGuides } from '@/lib/routes';
+import { graph, breadcrumbs, webPage } from '@/lib/schema';
+import { abs } from '@/data/site';
+
+const guides = await getGuides();
+const info = (await allPages()).find((p) => p.path === '/guides/')!;
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'Guides', path: '/guides/' }];
+const schema = graph(
+  webPage({ path: info.path, title: info.title, description: info.description, modified: info.lastmod, type: 'CollectionPage' }),
+  breadcrumbs(trail),
+  { '@type': 'ItemList', name: 'LMusic guides', itemListElement: guides.map((g, i) => ({ '@type': 'ListItem', position: i + 1, name: g.data.title, url: abs(`/guides/${g.id}/`) })) },
+);
+---
+<Base title="LMusic guides: step-by-step help" description={info.description} path={info.path} og="guides" schema={schema} accent="#3B82F6" modified={info.lastmod}>
+  <div class="doc wrap" style="--accent:#3B82F6">
+    <DocHead trail={trail} kicker="How to" title="Guides" art="stack" accent="#3B82F6" updated={info.lastmod}
+      answer="Short, step-by-step guides for the things people most often ask how to do in LMusic, from installing the app to moving it to a new phone." />
+    <ul class="grid-cards">
+      {guides.map((g) => (
+        <li>
+          <a class="tile" href={`/guides/${g.id}/`}>
+            <span class="tile-meta">{g.data.steps.length} steps · about {g.data.minutes} min</span>
+            <h2>{g.data.title}</h2>
+            <p>{g.data.description}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Base>

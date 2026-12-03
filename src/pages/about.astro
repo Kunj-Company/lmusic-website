@@ -1,0 +1,65 @@
+---
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import { site } from '@/data/site';
+import { allPages, longDate } from '@/lib/routes';
+import { graph, breadcrumbs, webPage, organization, person, app } from '@/lib/schema';
+
+const info = (await allPages()).find((p) => p.path === '/about/')!;
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'About', path: '/about/' }];
+const schema = graph(
+  webPage({ path: info.path, title: info.title, description: info.description, modified: info.lastmod, type: 'AboutPage', speakable: ['#answer'] }),
+  organization(), person(), app(), breadcrumbs(trail),
+);
+---
+<Base title="About LMusic: who makes it and why" description={info.description} path={info.path} og="about" schema={schema} modified={info.lastmod}>
+  <article class="doc wrap">
+    <DocHead trail={trail} kicker="About" title="About LMusic" art="spark" updated={info.lastmod}
+      answer={`LMusic is a free, open-source music player for Android and Wear OS, made by ${site.author.name} and published by ${site.org.name}. The first version came out on ${longDate(new Date(site.firstReleaseDate))}. It is built on PixelPlayer and released under the MIT licence.`} />
+    <div class="doc-grid">
+      <div class="prose">
+        <h2 id="why">Why does LMusic exist?</h2>
+        <p>Most music apps start from a catalogue in the cloud and treat your own files as an afterthought. LMusic starts from the other end. The music on your phone comes first, it plays without an account or a connection, and anything online is something you choose to switch on.</p>
+        <p>Around that sit the tools people with their own music collections keep asking for: an equalizer that behaves the same on every phone, a tag editor that fixes files properly, stats that are never thrown away, and a watch app that works when the phone is at home.</p>
+
+        <h2 id="who">Who makes it?</h2>
+        <p>LMusic is designed and built by <a href={site.author.url} rel="noopener me">{site.author.name}</a>, who goes by {site.author.alias}, and is published by <a href={site.org.github} rel="noopener">{site.org.name}</a>. Contributors are credited on the app's About screen and in the repository.</p>
+
+        <h2 id="built-on">What is it built on?</h2>
+        <ul>
+          <li><a href="https://github.com/theovilardo/PixelPlayer" rel="noopener">PixelPlayer</a> by theovilardo and contributors, from its last MIT-licensed version. See <a href="/compare/lmusic-vs-pixelplayer/">LMusic vs PixelPlayer</a>.</li>
+          <li>Kotlin, Jetpack Compose and Media3 for the app.</li>
+          <li>The Yuyu design system, with Bricolage Grotesque and Figtree type (SIL Open Font License).</li>
+          <li>MusicBrainz and Cover Art Archive for tag autofill, and LRCLIB for synced lyrics.</li>
+          <li>YAMNet (Apache-2.0) for the optional on-device mood tagging.</li>
+        </ul>
+
+        <h2 id="principles">What rules does it follow?</h2>
+        <ul>
+          <li><strong>Offline first.</strong> Your own songs never go online to be played.</li>
+          <li><strong>No tracking.</strong> No analytics, no ads, no account.</li>
+          <li><strong>Your files stay yours.</strong> Tags are written into the file, so they work in any player.</li>
+          <li><strong>Updates keep everything.</strong> Every release installs over the last one.</li>
+          <li><strong>Open.</strong> The code, the issues and the release history are public.</li>
+        </ul>
+
+        <h2 id="contribute">How can I help?</h2>
+        <p>Report bugs from <strong>Settings › About › Report a problem</strong> in the app, or open an issue on <a href={site.repo} rel="noopener">GitHub</a>. Code contributions go through an issue, a branch and a pull request; the repository's contributing guide has the details.</p>
+
+        <h2 id="contact">How do I get in touch?</h2>
+        <p>The quickest way is a <a href={`${site.repo}/issues/new/choose`} rel="noopener">GitHub issue</a>. For press, see the <a href="/press/">press kit</a>.</p>
+      </div>
+      <aside>
+        <div class="side-card">
+          <h2>At a glance</h2>
+          <ul>
+            <li>First release: {longDate(new Date(site.firstReleaseDate))}</li>
+            <li>Current version: {site.version}</li>
+            <li>Licence: MIT</li>
+            <li>Platforms: Android, Wear OS</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>

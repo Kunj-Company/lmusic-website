@@ -1,0 +1,56 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import { getGuides, getFeatures } from '@/lib/routes';
+import { graph, breadcrumbs, webPage, article, faqPage, howTo } from '@/lib/schema';
+
+export async function getStaticPaths() {
+  const guides = await getGuides();
+  return guides.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const g = entry.data;
+const { Content } = await render(entry);
+const features = (await getFeatures()).filter((f) => g.related.includes(f.id));
+const others = (await getGuides()).filter((x) => x.id !== entry.id);
+const path = `/guides/${entry.id}/`;
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'Guides', path: '/guides/' }, { name: g.title, path }];
+const nodes: object[] = [
+  webPage({ path, title: g.title, description: g.description, modified: g.updated, speakable: ['#answer'] }),
+  article({ path, title: g.title, description: g.description, published: g.published, modified: g.updated, image: `/og/guides/${entry.id}.png` }),
+  howTo({ path, name: g.title, description: g.description, totalTime: g.time, needs: g.needs, steps: g.steps }),
+  breadcrumbs(trail),
+];
+if (g.faqs.length) nodes.push(faqPage(g.faqs, path));
+---
+<Base title={g.title} description={g.description} path={path} og={`guides/${entry.id}`} schema={graph(...nodes)} md={`/guides/${entry.id}.md`} accent="#3B82F6" ogType="article" modified={g.updated}>
+  <article class="doc wrap" style="--accent:#3B82F6">
+    <DocHead trail={trail} kicker={`Guide · about ${g.minutes} min`} title={g.title} answer={g.answer} updated={g.updated} art="stack" accent="#3B82F6" />
+    <div class="doc-grid">
+      <div class="prose">
+        <h2 id="what-you-need">What you need</h2>
+        <ul>{g.needs.map((n) => <li>{n}</li>)}</ul>
+        <h2 id="steps">Steps</h2>
+        <ol class="steps">
+          {g.steps.map((s, i) => <li id={`step-${i + 1}`}><div><h3>{s.name}</h3><p>{s.text}</p></div></li>)}
+        </ol>
+        <Content />
+        {g.faqs.length > 0 && (<><h2 id="faq">Common questions</h2><Faq items={g.faqs} open={1} /></>)}
+      </div>
+      <aside>
+        {features.length > 0 && (
+          <nav class="side-card" aria-label="Related features">
+            <h2>Related features</h2>
+            <ul>{features.map((f) => <li><a href={`/features/${f.id}/`}>{f.data.short}</a></li>)}</ul>
+          </nav>
+        )}
+        <nav class="side-card" aria-label="More guides">
+          <h2>More guides</h2>
+          <ul>{others.map((o) => <li><a href={`/guides/${o.id}/`}>{o.data.title}</a></li>)}</ul>
+        </nav>
+      </aside>
+    </div>
+  </article>
+</Base>

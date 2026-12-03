@@ -1,0 +1,77 @@
+---
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import { site } from '@/data/site';
+import { allPages } from '@/lib/routes';
+import { graph, breadcrumbs, webPage } from '@/lib/schema';
+
+const info = (await allPages()).find((p) => p.path === '/privacy/')!;
+const trail = [{ name: 'LMusic', path: '/' }, { name: 'Privacy', path: '/privacy/' }];
+const schema = graph(webPage({ path: info.path, title: info.title, description: info.description, modified: info.lastmod, speakable: ['#answer'] }), breadcrumbs(trail));
+---
+<Base title="LMusic privacy: what the app and site collect" description={info.description} path={info.path} og="privacy" schema={schema} accent="#18A37A" modified={info.lastmod}>
+  <article class="doc wrap" style="--accent:#18A37A">
+    <DocHead trail={trail} kicker="Privacy" title="Privacy" art="leaf" accent="#18A37A" updated={info.lastmod}
+      answer="LMusic collects nothing about you. The app has no account, no analytics and no advertising software, and your library, listening history and settings stay on your phone. This website sets no cookies and runs no trackers." />
+    <div class="doc-grid">
+      <div class="prose">
+        <h2 id="app">What does the app collect?</h2>
+        <p>Nothing is sent to the people who make LMusic. There is no LMusic server. Your library, playlists, listening history, lyrics and settings are stored in the app's own storage on your phone and leave it only inside a backup file that you create.</p>
+
+        <h2 id="connections">When does the app go online?</h2>
+        <table>
+          <thead><tr><th>Feature</th><th>What is contacted</th><th>What is sent</th><th>How to avoid it</th></tr></thead>
+          <tbody>
+            <tr><td>Synced lyrics</td><td>LRCLIB</td><td>Title, artist, album and length of the song playing</td><td>Turn off "Find synced lyrics online"</td></tr>
+            <tr><td>Tag autofill</td><td>MusicBrainz, Cover Art Archive</td><td>Title, artist and album of the song you tapped Autofill on</td><td>Do not use the online matches</td></tr>
+            <tr><td>Update check</td><td>GitHub</td><td>A request for the latest version number, once a week</td><td>Turn it off in Settings › About</td></tr>
+            <tr><td>Screensaver weather</td><td>Open-Meteo</td><td>An approximate location</td><td>Do not grant location, or turn weather off</td></tr>
+            <tr><td>Streaming</td><td>The online source you chose</td><td>Your searches there and the songs you play from it</td><td>Do not turn on an online source</td></tr>
+            <tr><td>Lofi radio</td><td>The public station you pick</td><td>A normal streaming request</td><td>Use the on-device generator</td></tr>
+            <tr><td>Your own media server</td><td>The server you connected</td><td>Requests for your library and songs</td><td>Do not connect one</td></tr>
+            <tr><td>AI features</td><td>The AI provider whose API key you entered</td><td>Your prompt and song details needed to answer it</td><td>Do not enter an API key</td></tr>
+            <tr><td>Bug reports</td><td>GitHub</td><td>Only what you see in the preview and choose to post</td><td>Do not post the report</td></tr>
+          </tbody>
+        </table>
+        <p>Each of those services has its own privacy policy and sees your IP address, as any website you visit does.</p>
+
+        <h2 id="permissions">Why does the app ask for these permissions?</h2>
+        <table>
+          <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td>Music and audio</td><td>Reading the songs on your phone</td></tr>
+            <tr><td>Photos and media</td><td>Choosing cover art</td></tr>
+            <tr><td>Notifications</td><td>The playback notification and transfer progress</td></tr>
+            <tr><td>Nearby devices, Bluetooth</td><td>Seeing speakers, headphones, your watch and cast devices</td></tr>
+            <tr><td>Camera</td><td>Scanning QR codes for party queue and taste match</td></tr>
+            <tr><td>Location</td><td>Weather on the screensaver</td></tr>
+            <tr><td>Alarms and battery</td><td>The sleep timer, and playing reliably in the background</td></tr>
+          </tbody>
+        </table>
+        <p>Permissions are requested when you first use the feature that needs them, and the rest of the app works if you refuse.</p>
+
+        <h2 id="reports">What is in a bug report?</h2>
+        <p>A report is prepared on your phone and shown to you before anything happens. Passwords, tokens, link parameters, e-mail and IP addresses and folder names are removed. Nothing is sent automatically. You post it yourself, with your own GitHub account.</p>
+
+        <h2 id="site">What does this website collect?</h2>
+        <p>This site is a set of static pages. It sets no cookies, has no analytics or advertising scripts and loads no third-party fonts or scripts. Your light or dark choice is saved in your browser's local storage and never leaves it. The sound demo is generated in your browser and downloads nothing.</p>
+        <p>The site is hosted by Vercel, which keeps standard server logs (IP address, time, page requested) to run and protect the service. The download button links to a file on GitHub, which has its own privacy statement.</p>
+
+        <h2 id="contact">Who do I ask?</h2>
+        <p>Open an issue on <a href={`${site.repo}/issues/new/choose`} rel="noopener">GitHub</a>. Because the code is public, anyone can check these statements against the <a href={site.repo} rel="noopener">source</a>.</p>
+      </div>
+      <aside>
+        <div class="side-card">
+          <h2>In short</h2>
+          <ul>
+            <li>No account</li>
+            <li>No analytics</li>
+            <li>No ads</li>
+            <li>No cookies on this site</li>
+            <li>Data stays on your phone</li>
+          </ul>
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>
