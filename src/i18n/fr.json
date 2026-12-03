@@ -79,7 +79,15 @@
       "curve": "Courbe de réponse en fréquence des réglages actuels de l'égaliseur",
       "band": "Bande {{label}} hertz, en décibels",
       "presets": "Préréglages",
-      "presetNames": ["Plat", "Renfort des graves", "Voix", "Rock", "Électro", "Petits haut-parleurs", "Nuit"],
+      "presetNames": [
+        "Plat",
+        "Renfort des graves",
+        "Voix",
+        "Rock",
+        "Électro",
+        "Petits haut-parleurs",
+        "Nuit"
+      ],
       "hear": "Écouter",
       "hint": "Faites glisser une bande pendant que la boucle joue. Ce sont les valeurs des préréglages de l'application."
     },
@@ -102,7 +110,14 @@
       "field": "Champ",
       "now": "Actuel",
       "new": "Nouveau",
-      "fields": ["Titre", "Artiste", "Album", "Artiste de l'album", "Année", "Piste"],
+      "fields": [
+        "Titre",
+        "Artiste",
+        "Album",
+        "Artiste de l'album",
+        "Année",
+        "Piste"
+      ],
       "unknown": "Inconnu",
       "empty": "Vide",
       "foot": "Appuyez sur Remplissage auto. Dans l'application, vous cochez les champs voulus avant tout enregistrement."
@@ -114,7 +129,15 @@
       "sub": "d'écoute · 142 lectures · 9 % de morceaux passés",
       "bars": "Minutes d'écoute d'exemple par jour de la semaine",
       "minutes": "{{n}} minutes",
-      "days": ["Lun", "Mar", "Mer", "Jeu", "Ven", "Sam", "Dim"],
+      "days": [
+        "Lun",
+        "Mar",
+        "Mer",
+        "Jeu",
+        "Ven",
+        "Sam",
+        "Dim"
+      ],
       "topSong": "Morceau n° 1",
       "topArtist": "Artiste n° 1",
       "streak": "Série",
@@ -154,7 +177,11 @@
       "file": "Sauvegarde LMusic",
       "contents": "Playlists · favoris · historique · paroles · égaliseur · réglages",
       "caption": "Sur un nouveau téléphone, chaque morceau est retrouvé par",
-      "steps": ["Chemin du fichier", "Titre et artiste", "Album et durée"],
+      "steps": [
+        "Chemin du fichier",
+        "Titre et artiste",
+        "Album et durée"
+      ],
       "foot": "Vos compteurs d'écoute retombent ainsi sur les bons morceaux."
     },
     "widgets": {
@@ -228,7 +255,14 @@
     "iconAlt": "L’icône de l’application LMusic : une lettre L blanche avec un point orange, sur un carré sombre aux coins arrondis",
     "iconDownload": "Télécharger l'icône (PNG, 512 × 512)",
     "colours": "Couleurs",
-    "colourNames": ["Encre", "Papier", "Ember", "Menthe", "Lavande", "Pêche"]
+    "colourNames": [
+      "Encre",
+      "Papier",
+      "Ember",
+      "Menthe",
+      "Lavande",
+      "Pêche"
+    ]
   },
   "faq": {
     "byFeature": "Questions sur une fonctionnalité",
@@ -351,5 +385,31 @@
     "more": "En savoir plus",
     "whatItDoes": "Ce que fait LMusic",
     "time": "Durée : environ {{n}} minutes."
+  },
+  "consent": {
+    "aria": "Choix des cookies",
+    "text": "Ce site peut-il compter les visites ? Avec votre accord, il utilise Google Analytics et Microsoft Clarity pour savoir quelles pages sont utiles. Rien n'est chargé tant que vous n'avez pas choisi.",
+    "accept": "Autoriser",
+    "decline": "Non merci",
+    "more": "En savoir plus",
+    "settings": "Paramètres des cookies"
+  },
+  "privacy": {
+    "answerNone": "Ce site ne dépose aucun cookie et n'utilise aucun traceur.",
+    "answerAnalytics": "Ce site n'utilise d'outils de mesure d'audience que si vous l'autorisez.",
+    "siteTitle": "Que collecte ce site ?",
+    "siteNone": [
+      "Ce site est un ensemble de pages statiques. Il ne dépose aucun cookie, n'a aucun script d'analyse ou de publicité et ne charge aucune police ni aucun script tiers. Votre choix du thème clair ou sombre est enregistré dans le stockage local de votre navigateur et n'en sort jamais. La démo sonore est générée dans votre navigateur et ne télécharge rien.",
+      "Le site est hébergé par Vercel, qui conserve des journaux de serveur standards (adresse IP, heure, page demandée) pour faire fonctionner et protéger le service. Le bouton de téléchargement pointe vers un fichier hébergé sur GitHub, qui a sa propre déclaration de confidentialité."
+    ],
+    "siteOther": "Tout le reste reste dans votre navigateur. Votre choix du thème clair ou sombre et votre choix sur les cookies sont enregistrés dans le stockage local et n'en sortent jamais. La démo sonore est générée dans votre navigateur et ne télécharge rien.",
+    "siteAnalytics": [
+      "Seulement ce que vous autorisez. Lors de votre première visite, un bandeau vous demande si ce site peut utiliser deux outils de mesure d'audience. Tant que vous n'avez pas choisi <strong>Autoriser</strong>, aucun outil n'est chargé et aucun cookie n'est déposé. Si votre navigateur envoie un signal Global Privacy Control, il vaut <strong>Non merci</strong>.",
+      "<strong>Google Analytics</strong> compte les visites : les pages lues, le pays et la langue, le type d'appareil, la provenance des visiteurs et l'utilisation du bouton de téléchargement ou de la démo sonore. Google conserve ces données jusqu'à 14 mois et n'enregistre pas les adresses IP. Voir les <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">règles de confidentialité de Google</a>.",
+      "<strong>Microsoft Clarity</strong> enregistre la façon dont les pages sont utilisées, comme les clics, le défilement et des enregistrements de visites, afin de corriger les mises en page déroutantes. Ce site n'a aucun formulaire, il n'y a donc rien de saisi à enregistrer. Voir la <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">déclaration de confidentialité de Microsoft</a>.",
+      "Aucun des deux outils ne sert à la publicité. Vous pouvez changer d'avis à tout moment avec <strong>Paramètres des cookies</strong>, en bas de chaque page. Choisir <strong>Non merci</strong> arrête les deux outils et supprime leurs cookies."
+    ],
+    "askTitle": "À qui poser mes questions ?",
+    "ask": "Ouvrez un ticket sur <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Le code étant public, chacun peut vérifier ces affirmations dans le <a href=\"{{repo}}\" rel=\"noopener\">code source</a>."
   }
 }

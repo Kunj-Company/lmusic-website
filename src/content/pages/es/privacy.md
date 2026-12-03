@@ -3,8 +3,8 @@ title: Privacidad
 seoTitle: 'Privacidad en LMusic: qué recopilan la app y la web'
 description: 'LMusic no tiene cuenta, analítica ni anuncios. Mira exactamente cuándo se conecta la app, por qué pide cada permiso y qué recopila este sitio.'
 kicker: Privacidad
-answer: 'LMusic no recopila nada sobre ti. La app no tiene cuenta, analítica ni software de publicidad, y tu biblioteca, tu historial de escucha y tus ajustes se quedan en tu teléfono. Este sitio web no usa cookies ni rastreadores.'
-updated: 2026-12-03
+answer: "LMusic no recopila nada sobre ti. La app no tiene cuenta, analítica ni software de publicidad, y tu biblioteca, tu historial de escucha y tus ajustes se quedan en tu teléfono. {{siteSentence}}"
+updated: 2026-12-04
 ---
 
 ## ¿Qué recopila la app?
@@ -44,13 +44,3 @@ Los permisos se piden la primera vez que usas la función que los necesita, y el
 ## ¿Qué contiene un informe de error?
 
 El informe se prepara en tu teléfono y se te muestra antes de que pase nada. Se eliminan las contraseñas, los tokens, los parámetros de enlaces, las direcciones de correo e IP y los nombres de carpetas. Nada se envía automáticamente. Lo publicas tú, con tu propia cuenta de GitHub.
-
-## ¿Qué recopila este sitio web?
-
-Este sitio es un conjunto de páginas estáticas. No usa cookies, no tiene scripts de analítica ni de publicidad y no carga fuentes ni scripts de terceros. Tu elección de tema claro u oscuro se guarda en el almacenamiento local de tu navegador y nunca sale de él. La demostración de sonido se genera en tu navegador y no descarga nada.
-
-El sitio está alojado en Vercel, que mantiene registros de servidor estándar (dirección IP, hora, página solicitada) para operar y proteger el servicio. El botón de descarga enlaza a un archivo en GitHub, que tiene su propia declaración de privacidad.
-
-## ¿A quién le pregunto?
-
-Abre una incidencia en [GitHub]({{issuesUrl}}). Como el código es público, cualquiera puede contrastar estas afirmaciones con el [código fuente]({{repo}}).

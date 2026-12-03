@@ -79,7 +79,15 @@
       "curve": "Curva de respuesta en frecuencia de los ajustes actuales del ecualizador",
       "band": "Banda de {{label}} hercios, en decibelios",
       "presets": "Preajustes",
-      "presetNames": ["Plano", "Más graves", "Voz", "Rock", "Electrónica", "Altavoces pequeños", "Noche"],
+      "presetNames": [
+        "Plano",
+        "Más graves",
+        "Voz",
+        "Rock",
+        "Electrónica",
+        "Altavoces pequeños",
+        "Noche"
+      ],
       "hear": "Escúchalo",
       "hint": "Arrastra una banda mientras suena el bucle. Son los mismos valores de los preajustes de la app."
     },
@@ -102,7 +110,14 @@
       "field": "Campo",
       "now": "Ahora",
       "new": "Nuevo",
-      "fields": ["Título", "Artista", "Álbum", "Artista del álbum", "Año", "Pista"],
+      "fields": [
+        "Título",
+        "Artista",
+        "Álbum",
+        "Artista del álbum",
+        "Año",
+        "Pista"
+      ],
       "unknown": "Desconocido",
       "empty": "Vacío",
       "foot": "Toca Autocompletar. En la app marcas los campos que quieres antes de que se guarde nada."
@@ -114,7 +129,15 @@
       "sub": "de escucha · 142 reproducciones · 9 % saltadas",
       "bars": "Minutos de escucha de ejemplo por día de la semana",
       "minutes": "{{n}} minutos",
-      "days": ["Lun", "Mar", "Mié", "Jue", "Vie", "Sáb", "Dom"],
+      "days": [
+        "Lun",
+        "Mar",
+        "Mié",
+        "Jue",
+        "Vie",
+        "Sáb",
+        "Dom"
+      ],
       "topSong": "Canción más escuchada",
       "topArtist": "Artista más escuchado",
       "streak": "Racha",
@@ -154,7 +177,11 @@
       "file": "Copia de seguridad de LMusic",
       "contents": "Playlists · me gusta · historial · letras · ecualizador · ajustes",
       "caption": "En un teléfono nuevo, cada canción se empareja por",
-      "steps": ["Ruta del archivo", "Título y artista", "Álbum y duración"],
+      "steps": [
+        "Ruta del archivo",
+        "Título y artista",
+        "Álbum y duración"
+      ],
       "foot": "Así tus reproducciones quedan en las canciones correctas."
     },
     "widgets": {
@@ -228,7 +255,14 @@
     "iconAlt": "El icono de la app LMusic: una letra L blanca con un punto naranja sobre un cuadrado oscuro redondeado",
     "iconDownload": "Descargar el icono (PNG, 512 × 512)",
     "colours": "Colores",
-    "colourNames": ["Tinta", "Papel", "Brasa", "Menta", "Lavanda", "Durazno"]
+    "colourNames": [
+      "Tinta",
+      "Papel",
+      "Brasa",
+      "Menta",
+      "Lavanda",
+      "Durazno"
+    ]
   },
   "faq": {
     "byFeature": "Preguntas sobre una función",
@@ -351,5 +385,31 @@
     "more": "Más",
     "whatItDoes": "Qué hace LMusic",
     "time": "Tiempo: unos {{n}} minutos."
+  },
+  "consent": {
+    "aria": "Elección de cookies",
+    "text": "¿Podemos contar las visitas? Si nos dejas, este sitio usa Google Analytics y Microsoft Clarity para ver qué páginas ayudan. No se carga nada hasta que elijas.",
+    "accept": "Permitir",
+    "decline": "No, gracias",
+    "more": "Detalles",
+    "settings": "Ajustes de cookies"
+  },
+  "privacy": {
+    "answerNone": "Este sitio web no usa cookies ni rastreadores.",
+    "answerAnalytics": "Este sitio web solo usa analítica si tú lo permites.",
+    "siteTitle": "¿Qué recopila este sitio web?",
+    "siteNone": [
+      "Este sitio es un conjunto de páginas estáticas. No usa cookies, no tiene scripts de analítica ni de publicidad y no carga fuentes ni scripts de terceros. Tu elección de tema claro u oscuro se guarda en el almacenamiento local de tu navegador y nunca sale de él. La demostración de sonido se genera en tu navegador y no descarga nada.",
+      "El sitio está alojado en Vercel, que mantiene registros de servidor estándar (dirección IP, hora, página solicitada) para operar y proteger el servicio. El botón de descarga enlaza a un archivo en GitHub, que tiene su propia declaración de privacidad."
+    ],
+    "siteOther": "Todo lo demás se queda en tu navegador. Tu elección de tema claro u oscuro y tu elección sobre las cookies se guardan en el almacenamiento local y nunca salen de él. La demostración de sonido se genera en tu navegador y no descarga nada.",
+    "siteAnalytics": [
+      "Solo lo que permitas. En tu primera visita, un aviso te pregunta si este sitio puede usar dos herramientas de analítica. Hasta que elijas <strong>Permitir</strong>, no se carga ninguna y no se guarda ninguna cookie. Si tu navegador envía una señal Global Privacy Control, cuenta como <strong>No, gracias</strong>.",
+      "<strong>Google Analytics</strong> cuenta las visitas: qué páginas se leen, el país y el idioma, el tipo de dispositivo, de dónde llegan los visitantes y si se usó el botón de descarga o la demostración de sonido. Google guarda estos datos hasta 14 meses y no almacena direcciones IP. Consulta la <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">política de privacidad de Google</a>.",
+      "<strong>Microsoft Clarity</strong> registra cómo se usan las páginas, por ejemplo clics, desplazamiento y grabaciones de visitas, para poder corregir diseños confusos. Este sitio no tiene formularios, así que no hay nada escrito que grabar. Consulta la <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">declaración de privacidad de Microsoft</a>.",
+      "Ninguna de las dos herramientas se usa para publicidad. Puedes cambiar tu elección cuando quieras con <strong>Ajustes de cookies</strong>, al pie de cada página. Si eliges <strong>No, gracias</strong>, ambas herramientas se detienen y se borran sus cookies."
+    ],
+    "askTitle": "¿A quién le pregunto?",
+    "ask": "Abre una incidencia en <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Como el código es público, cualquiera puede contrastar estas afirmaciones con el <a href=\"{{repo}}\" rel=\"noopener\">código fuente</a>."
   }
 }

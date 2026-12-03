@@ -6,6 +6,7 @@ import Toc from '@/components/Toc.astro';
 import { getPage, pageInfo, activeLocales } from '@/lib/routes';
 import { schemaFor } from '@/lib/schema';
 import { ui, tx } from '@/i18n';
+import { analyticsOn } from '@/data/site';
 import { PAGE_LOOK } from '@/data/looks';
 
 export function getStaticPaths() {
@@ -30,10 +31,18 @@ const colours = ['#18181B', '#FAFAF9', '#C2410C', '#7EE8C4', '#B9AEFF', '#FDE7C8
 ---
 <Base locale={locale} pageKey={info.key} title={info.title} description={info.description} schema={schema} accent={look.accent} modified={info.lastmod}>
   <article class="doc wrap" style={`--accent:${look.accent}`}>
-    <DocHead locale={locale} trail={trail} kicker={page.data.kicker} title={page.data.title} art={look.art} accent={look.accent} updated={info.lastmod} answer={tx(locale, page.data.answer)} />
+    <DocHead locale={locale} trail={trail} kicker={page.data.kicker} title={page.data.title} art={look.art} accent={look.accent} updated={info.lastmod} answer={tx(locale, page.data.answer, { siteSentence: analyticsOn ? t.privacy.answerAnalytics : t.privacy.answerNone })} />
     <div class="doc-grid">
       <div class="prose">
         <Content />
+        {slug === 'privacy' && (
+          <>
+            <h2 id="website">{t.privacy.siteTitle}</h2>
+            {(analyticsOn ? [...t.privacy.siteAnalytics, t.privacy.siteOther, t.privacy.siteNone[1]] : t.privacy.siteNone).map((p) => <p set:html={tx(locale, p)} />)}
+            <h2 id="ask">{t.privacy.askTitle}</h2>
+            <p set:html={tx(locale, t.privacy.ask)} />
+          </>
+        )}
         {slug === 'press' && (
           <>
             <h2 id="icon">{t.press.icon}</h2>
@@ -46,7 +55,7 @@ const colours = ['#18181B', '#FAFAF9', '#C2410C', '#7EE8C4', '#B9AEFF', '#FDE7C8
           </>
         )}
       </div>
-      <aside><Toc locale={locale} headings={headings} /></aside>
+      <aside><Toc locale={locale} headings={headings} extra={slug === 'privacy' ? [{ slug: 'website', text: t.privacy.siteTitle }, { slug: 'ask', text: t.privacy.askTitle }] : []} /></aside>
     </div>
   </article>
 </Base>

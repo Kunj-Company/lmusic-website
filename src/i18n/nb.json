@@ -79,7 +79,15 @@
       "curve": "Frekvensresponskurve for equalizer-innstillingene akkurat nå",
       "band": "Båndet på {{label}} hertz, i desibel",
       "presets": "Forhåndsinnstillinger",
-      "presetNames": ["Flat", "Mer bass", "Vokal", "Rock", "Elektronisk", "Små høyttalere", "Sent på kvelden"],
+      "presetNames": [
+        "Flat",
+        "Mer bass",
+        "Vokal",
+        "Rock",
+        "Elektronisk",
+        "Små høyttalere",
+        "Sent på kvelden"
+      ],
       "hear": "Hør det",
       "hint": "Dra i et bånd mens loopen spiller. Dette er appens egne forhåndsinnstillinger."
     },
@@ -102,7 +110,14 @@
       "field": "Felt",
       "now": "Nå",
       "new": "Nytt",
-      "fields": ["Tittel", "Artist", "Album", "Albumartist", "År", "Spor"],
+      "fields": [
+        "Tittel",
+        "Artist",
+        "Album",
+        "Albumartist",
+        "År",
+        "Spor"
+      ],
       "unknown": "Ukjent",
       "empty": "Tomt",
       "foot": "Trykk på Fyll ut automatisk. I appen krysser du av for feltene du vil ha før noe lagres."
@@ -114,7 +129,15 @@
       "sub": "lyttet · 142 avspillinger · 9 % hoppet over",
       "bars": "Eksempel på lytteminutter per ukedag",
       "minutes": "{{n}} minutter",
-      "days": ["man", "tir", "ons", "tor", "fre", "lør", "søn"],
+      "days": [
+        "man",
+        "tir",
+        "ons",
+        "tor",
+        "fre",
+        "lør",
+        "søn"
+      ],
       "topSong": "Mest spilte sang",
       "topArtist": "Mest spilte artist",
       "streak": "Dager på rad",
@@ -154,7 +177,11 @@
       "file": "LMusic-sikkerhetskopi",
       "contents": "Spillelister · likte sanger · historikk · sangtekster · equalizer · innstillinger",
       "caption": "På en ny mobil kobles hver sang etter",
-      "steps": ["Filbane", "Tittel og artist", "Album og lengde"],
+      "steps": [
+        "Filbane",
+        "Tittel og artist",
+        "Album og lengde"
+      ],
       "foot": "Slik havner avspillingstallene på riktige sanger."
     },
     "widgets": {
@@ -228,7 +255,14 @@
     "iconAlt": "LMusic-appikonet: en hvit L med en oransje prikk på en mørk, avrundet firkant",
     "iconDownload": "Last ned ikonet (PNG, 512 × 512)",
     "colours": "Farger",
-    "colourNames": ["Blekk", "Papir", "Ember", "Mynte", "Lavendel", "Fersken"]
+    "colourNames": [
+      "Blekk",
+      "Papir",
+      "Ember",
+      "Mynte",
+      "Lavendel",
+      "Fersken"
+    ]
   },
   "faq": {
     "byFeature": "Spørsmål om en funksjon",
@@ -351,5 +385,31 @@
     "more": "Mer",
     "whatItDoes": "Dette gjør LMusic",
     "time": "Tid: ca. {{n}} minutter."
+  },
+  "consent": {
+    "aria": "Valg av informasjonskapsler",
+    "text": "Kan vi telle besøk? Med ditt ja bruker nettstedet Google Analytics og Microsoft Clarity for å se hvilke sider som hjelper. Ingenting lastes før du har valgt.",
+    "accept": "Tillat",
+    "decline": "Nei takk",
+    "more": "Detaljer",
+    "settings": "Innstillinger for informasjonskapsler"
+  },
+  "privacy": {
+    "answerNone": "Dette nettstedet setter ingen informasjonskapsler og kjører ingen sporere.",
+    "answerAnalytics": "Dette nettstedet bruker bare analyse hvis du tillater det.",
+    "siteTitle": "Hva samler dette nettstedet inn?",
+    "siteNone": [
+      "Dette nettstedet er et sett med statiske sider. Det setter ingen informasjonskapsler, har ingen analyse- eller reklameskript og laster ingen skrifter eller skript fra tredjeparter. Valget ditt mellom lyst og mørkt lagres i nettleserens lokale lagring og forlater den aldri. Lyddemoen lages i nettleseren din og laster ikke ned noe.",
+      "Nettstedet ligger hos Vercel, som fører vanlige serverlogger (IP-adresse, tidspunkt, forespurt side) for å drive og beskytte tjenesten. Nedlastingsknappen lenker til en fil på GitHub, som har sin egen personvernerklæring."
+    ],
+    "siteOther": "Alt annet blir i nettleseren din. Valget ditt mellom lyst og mørkt og valget ditt om informasjonskapsler lagres i lokal lagring og forlater den aldri. Lyddemoen lages i nettleseren din og laster ikke ned noe.",
+    "siteAnalytics": [
+      "Bare det du tillater. Første gang du besøker nettstedet, spør en melding om det kan bruke to analyseverktøy. Før du velger <strong>Tillat</strong>, lastes ingen av dem, og ingen informasjonskapsel settes. Hvis nettleseren din sender et Global Privacy Control-signal, regnes det som <strong>Nei takk</strong>.",
+      "<strong>Google Analytics</strong> teller besøk: hvilke sider som leses, land og språk, type enhet, hvor besøkende kom fra, og om nedlastingsknappen eller lyddemoen ble brukt. Google lagrer dette i opptil 14 måneder og lagrer ikke IP-adresser. Se <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Googles personvernregler</a>.",
+      "<strong>Microsoft Clarity</strong> registrerer hvordan sidene brukes, for eksempel klikk, rulling og opptak av besøk, slik at forvirrende oppsett kan rettes. Nettstedet har ingen skjemaer, så det finnes ikke noe skrevet å ta opp. Se <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">Microsofts personvernerklæring</a>.",
+      "Ingen av verktøyene brukes til reklame. Du kan endre valget når som helst med <strong>Innstillinger for informasjonskapsler</strong> nederst på hver side. Velger du <strong>Nei takk</strong>, stoppes begge verktøyene, og informasjonskapslene deres slettes."
+    ],
+    "askTitle": "Hvem spør jeg?",
+    "ask": "Opprett en sak på <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Fordi koden er offentlig, kan alle sjekke disse påstandene mot <a href=\"{{repo}}\" rel=\"noopener\">kildekoden</a>."
   }
 }

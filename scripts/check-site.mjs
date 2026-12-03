@@ -61,6 +61,9 @@ for (const file of pages) {
     if (desc.length < lo || desc.length > hi) add(name, `description is ${desc.length} characters (${lo} to ${hi})`);
   }
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) add(name, 'needs exactly one <h1>');
+  // Visible text only: the phone drawing keeps a {{n}} template in an attribute for its script.
+  const raw = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').match(/\{\{\w+\}\}/);
+  if (raw) add(name, `unfilled placeholder ${raw[0]}`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(m[0])) add(name, '<img> without alt');
   for (const m of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
     if (m[1].startsWith('/_astro/')) continue;

@@ -3,8 +3,8 @@ title: Privacy
 seoTitle: 'LMusic privacy: what the app and site collect'
 description: LMusic has no account, analytics or ads. See exactly when the app goes online, why it asks for each permission and what this site collects.
 kicker: Privacy
-answer: LMusic collects nothing about you. The app has no account, no analytics and no advertising software, and your library, listening history and settings stay on your phone. This website sets no cookies and runs no trackers.
-updated: 2026-12-03
+answer: "LMusic collects nothing about you. The app has no account, no analytics and no advertising software, and your library, listening history and settings stay on your phone. {{siteSentence}}"
+updated: 2026-12-04
 ---
 
 ## What does the app collect?
@@ -44,13 +44,3 @@ Permissions are requested when you first use the feature that needs them, and th
 ## What is in a bug report?
 
 A report is prepared on your phone and shown to you before anything happens. Passwords, tokens, link parameters, e-mail and IP addresses and folder names are removed. Nothing is sent automatically. You post it yourself, with your own GitHub account.
-
-## What does this website collect?
-
-This site is a set of static pages. It sets no cookies, has no analytics or advertising scripts and loads no third-party fonts or scripts. Your light or dark choice is saved in your browser's local storage and never leaves it. The sound demo is generated in your browser and downloads nothing.
-
-The site is hosted by Vercel, which keeps standard server logs (IP address, time, page requested) to run and protect the service. The download button links to a file on GitHub, which has its own privacy statement.
-
-## Who do I ask?
-
-Open an issue on [GitHub]({{issuesUrl}}). Because the code is public, anyone can check these statements against the [source]({{repo}}).
