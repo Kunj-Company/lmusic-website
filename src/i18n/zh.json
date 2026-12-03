@@ -388,7 +388,7 @@
   },
   "consent": {
     "aria": "Cookie 选择",
-    "text": "可以统计访问量吗？经你同意，本站会使用 Google Analytics 和 Microsoft Clarity 来了解哪些页面有用。你做出选择之前，不会加载任何内容。",
+    "text": "可以统计访问量吗？经你同意，本站会使用第三方统计分析工具，收集匿名、不敏感的使用数据，以了解哪些页面有用。你做出选择之前，不会加载任何内容。",
     "accept": "允许",
     "decline": "不用了",
     "more": "详情",
@@ -404,10 +404,9 @@
     ],
     "siteOther": "其他一切都留在你的浏览器里。你选的浅色或深色模式，以及你的 cookie 选择，都保存在本地存储里，不会离开浏览器。声音演示在你的浏览器里生成，不下载任何内容。",
     "siteAnalytics": [
-      "只收集你允许的内容。首次访问时，会有一条提示询问本站能否使用两个统计分析工具。在你选择<strong>允许</strong>之前，两个工具都不会加载，也不会设置任何 cookie。如果你的浏览器发送 Global Privacy Control 信号，就视为选择了<strong>不用了</strong>。",
-      "<strong>Google Analytics</strong> 统计访问情况：读了哪些页面、国家和语言、设备类型、访客从哪里来，以及是否使用了下载按钮或声音演示。Google 最多保留这些数据 14 个月，并且不存储 IP 地址。详见<a href=\"https://policies.google.com/privacy\" rel=\"noopener\">Google 隐私权政策</a>。",
-      "<strong>Microsoft Clarity</strong> 记录页面的使用方式，例如点击、滚动和访问回放，以便改进让人困惑的布局。本站没有表单，所以没有任何输入内容可记录。详见<a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">Microsoft 隐私声明</a>。",
-      "这两个工具都不用于广告。你可以随时通过每个页面底部的<strong>Cookie 设置</strong>更改选择。选择<strong>不用了</strong>会停止两个工具并删除它们的 cookie。"
+      "只收集你允许的内容。首次访问时，会有一条提示询问本站能否使用统计分析。在你选择<strong>允许</strong>之前，不会加载任何统计分析工具，也不会设置任何 cookie。如果你的浏览器发送 Global Privacy Control 信号，就视为选择了<strong>不用了</strong>。",
+      "经你同意，第三方统计分析工具会收集匿名、不敏感的使用数据：读了哪些页面、页面的滚动和点击情况、国家和语言、设备类型、访客从哪里来，以及是否使用了下载按钮或声音演示。它们不会收集你的姓名、电子邮件地址或你输入的任何内容。数据最多保留 14 个月，只用于改进本站。",
+      "统计分析从不用于广告。你可以随时通过每个页面底部的<strong>Cookie 设置</strong>更改选择。选择<strong>不用了</strong>会停止统计分析并删除相关 cookie。"
     ],
     "askTitle": "有问题找谁？",
     "ask": "在 <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a> 上提交 issue。因为代码是公开的，任何人都可以对照<a href=\"{{repo}}\" rel=\"noopener\">源代码</a>核实这些说法。"
