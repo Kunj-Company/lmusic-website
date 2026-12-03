@@ -388,7 +388,7 @@
   },
   "consent": {
     "aria": "Choix des cookies",
-    "text": "Ce site peut-il compter les visites ? Avec votre accord, il utilise Google Analytics et Microsoft Clarity pour savoir quelles pages sont utiles. Rien n'est chargé tant que vous n'avez pas choisi.",
+    "text": "Ce site peut-il compter les visites ? Avec votre accord, il utilise des outils de mesure d'audience tiers qui recueillent des données d'utilisation anonymes et non sensibles, pour savoir quelles pages sont utiles. Rien n'est chargé tant que vous n'avez pas choisi.",
     "accept": "Autoriser",
     "decline": "Non merci",
     "more": "En savoir plus",
@@ -404,10 +404,9 @@
     ],
     "siteOther": "Tout le reste reste dans votre navigateur. Votre choix du thème clair ou sombre et votre choix sur les cookies sont enregistrés dans le stockage local et n'en sortent jamais. La démo sonore est générée dans votre navigateur et ne télécharge rien.",
     "siteAnalytics": [
-      "Seulement ce que vous autorisez. Lors de votre première visite, un bandeau vous demande si ce site peut utiliser deux outils de mesure d'audience. Tant que vous n'avez pas choisi <strong>Autoriser</strong>, aucun outil n'est chargé et aucun cookie n'est déposé. Si votre navigateur envoie un signal Global Privacy Control, il vaut <strong>Non merci</strong>.",
-      "<strong>Google Analytics</strong> compte les visites : les pages lues, le pays et la langue, le type d'appareil, la provenance des visiteurs et l'utilisation du bouton de téléchargement ou de la démo sonore. Google conserve ces données jusqu'à 14 mois et n'enregistre pas les adresses IP. Voir les <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">règles de confidentialité de Google</a>.",
-      "<strong>Microsoft Clarity</strong> enregistre la façon dont les pages sont utilisées, comme les clics, le défilement et des enregistrements de visites, afin de corriger les mises en page déroutantes. Ce site n'a aucun formulaire, il n'y a donc rien de saisi à enregistrer. Voir la <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">déclaration de confidentialité de Microsoft</a>.",
-      "Aucun des deux outils ne sert à la publicité. Vous pouvez changer d'avis à tout moment avec <strong>Paramètres des cookies</strong>, en bas de chaque page. Choisir <strong>Non merci</strong> arrête les deux outils et supprime leurs cookies."
+      "Seulement ce que vous autorisez. Lors de votre première visite, un bandeau vous demande si ce site peut mesurer son audience. Tant que vous n'avez pas choisi <strong>Autoriser</strong>, aucun outil de mesure n'est chargé et aucun cookie n'est déposé. Si votre navigateur envoie un signal Global Privacy Control, il vaut <strong>Non merci</strong>.",
+      "Avec votre accord, des outils de mesure d'audience tiers recueillent des données d'utilisation anonymes et non sensibles : les pages lues, le défilement et les clics, le pays et la langue, le type d'appareil, la provenance des visiteurs et l'utilisation du bouton de téléchargement ou de la démo sonore. Ils ne recueillent ni votre nom, ni votre adresse e-mail, ni rien de ce que vous saisissez. Les données sont conservées jusqu'à 14 mois et servent uniquement à améliorer ce site.",
+      "La mesure d'audience ne sert jamais à la publicité. Vous pouvez changer d'avis à tout moment avec <strong>Paramètres des cookies</strong>, en bas de chaque page. Choisir <strong>Non merci</strong> arrête la mesure d'audience et supprime ses cookies."
     ],
     "askTitle": "À qui poser mes questions ?",
     "ask": "Ouvrez un ticket sur <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Le code étant public, chacun peut vérifier ces affirmations dans le <a href=\"{{repo}}\" rel=\"noopener\">code source</a>."

@@ -388,7 +388,7 @@
   },
   "consent": {
     "aria": "Pilihan cookie",
-    "text": "Bolehkah situs ini menghitung kunjungan? Dengan izin Anda, situs ini memakai Google Analytics dan Microsoft Clarity untuk melihat halaman mana yang membantu. Tidak ada yang dimuat sebelum Anda memilih.",
+    "text": "Bolehkah situs ini menghitung kunjungan? Dengan izin Anda, situs ini memakai alat analitik pihak ketiga yang mengumpulkan data penggunaan anonim dan tidak sensitif, untuk melihat halaman mana yang membantu. Tidak ada yang dimuat sebelum Anda memilih.",
     "accept": "Izinkan",
     "decline": "Tidak, terima kasih",
     "more": "Detail",
@@ -404,10 +404,9 @@
     ],
     "siteOther": "Semua hal lain tetap di browser Anda. Pilihan tema terang atau gelap dan pilihan cookie Anda disimpan di penyimpanan lokal dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.",
     "siteAnalytics": [
-      "Hanya yang Anda izinkan. Saat pertama kali berkunjung, sebuah pemberitahuan menanyakan apakah situs ini boleh memakai dua alat analitik. Sebelum Anda memilih <strong>Izinkan</strong>, tidak ada alat yang dimuat dan tidak ada cookie yang dipasang. Jika browser Anda mengirim sinyal Global Privacy Control, itu dianggap sebagai <strong>Tidak, terima kasih</strong>.",
-      "<strong>Google Analytics</strong> menghitung kunjungan: halaman mana yang dibaca, negara dan bahasa, jenis perangkat, dari mana pengunjung datang, serta apakah tombol unduh atau demo suara dipakai. Google menyimpan data ini hingga 14 bulan dan tidak menyimpan alamat IP. Lihat <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">kebijakan privasi Google</a>.",
-      "<strong>Microsoft Clarity</strong> merekam cara halaman dipakai, seperti klik, gulir, dan rekaman kunjungan, agar tata letak yang membingungkan bisa diperbaiki. Situs ini tidak punya formulir, jadi tidak ada ketikan yang direkam. Lihat <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">pernyataan privasi Microsoft</a>.",
-      "Kedua alat ini tidak dipakai untuk iklan. Anda bisa mengubah pilihan kapan saja lewat <strong>Pengaturan cookie</strong> di bagian bawah setiap halaman. Memilih <strong>Tidak, terima kasih</strong> menghentikan kedua alat dan menghapus cookie-nya."
+      "Hanya yang Anda izinkan. Saat pertama kali berkunjung, sebuah pemberitahuan menanyakan apakah situs ini boleh memakai analitik. Sebelum Anda memilih <strong>Izinkan</strong>, tidak ada alat analitik yang dimuat dan tidak ada cookie yang dipasang. Jika browser Anda mengirim sinyal Global Privacy Control, itu dianggap sebagai <strong>Tidak, terima kasih</strong>.",
+      "Dengan izin Anda, alat analitik pihak ketiga mengumpulkan data penggunaan anonim dan tidak sensitif: halaman mana yang dibaca, cara halaman digulir dan diklik, negara dan bahasa, jenis perangkat, dari mana pengunjung datang, serta apakah tombol unduh atau demo suara dipakai. Alat ini tidak mengumpulkan nama, alamat email, atau apa pun yang Anda ketik. Data disimpan hingga 14 bulan dan hanya dipakai untuk memperbaiki situs ini.",
+      "Analitik tidak pernah dipakai untuk iklan. Anda bisa mengubah pilihan kapan saja lewat <strong>Pengaturan cookie</strong> di bagian bawah setiap halaman. Memilih <strong>Tidak, terima kasih</strong> menghentikan analitik dan menghapus cookie-nya."
     ],
     "askTitle": "Kepada siapa saya bertanya?",
     "ask": "Buat issue di <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Karena kodenya terbuka, siapa pun bisa memeriksa pernyataan ini dengan membandingkannya dengan <a href=\"{{repo}}\" rel=\"noopener\">kode sumbernya</a>."

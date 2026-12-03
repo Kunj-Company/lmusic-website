@@ -388,7 +388,7 @@
   },
   "consent": {
     "aria": "Elección de cookies",
-    "text": "¿Podemos contar las visitas? Si nos dejas, este sitio usa Google Analytics y Microsoft Clarity para ver qué páginas ayudan. No se carga nada hasta que elijas.",
+    "text": "¿Podemos contar las visitas? Si nos dejas, este sitio usa herramientas de analítica de terceros que recogen datos de uso anónimos y no sensibles, para ver qué páginas ayudan. No se carga nada hasta que elijas.",
     "accept": "Permitir",
     "decline": "No, gracias",
     "more": "Detalles",
@@ -404,10 +404,9 @@
     ],
     "siteOther": "Todo lo demás se queda en tu navegador. Tu elección de tema claro u oscuro y tu elección sobre las cookies se guardan en el almacenamiento local y nunca salen de él. La demostración de sonido se genera en tu navegador y no descarga nada.",
     "siteAnalytics": [
-      "Solo lo que permitas. En tu primera visita, un aviso te pregunta si este sitio puede usar dos herramientas de analítica. Hasta que elijas <strong>Permitir</strong>, no se carga ninguna y no se guarda ninguna cookie. Si tu navegador envía una señal Global Privacy Control, cuenta como <strong>No, gracias</strong>.",
-      "<strong>Google Analytics</strong> cuenta las visitas: qué páginas se leen, el país y el idioma, el tipo de dispositivo, de dónde llegan los visitantes y si se usó el botón de descarga o la demostración de sonido. Google guarda estos datos hasta 14 meses y no almacena direcciones IP. Consulta la <a href=\"https://policies.google.com/privacy\" rel=\"noopener\">política de privacidad de Google</a>.",
-      "<strong>Microsoft Clarity</strong> registra cómo se usan las páginas, por ejemplo clics, desplazamiento y grabaciones de visitas, para poder corregir diseños confusos. Este sitio no tiene formularios, así que no hay nada escrito que grabar. Consulta la <a href=\"https://privacy.microsoft.com/privacystatement\" rel=\"noopener\">declaración de privacidad de Microsoft</a>.",
-      "Ninguna de las dos herramientas se usa para publicidad. Puedes cambiar tu elección cuando quieras con <strong>Ajustes de cookies</strong>, al pie de cada página. Si eliges <strong>No, gracias</strong>, ambas herramientas se detienen y se borran sus cookies."
+      "Solo lo que permitas. En tu primera visita, un aviso te pregunta si este sitio puede usar analítica. Hasta que elijas <strong>Permitir</strong>, no se carga ninguna herramienta de analítica y no se guarda ninguna cookie. Si tu navegador envía una señal Global Privacy Control, cuenta como <strong>No, gracias</strong>.",
+      "Si nos dejas, herramientas de analítica de terceros recogen datos de uso anónimos y no sensibles: qué páginas se leen, cómo se desplazan y dónde se hace clic, el país y el idioma, el tipo de dispositivo, de dónde llegan los visitantes y si se usó el botón de descarga o la demostración de sonido. No recogen tu nombre, tu correo electrónico ni nada de lo que escribas. Los datos se guardan hasta 14 meses y solo se usan para mejorar este sitio.",
+      "La analítica nunca se usa para publicidad. Puedes cambiar tu elección cuando quieras con <strong>Ajustes de cookies</strong>, al pie de cada página. Si eliges <strong>No, gracias</strong>, la analítica se detiene y se borran sus cookies."
     ],
     "askTitle": "¿A quién le pregunto?",
     "ask": "Abre una incidencia en <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Como el código es público, cualquiera puede contrastar estas afirmaciones con el <a href=\"{{repo}}\" rel=\"noopener\">código fuente</a>."

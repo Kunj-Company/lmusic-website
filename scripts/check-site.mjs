@@ -24,6 +24,12 @@ const files = [];
   }
 })(dist);
 const rel = (f) => path.relative(dist, f);
+const ANALYTICS_TOOLS = /google analytics|\bclarity\b|microsoft|\bgtag\b|tag manager/i;
+
+for (const file of files.filter((f) => /\.(md|txt)$/.test(f))) {
+  const hit = fs.readFileSync(file, 'utf8').match(ANALYTICS_TOOLS);
+  if (hit) add(rel(file), `names an analytics tool ("${hit[0]}")`);
+}
 
 for (const file of files.filter((f) => /\.(html|txt|xml|md|json|webmanifest|js|css)$/.test(f))) {
   const text = fs.readFileSync(file, 'utf8');
@@ -62,8 +68,12 @@ for (const file of pages) {
   }
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) add(name, 'needs exactly one <h1>');
   // Visible text only: the phone drawing keeps a {{n}} template in an attribute for its script.
-  const raw = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ').match(/\{\{\w+\}\}/);
+  const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
+  const raw = visible.match(/\{\{\w+\}\}/);
   if (raw) add(name, `unfilled placeholder ${raw[0]}`);
+  // The site says it uses analytics but never names the tools (owner's decision, 2026-12-04).
+  const tool = visible.match(ANALYTICS_TOOLS);
+  if (tool) add(name, `names an analytics tool ("${tool[0]}")`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(m[0])) add(name, '<img> without alt');
   for (const m of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
     if (m[1].startsWith('/_astro/')) continue;
