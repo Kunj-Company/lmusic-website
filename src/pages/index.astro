@@ -1,0 +1,332 @@
+---
+import Base from '@/layouts/Base.astro';
+import Cover from '@/components/Cover.astro';
+import Faq from '@/components/Faq.astro';
+import '@/styles/home.css';
+import { site, apkUrl, apkMegabytes } from '@/data/site';
+import { homeFaqs } from '@/data/faq';
+import { demoSongs, demoLyrics, demoWeek } from '@/data/demo';
+import { EQ_LABELS, EQ_PRESETS, curvePath, CURVE_W, CURVE_H } from '@/data/eq';
+import { getFeatures, allPages, longDate } from '@/lib/routes';
+import { graph, organization, person, website, app, webPage } from '@/lib/schema';
+
+const features = await getFeatures();
+const home = (await allPages())[0];
+const readTime = (body = '') => {
+  const secs = Math.round((body.split(/\s+/).length / 230) * 60);
+  return `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+};
+const startPreset = EQ_PRESETS.find((p) => p.id === 'rock')!;
+const weekMax = Math.max(...demoWeek.map((d) => d.min));
+const weekTotal = demoWeek.reduce((a, d) => a + d.min, 0);
+const first = features[0];
+const schema = graph(
+  organization(), person(), website(), app(),
+  webPage({ path: '/', title: home.title, description: home.description, modified: home.lastmod, speakable: ['#definition', '.track .lede'] }),
+);
+---
+<Base title={home.title} description={home.description} path="/" og="home" schema={schema} md="/index.md" modified={home.lastmod}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">Music player for Android and Wear OS</p>
+        <h1>The music player that plays <em>your</em> music first.</h1>
+        <p class="lede" id="definition">{site.definition}</p>
+        <div class="cta">
+          <a class="btn" href={apkUrl} data-download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+            Download APK
+          </a>
+          <a class="btn ghost" href="#tracklist">See the tracklist</a>
+        </div>
+        <p class="hero-note">Version {site.version} · {apkMegabytes} MB · released {longDate(new Date(site.versionDate))} · <a href="/guides/install-lmusic-apk/">how to install</a></p>
+        <dl class="facts hero-facts">
+          <div><dt>Price</dt><dd>Free, no ads</dd></div>
+          <div><dt>Licence</dt><dd>MIT, open source</dd></div>
+          <div><dt>Phone</dt><dd>{site.minAndroid}+</dd></div>
+          <div><dt>Watch</dt><dd>{site.minWear}+</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage">
+        <div class="phone" data-phone aria-label="A drawing of LMusic's now-playing screen. It follows the section you are reading.">
+          <div class="phone-top"><span>Now playing</span><span data-phone-count>01 / {String(features.length).padStart(2, '0')}</span></div>
+          <div class="phone-art" data-phone-art><Cover art={first.data.art} accent={first.data.accent} /></div>
+          <div class="phone-meta">
+            <b data-phone-title>{first.data.short}</b>
+            <span data-phone-sub>{first.data.kicker} · LMusic {site.version}</span>
+          </div>
+          <div class="seek" aria-hidden="true"><div class="seek-fill"></div><div class="seek-thumb"></div></div>
+          <div class="phone-ctl">
+            <button type="button" data-mini-prev aria-label="Previous section"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg></button>
+            <button type="button" class="play" data-audio-toggle aria-pressed="false" aria-label="Play a short lofi loop made in your browser">
+              <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+            </button>
+            <button type="button" data-mini-next aria-label="Next section"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg></button>
+          </div>
+          <p class="phone-hint">Press play. The loop is generated in your browser, the way LMusic's lofi space makes music on the phone.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tracklist" id="tracklist" aria-labelledby="tracklist-h">
+    <div class="wrap">
+      <div class="tl-head">
+        <h2 id="tracklist-h">Ten tracks. One player.</h2>
+        <p>This page is laid out like an album. Each track is one thing LMusic does. Scroll to seek, or pick a track.</p>
+      </div>
+      <ol class="tl">
+        {features.map((f) => (
+          <li style={`--accent:${f.data.accent}`}>
+            <a href={`#track-${f.data.track}`}>
+              <span class="tl-no">{String(f.data.track).padStart(2, '0')}</span>
+              <span class="tl-title">{f.data.short}</span>
+              <span class="tl-sub">{f.data.points[0]}</span>
+              <span class="tl-time" title="Reading time of the full page">{readTime(f.body)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {features.map((f, i) => (
+    <section class="track" id={`track-${f.data.track}`} data-track data-track-title={f.data.short} data-accent={f.data.accent} data-kicker={f.data.kicker} style={`--accent:${f.data.accent}`} aria-labelledby={`track-h-${f.data.track}`}>
+      <div class:list={['wrap', 'track-grid', { flip: i % 2 === 1 }]}>
+        <div class="track-copy">
+          <div class="track-tag">
+            <Cover art={f.data.art} accent={f.data.accent} />
+            <span class="track-no" aria-hidden="true">{String(f.data.track).padStart(2, '0')}</span>
+            <p class="kicker">{f.data.kicker}</p>
+          </div>
+          <h2 id={`track-h-${f.data.track}`}>{f.data.title}</h2>
+          <p class="lede">{f.data.answer}</p>
+          <ul class="points">{f.data.points.map((p) => <li>{p}</li>)}</ul>
+          <a class="more" href={`/features/${f.id}/`}>Liner notes: {f.data.short.toLowerCase()}<span aria-hidden="true"> →</span></a>
+        </div>
+
+        <div class="track-stage">
+          {f.id === 'offline-music-player' && (
+            <div class="card demo lib">
+              <div class="demo-bar"><span class="pill ok">Airplane mode on</span><span class="demo-cap">Still playing</span></div>
+              <ul class="songs">
+                {demoSongs.slice(0, 5).map((s, n) => (
+                  <li class:list={{ now: n === 1 }}>
+                    <Cover art={s.art} accent={s.accent} />
+                    <span><b>{s.title}</b><i>{s.artist} · {s.album}</i></span>
+                    <span class="len">{s.len}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="demo-foot">Invented songs, drawn for this page. Your own library goes here.</p>
+            </div>
+          )}
+
+          {f.id === 'equalizer' && (
+            <div class="card demo eq" data-eq>
+              <div class="demo-bar">
+                <span class="demo-cap">Graphic · 10 bands</span>
+                <span class="eq-actions">
+                  <button type="button" class="chip" data-eq-undo disabled>Undo</button>
+                  <button type="button" class="chip" data-eq-compare aria-pressed="false" title="Hold to hear the sound without the equalizer">Hold to compare</button>
+                </span>
+              </div>
+              <svg class="eq-curve" viewBox={`0 0 ${CURVE_W} ${CURVE_H}`} preserveAspectRatio="none" role="img" aria-label="Frequency response curve of the current equalizer settings">
+                <path d={`M0 ${CURVE_H / 2}H${CURVE_W}`} class="zero" />
+                <path d={`${curvePath(startPreset.gains)}L${CURVE_W} ${CURVE_H}L0 ${CURVE_H}Z`} class="fill" data-eq-fill />
+                <path d={curvePath(startPreset.gains)} class="line" data-eq-line />
+              </svg>
+              <div class="eq-bands">
+                {EQ_LABELS.map((label, b) => (
+                  <label class="band">
+                    <output>{startPreset.gains[b] > 0 ? '+' : ''}{startPreset.gains[b]}</output>
+                    <input type="range" min="-12" max="12" step="0.5" value={startPreset.gains[b]} aria-label={`${label} hertz band, in decibels`} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+              <div class="chips" role="group" aria-label="Presets">
+                {EQ_PRESETS.map((p) => (
+                  <button type="button" class="chip" data-eq-preset={p.gains.join(',')} aria-pressed={p.id === startPreset.id ? 'true' : 'false'}>{p.name}</button>
+                ))}
+              </div>
+              <div class="demo-play">
+                <button type="button" class="btn small" data-audio-toggle aria-pressed="false">
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+                  <span>Hear it</span>
+                </button>
+                <p>Drag a band while the loop plays. These are the app's own preset values.</p>
+              </div>
+            </div>
+          )}
+
+          {f.id === 'synced-lyrics' && (
+            <div class="card demo lyr">
+              <div class="demo-bar"><span class="pill">Synced</span><span class="demo-cap">Follows the loop when it plays</span></div>
+              <ol class="lyrics" data-lyrics>
+                {demoLyrics.map((line, n) => <li class:list={{ on: n === 2 }}>{line}</li>)}
+              </ol>
+            </div>
+          )}
+
+          {f.id === 'tag-editor' && (
+            <div class="card demo tags" data-tags>
+              <div class="demo-bar"><span class="demo-cap">track07_final(2).mp3</span><button type="button" class="chip" data-autofill aria-pressed="false">Autofill</button></div>
+              <table class="diff">
+                <thead><tr><th scope="col">Field</th><th scope="col">Now</th><th scope="col">New</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Title</th><td>track07_final(2)</td><td>Night Bus Home</td></tr>
+                  <tr><th scope="row">Artist</th><td class="empty">Unknown</td><td>Sol Varga</td></tr>
+                  <tr><th scope="row">Album</th><td class="empty">Empty</td><td>Route 9</td></tr>
+                  <tr><th scope="row">Album artist</th><td class="empty">Empty</td><td>Sol Varga</td></tr>
+                  <tr><th scope="row">Year</th><td class="empty">Empty</td><td>2024</td></tr>
+                  <tr><th scope="row">Track</th><td class="empty">Empty</td><td>7</td></tr>
+                </tbody>
+              </table>
+              <p class="demo-foot">Press Autofill. In the app you tick the fields you want before anything is saved.</p>
+            </div>
+          )}
+
+          {f.id === 'listening-stats' && (
+            <div class="card demo stats">
+              <div class="demo-bar"><span class="pill">This week</span><span class="demo-cap">Sample data</span></div>
+              <div class="stat-big"><b>{Math.floor(weekTotal / 60)} h {weekTotal % 60} min</b><span>listened · 142 plays · 9% skipped</span></div>
+              <ol class="bars" aria-label="Sample listening minutes by weekday">
+                {demoWeek.map((d) => (
+                  <li><span class="bar" style={`--h:${(d.min / weekMax) * 100}%`}><span class="sr-only">{d.min} minutes</span></span><span>{d.day}</span></li>
+                ))}
+              </ol>
+              <ul class="tops">
+                <li><span>Top song</span><b>Low Tide Radio</b></li>
+                <li><span>Top artist</span><b>Mira Okonjo</b></li>
+                <li><span>Streak</span><b>12 days</b></li>
+              </ul>
+            </div>
+          )}
+
+          {f.id === 'spaces' && (
+            <div class="card demo spaces">
+              <div class="demo-bar"><span class="pill">Lofi space</span><span class="demo-cap">Made in your browser</span></div>
+              <p class="spaces-lead">Build the loop from its layers.</p>
+              <div class="chips" role="group" aria-label="Layers of the lofi loop">
+                <button type="button" class="chip" data-layer="drums" aria-pressed="true">Drums</button>
+                <button type="button" class="chip" data-layer="melody" aria-pressed="true">Melody</button>
+                <button type="button" class="chip" data-layer="crackle" aria-pressed="true">Crackle</button>
+                <button type="button" class="chip" data-layer="rain" aria-pressed="false">Rain</button>
+              </div>
+              <div class="demo-play">
+                <button type="button" class="btn small" data-audio-toggle aria-pressed="false">
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+                  <span>Play the loop</span>
+                </button>
+                <p>The app's generator adds mood, tempo, key, swing, tape wobble and warmth.</p>
+              </div>
+            </div>
+          )}
+
+          {f.id === 'wear-os' && (
+            <div class="demo watch-wrap">
+              <div class="watch" data-watch data-index="1" tabindex="0" role="group" aria-label="A drawing of the watch app. Use the arrow keys or the buttons to turn the bezel.">
+                <div class="bezel" data-bezel aria-hidden="true">
+                  {Array.from({ length: 24 }, (_, t) => <i style={`--a:${t * 15}deg`}></i>)}
+                </div>
+                <div class="watch-screen">
+                  <ul data-watch-list>
+                    {demoSongs.map((s) => <li><b>{s.title}</b><span>{s.artist}</span></li>)}
+                  </ul>
+                </div>
+              </div>
+              <div class="watch-ctl">
+                <button type="button" class="chip" data-watch-step="-1" aria-label="Turn the bezel one click back">↺ Click</button>
+                <span aria-live="polite" data-watch-live>Low Tide Radio</span>
+                <button type="button" class="chip" data-watch-step="1" aria-label="Turn the bezel one click forward">Click ↻</button>
+              </div>
+              <p class="demo-foot">Drag the bezel. One click moves one song, as on the watch.</p>
+            </div>
+          )}
+
+          {f.id === 'streaming' && (
+            <div class="card demo stream" data-stream>
+              <div class="search-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>night bus</div>
+              <div class="chips" role="group" aria-label="Where to search">
+                <span class="chip on">Your library</span>
+                <button type="button" class="chip" data-online aria-pressed="false">Online</button>
+              </div>
+              <ul class="songs">
+                <li><Cover art="lines" accent="#8B7CF6" /><span><b>Night Bus Home</b><i>Sol Varga · on your phone</i></span></li>
+                <li class="online"><Cover art="waves" accent="#A855F7" /><span><b>Night Bus (Live)</b><i>Sol Varga · online</i></span></li>
+                <li class="online"><Cover art="orbit" accent="#A855F7" /><span><b>Night Bus Radio</b><i>Station · online</i></span></li>
+              </ul>
+              <p class="demo-foot" data-stream-note>Nothing has left the phone. Turn on Online to search further.</p>
+            </div>
+          )}
+
+          {f.id === 'backup' && (
+            <div class="card demo backup">
+              <div class="file"><Cover art="stack" accent="#8C7A54" /><span><b>LMusic backup</b><i>Playlists · likes · history · lyrics · equalizer · settings</i></span></div>
+              <p class="demo-cap">On a new phone, each song is matched by</p>
+              <ol class="steps3">
+                <li><b>1</b>File path</li>
+                <li><b>2</b>Title and artist</li>
+                <li><b>3</b>Album and length</li>
+              </ol>
+              <p class="demo-foot">So your play counts land on the right songs.</p>
+            </div>
+          )}
+
+          {f.id === 'everyday' && (
+            <div class="demo widgets" aria-label="A drawing of LMusic's home-screen widgets">
+              <div class="w w-now card"><Cover art="spark" accent="#E2603A" /><span><b>Ember Season</b><i>Halden</i></span></div>
+              <div class="w w-art"><Cover art="rings" accent="#C2410C" /></div>
+              <div class="w w-stat card"><i>This week</i><b>8 h 33</b></div>
+              <div class="w w-queue card"><i>Queue</i><span>Paper Lanterns</span><span>Low Tide Radio</span><span>Glass Orchard</span></div>
+              <div class="w w-garden card"><Cover art="leaf" accent="#5C9E31" /><span><i>Garden</i><b>Day 30</b></span></div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="outro">
+    <div class="wrap outro-grid">
+      <div>
+        <p class="kicker">Questions</p>
+        <h2>Quick answers</h2>
+        <p class="lede">The short version. The <a href="/faq/">full FAQ</a> has more.</p>
+      </div>
+      <Faq items={homeFaqs} open={1} />
+    </div>
+  </section>
+
+  <section class="origin">
+    <div class="wrap origin-grid">
+      <div>
+        <p class="kicker">Where it comes from</p>
+        <h2>Built on PixelPlayer, in the open</h2>
+      </div>
+      <div class="origin-copy">
+        <p>LMusic starts from <a href="/compare/lmusic-vs-pixelplayer/">PixelPlayer</a>, an open-source Android player by theovilardo and contributors, at its last MIT-licensed version. It adds the Yuyu design, the equalizer, a deeper tag editor, lifetime stats, Spaces and a watch app that stands on its own.</p>
+        <p>It is made by <a href="/about/">{site.author.name}</a> and published by {site.org.name}. The <a href={site.repo} rel="noopener">source code</a> is public, and every release is listed in the <a href="/changelog/">changelog</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="wrap">
+      <h2>Your music is already on your phone. Press play.</h2>
+      <div class="cta">
+        <a class="btn" href={apkUrl} data-download>Download LMusic {site.version}</a>
+        <a class="btn ghost" href="/download/">Requirements and checksum</a>
+      </div>
+      <p class="hero-note">Free. No account. {site.minAndroid} or newer.</p>
+    </div>
+  </section>
+  <script>
+    import '@/scripts/home.ts';
+  </script>
+</Base>
