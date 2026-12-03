@@ -23,23 +23,44 @@ so the `npm run` commands work even when the system Node is slightly older.
 
 | Path | What it holds |
 |---|---|
-| `src/data/site.ts` | The site address, app version, APK size and checksum, links, verification codes |
-| `src/content/features/` | One Markdown file per feature (the ten "tracks") |
-| `src/content/guides/` | Step-by-step guides |
-| `src/content/changelog/` | One file per release |
-| `src/data/faq.ts` | General questions and answers |
-| `src/pages/index.astro` | The home page and its demos |
+| `src/data/facts.mjs` | The site address, app version, APK size and checksum, links, and the list of languages |
+| `src/data/site.ts` | Search-engine verification codes and the IndexNow key |
+| `src/i18n/<language>.json` | Interface text, the general FAQ and the home page demos |
+| `src/content/features/<language>/` | One Markdown file per feature (the ten "tracks") |
+| `src/content/guides/<language>/` | Step-by-step guides |
+| `src/content/changelog/<language>/` | One file per release |
+| `src/content/pages/<language>/` | Home, download, FAQ, comparison, about, privacy and press text |
+| `src/pages/[...locale]/` | Page templates. English is served at the root, other languages under `/<code>/` |
 | `src/scripts/` | The page player, the lofi loop (Web Audio) and the home page demos |
 | `src/lib/schema.ts` | Structured data (JSON-LD) |
 | `src/lib/routes.ts` | The list of every page, used by the sitemap, `llms.txt` and `urls.txt` |
-| `scripts/check-site.mjs` | Checks run after every build |
+| `scripts/check-i18n.mjs` | Checks each translation against English before the build |
+| `scripts/check-site.mjs` | Checks the built site after the build |
+
+Content may use placeholders such as `{{version}}`, `{{apkMb}}` and `{{versionDate}}`. They are filled
+from `facts.mjs`, with dates written in the page's language.
+
+## Languages
+
+The site is published in English, Spanish, French, German, Italian, Indonesian, Norwegian, Russian,
+Korean and Simplified Chinese. Every page links to its other-language versions with `hreflang`, in the
+page head and in the sitemap, and the footer has a language switcher. There are no redirects by
+browser language or location.
+
+A language is published when `src/i18n/<code>.json` exists. Rules for translators are in
+[TRANSLATING.md](TRANSLATING.md). When English content changes, change the same file in every
+language; `npm run check:i18n` reports where the shape, links or placeholders no longer match.
+`LM_LOCALES=en,de npm run build` builds only some languages.
+
+The app itself is only partly translated, so every translated page says that remaining screens
+appear in English. Keep that note (`site.appNote`) until the app's translations are complete.
 
 ## Releasing a new app version
 
-1. In `src/data/site.ts`, update `version`, `versionDate`, `apkBytes`, `apkName` and `apkSha256`
+1. In `src/data/facts.mjs`, update `version`, `versionDate`, `apkBytes`, `apkName` and `apkSha256`
    (`shasum -a 256 LMusic-X.Y.Z.apk`).
-2. Add `src/content/changelog/X.Y.Z.md`. Write the notes for this site; do not paste the GitHub
-   release notes unchanged (see the rule below).
+2. Add `src/content/changelog/en/X.Y.Z.md` and its translations. Write the notes for this site; do
+   not paste the GitHub release notes unchanged (see the rule below).
 3. Update the feature pages the release changes, and set their `updated` date.
 4. `npm run build`, then deploy.
 
@@ -65,13 +86,14 @@ so the `npm run` commands work even when the system Node is slightly older.
 | `/og/*.png` | A share image per page |
 
 The site check (`npm run check`) verifies titles, descriptions, canonical URLs, one `<h1>` per
-page, valid structured data, image alt text, internal links and that the sitemap matches the pages.
+page, valid structured data, image alt text, internal links, reciprocal `hreflang`, leftover English
+on translated pages and that the sitemap matches the pages.
 
 ## Deploying
 
 The site deploys to Vercel as a static Astro project; `vercel.json` sets headers and trailing
-slashes. To move to another domain, change the address in `astro.config.mjs`, `src/data/site.ts`,
-`scripts/check-site.mjs` and `scripts/indexnow.mjs`.
+slashes. To move to another domain, change `url` in `src/data/facts.mjs` and the address in
+`scripts/indexnow.mjs`.
 
 ## Getting indexed
 
