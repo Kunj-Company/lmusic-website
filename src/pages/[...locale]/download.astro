@@ -1,0 +1,62 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import Toc from '@/components/Toc.astro';
+import { site, apkUrl, apkMegabytes } from '@/data/site';
+import { getPage, pageInfo, localePaths } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { ui, lp, tx, longDate } from '@/i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const t = ui(locale);
+const T = (s: string, extra = {}) => tx(locale, s, extra);
+const page = await getPage(locale, 'download');
+const { Content, headings } = await render(page.entry);
+const info = await pageInfo(locale, '/download/');
+const trail = [{ name: 'LMusic', path: '/' }, { name: t.nav.download, path: '/download/' }];
+const faqs = t.faq.groups[1].items.map((x) => ({ q: x.q, a: T(x.a) }));
+const S = await schemaFor(locale);
+const schema = S.graph(
+  S.webPage({ path: info.key, title: info.title, description: info.description, modified: info.lastmod, speakable: ['#answer'] }),
+  S.app(), S.breadcrumbs(trail), S.faqPage(faqs, info.key),
+);
+---
+<Base locale={locale} pageKey={info.key} title={info.title} description={info.description} schema={schema} md={info.md} modified={info.lastmod}>
+  <article class="doc wrap">
+    <DocHead locale={locale} trail={trail} kicker={T(page.data.kicker)} title={page.data.title} art="orbit" updated={info.lastmod} answer={T(page.data.answer)}>
+      <div class="cta" style="display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn" href={apkUrl} data-download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+          {T(t.download.button)}
+        </a>
+        <a class="btn ghost" href={lp(locale, '/guides/install-lmusic-apk/')}>{t.download.installGuide}</a>
+      </div>
+      {t.site.appNote && <p class="meta-line">{t.site.appNote}</p>}
+      <dl class="facts">
+        <div><dt>{t.download.version}</dt><dd>{site.version}</dd></div>
+        <div><dt>{t.download.released}</dt><dd>{longDate(site.versionDate, locale)}</dd></div>
+        <div><dt>{t.download.size}</dt><dd>{apkMegabytes} MB</dd></div>
+        <div><dt>{t.download.requires}</dt><dd>{site.minAndroid}+</dd></div>
+        <div><dt>{t.download.price}</dt><dd>{t.download.free}</dd></div>
+        <div><dt>{t.download.licence}</dt><dd>MIT</dd></div>
+      </dl>
+    </DocHead>
+    <div class="doc-grid">
+      <div class="prose">
+        <Content />
+        <h2 id="faq">{t.download.faqTitle}</h2>
+        <Faq items={faqs} open={1} />
+      </div>
+      <aside>
+        <Toc locale={locale} headings={headings} extra={[{ slug: 'faq', text: t.doc.questions }]} />
+        <div class="side-card">
+          <h2>{T(t.download.newIn)}</h2>
+          <p style="font-size:.9375rem;color:var(--ink-2)" set:html={T(t.download.newInText, { changelog: lp(locale, '/changelog/') })} />
+        </div>
+      </aside>
+    </div>
+  </article>
+</Base>

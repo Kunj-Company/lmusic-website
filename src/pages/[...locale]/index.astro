@@ -1,0 +1,340 @@
+---
+import Base from '@/layouts/Base.astro';
+import Cover from '@/components/Cover.astro';
+import Faq from '@/components/Faq.astro';
+import '@/styles/home.css';
+import { site, apkUrl } from '@/data/site';
+import { demoSongs, demoWeek } from '@/data/demo';
+import { EQ_LABELS, EQ_PRESETS, curvePath, CURVE_W, CURVE_H } from '@/data/eq';
+import { getFeatures, getPage, pageInfo, localePaths } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { ui, lp, tx } from '@/i18n';
+
+export const getStaticPaths = localePaths;
+const { locale } = Astro.props;
+const t = ui(locale);
+const h = t.home;
+const L = (p: string) => lp(locale, p);
+const T = (s: string, extra = {}) => tx(locale, s, extra);
+
+const features = await getFeatures(locale);
+const page = await getPage(locale, 'home');
+const info = await pageInfo(locale, '/');
+const readTime = (body = '') => {
+  const secs = Math.round((body.split(/\s+/).length / 230) * 60);
+  return `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+};
+const startPreset = EQ_PRESETS.find((p) => p.id === 'rock')!;
+const weekMax = Math.max(...demoWeek.map((d) => d.min));
+const weekTotal = demoWeek.reduce((a, d) => a + d.min, 0);
+const first = features[0];
+const g = t.faq.groups;
+const homeFaqs = [g[0].items[0], g[0].items[1], g[1].items[0], g[2].items[0], g[2].items[1], g[3].items[0]].map((x) => ({ q: x.q, a: T(x.a) }));
+const S = await schemaFor(locale);
+const schema = S.graph(S.app(), S.webPage({ path: '/', title: info.title, description: info.description, modified: info.lastmod, speakable: ['#definition', '.track .lede'] }));
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<Base locale={locale} pageKey="/" title={info.title} description={info.description} schema={schema} md={info.md} modified={info.lastmod}>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="kicker">{page.data.kicker}</p>
+        <h1 set:html={page.data.title} />
+        <p class="lede" id="definition">{page.data.answer}</p>
+        <div class="cta">
+          <a class="btn" href={apkUrl} data-download>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 11l5 5 5-5M5 20h14" /></svg>
+            {h.downloadApk}
+          </a>
+          <a class="btn ghost" href="#tracklist">{h.seeTracklist}</a>
+        </div>
+        <p class="hero-note">{T(h.note)} · <a href={L('/guides/install-lmusic-apk/')}>{h.howToInstall}</a></p>
+        {t.site.appNote && <p class="hero-note app-note">{t.site.appNote}</p>}
+        <dl class="facts hero-facts">
+          <div><dt>{h.facts.price}</dt><dd>{h.facts.priceValue}</dd></div>
+          <div><dt>{h.facts.licence}</dt><dd>{h.facts.licenceValue}</dd></div>
+          <div><dt>{h.facts.phone}</dt><dd>{site.minAndroid}+</dd></div>
+          <div><dt>{h.facts.watch}</dt><dd>{site.minWear}+</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-stage">
+        <div class="phone" data-phone data-track-label={h.phone.track} aria-label={h.phone.aria}>
+          <div class="phone-top"><span>{h.phone.nowPlaying}</span><span data-phone-count>01 / {pad(features.length)}</span></div>
+          <div class="phone-art" data-phone-art><Cover art={first.data.art} accent={first.data.accent} /></div>
+          <div class="phone-meta">
+            <b data-phone-title>{first.data.short}</b>
+            <span data-phone-sub>{first.data.kicker} · LMusic {site.version}</span>
+          </div>
+          <div class="seek" aria-hidden="true"><div class="seek-fill"></div><div class="seek-thumb"></div></div>
+          <div class="phone-ctl">
+            <button type="button" data-mini-prev aria-label={t.player.prev}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z" /></svg></button>
+            <button type="button" class="play" data-audio-toggle aria-pressed="false" aria-label={t.player.play}>
+              <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+              <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+            </button>
+            <button type="button" data-mini-next aria-label={t.player.next}><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z" /></svg></button>
+          </div>
+          <p class="phone-hint">{h.phone.hint}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tracklist" id="tracklist" aria-labelledby="tracklist-h">
+    <div class="wrap">
+      <div class="tl-head">
+        <h2 id="tracklist-h">{h.tracklist.title}</h2>
+        <p>{h.tracklist.intro}</p>
+      </div>
+      <ol class="tl">
+        {features.map((f) => (
+          <li style={`--accent:${f.data.accent}`}>
+            <a href={`#track-${f.data.track}`}>
+              <span class="tl-no">{pad(f.data.track)}</span>
+              <span class="tl-title">{f.data.short}</span>
+              <span class="tl-sub">{f.data.points[0]}</span>
+              <span class="tl-time" title={h.tracklist.readingTime}>{readTime(f.body)}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  {features.map((f, i) => (
+    <section class="track" id={`track-${f.data.track}`} data-track data-track-title={f.data.short} data-accent={f.data.accent} data-kicker={f.data.kicker} style={`--accent:${f.data.accent}`} aria-labelledby={`track-h-${f.data.track}`}>
+      <div class:list={['wrap', 'track-grid', { flip: i % 2 === 1 }]}>
+        <div class="track-copy">
+          <div class="track-tag">
+            <Cover art={f.data.art} accent={f.data.accent} />
+            <span class="track-no" aria-hidden="true">{pad(f.data.track)}</span>
+            <p class="kicker">{f.data.kicker}</p>
+          </div>
+          <h2 id={`track-h-${f.data.track}`}>{f.data.title}</h2>
+          <p class="lede">{f.data.answer}</p>
+          <ul class="points">{f.data.points.map((p) => <li>{p}</li>)}</ul>
+          <a class="more" href={L(`/features/${f.slug}/`)}>{T(h.linerNotes, { name: f.data.short })}<span aria-hidden="true"> →</span></a>
+        </div>
+
+        <div class="track-stage">
+          {f.slug === 'offline-music-player' && (
+            <div class="card demo lib">
+              <div class="demo-bar"><span class="pill ok">{h.library.airplane}</span><span class="demo-cap">{h.library.stillPlaying}</span></div>
+              <ul class="songs">
+                {demoSongs.slice(0, 5).map((s, n) => (
+                  <li class:list={{ now: n === 1 }}>
+                    <Cover art={s.art} accent={s.accent} />
+                    <span><b>{s.title}</b><i>{s.artist} · {s.album}</i></span>
+                    <span class="len">{s.len}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="demo-foot">{h.library.foot}</p>
+            </div>
+          )}
+
+          {f.slug === 'equalizer' && (
+            <div class="card demo eq" data-eq>
+              <div class="demo-bar">
+                <span class="demo-cap">{h.eq.caption}</span>
+                <span class="eq-actions">
+                  <button type="button" class="chip" data-eq-undo disabled>{h.eq.undo}</button>
+                  <button type="button" class="chip" data-eq-compare aria-pressed="false" title={h.eq.compareTitle}>{h.eq.compare}</button>
+                </span>
+              </div>
+              <svg class="eq-curve" viewBox={`0 0 ${CURVE_W} ${CURVE_H}`} preserveAspectRatio="none" role="img" aria-label={h.eq.curve}>
+                <path d={`M0 ${CURVE_H / 2}H${CURVE_W}`} class="zero" />
+                <path d={`${curvePath(startPreset.gains)}L${CURVE_W} ${CURVE_H}L0 ${CURVE_H}Z`} class="fill" data-eq-fill />
+                <path d={curvePath(startPreset.gains)} class="line" data-eq-line />
+              </svg>
+              <div class="eq-bands">
+                {EQ_LABELS.map((label, b) => (
+                  <label class="band">
+                    <output>{startPreset.gains[b] > 0 ? '+' : ''}{startPreset.gains[b]}</output>
+                    <input type="range" min="-12" max="12" step="0.5" value={startPreset.gains[b]} aria-label={T(h.eq.band, { label })} />
+                    <span>{label}</span>
+                  </label>
+                ))}
+              </div>
+              <div class="chips" role="group" aria-label={h.eq.presets}>
+                {EQ_PRESETS.map((p, n) => (
+                  <button type="button" class="chip" data-eq-preset={p.gains.join(',')} aria-pressed={p.id === startPreset.id ? 'true' : 'false'}>{h.eq.presetNames[n]}</button>
+                ))}
+              </div>
+              <div class="demo-play">
+                <button type="button" class="btn small" data-audio-toggle aria-pressed="false">
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+                  <span>{h.eq.hear}</span>
+                </button>
+                <p>{h.eq.hint}</p>
+              </div>
+            </div>
+          )}
+
+          {f.slug === 'synced-lyrics' && (
+            <div class="card demo lyr">
+              <div class="demo-bar"><span class="pill">{h.lyrics.synced}</span><span class="demo-cap">{h.lyrics.caption}</span></div>
+              <ol class="lyrics" data-lyrics>
+                {h.lyrics.lines.map((line, n) => <li class:list={{ on: n === 2 }}>{line}</li>)}
+              </ol>
+            </div>
+          )}
+
+          {f.slug === 'tag-editor' && (
+            <div class="card demo tags" data-tags>
+              <div class="demo-bar"><span class="demo-cap">track07_final(2).mp3</span><button type="button" class="chip" data-autofill aria-pressed="false">{h.tags.autofill}</button></div>
+              <table class="diff">
+                <thead><tr><th scope="col">{h.tags.field}</th><th scope="col">{h.tags.now}</th><th scope="col">{h.tags.new}</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">{h.tags.fields[0]}</th><td>track07_final(2)</td><td>Night Bus Home</td></tr>
+                  <tr><th scope="row">{h.tags.fields[1]}</th><td class="empty">{h.tags.unknown}</td><td>Sol Varga</td></tr>
+                  <tr><th scope="row">{h.tags.fields[2]}</th><td class="empty">{h.tags.empty}</td><td>Route 9</td></tr>
+                  <tr><th scope="row">{h.tags.fields[3]}</th><td class="empty">{h.tags.empty}</td><td>Sol Varga</td></tr>
+                  <tr><th scope="row">{h.tags.fields[4]}</th><td class="empty">{h.tags.empty}</td><td>2024</td></tr>
+                  <tr><th scope="row">{h.tags.fields[5]}</th><td class="empty">{h.tags.empty}</td><td>7</td></tr>
+                </tbody>
+              </table>
+              <p class="demo-foot">{h.tags.foot}</p>
+            </div>
+          )}
+
+          {f.slug === 'listening-stats' && (
+            <div class="card demo stats">
+              <div class="demo-bar"><span class="pill">{h.stats.thisWeek}</span><span class="demo-cap">{h.stats.sample}</span></div>
+              <div class="stat-big"><b>{T(h.stats.total, { h: Math.floor(weekTotal / 60), m: weekTotal % 60 })}</b><span>{h.stats.sub}</span></div>
+              <ol class="bars" aria-label={h.stats.bars}>
+                {demoWeek.map((d, n) => (
+                  <li><span class="bar" style={`--h:${(d.min / weekMax) * 100}%`}><span class="sr-only">{T(h.stats.minutes, { n: d.min })}</span></span><span>{h.stats.days[n]}</span></li>
+                ))}
+              </ol>
+              <ul class="tops">
+                <li><span>{h.stats.topSong}</span><b>Low Tide Radio</b></li>
+                <li><span>{h.stats.topArtist}</span><b>Mira Okonjo</b></li>
+                <li><span>{h.stats.streak}</span><b>{h.stats.streakValue}</b></li>
+              </ul>
+            </div>
+          )}
+
+          {f.slug === 'spaces' && (
+            <div class="card demo spaces">
+              <div class="demo-bar"><span class="pill">{h.spaces.pill}</span><span class="demo-cap">{h.spaces.caption}</span></div>
+              <p class="spaces-lead">{h.spaces.lead}</p>
+              <div class="chips" role="group" aria-label={h.spaces.layers}>
+                <button type="button" class="chip" data-layer="drums" aria-pressed="true">{h.spaces.drums}</button>
+                <button type="button" class="chip" data-layer="melody" aria-pressed="true">{h.spaces.melody}</button>
+                <button type="button" class="chip" data-layer="crackle" aria-pressed="true">{h.spaces.crackle}</button>
+                <button type="button" class="chip" data-layer="rain" aria-pressed="false">{h.spaces.rain}</button>
+              </div>
+              <div class="demo-play">
+                <button type="button" class="btn small" data-audio-toggle aria-pressed="false">
+                  <svg class="ic-play" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                  <svg class="ic-pause" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+                  <span>{h.spaces.play}</span>
+                </button>
+                <p>{h.spaces.hint}</p>
+              </div>
+            </div>
+          )}
+
+          {f.slug === 'wear-os' && (
+            <div class="demo watch-wrap">
+              <div class="watch" data-watch data-index="1" tabindex="0" role="group" aria-label={h.watch.aria}>
+                <div class="bezel" data-bezel aria-hidden="true">
+                  {Array.from({ length: 24 }, (_, n) => <i style={`--a:${n * 15}deg`}></i>)}
+                </div>
+                <div class="watch-screen">
+                  <ul data-watch-list>
+                    {demoSongs.map((s) => <li><b>{s.title}</b><span>{s.artist}</span></li>)}
+                  </ul>
+                </div>
+              </div>
+              <div class="watch-ctl">
+                <button type="button" class="chip" data-watch-step="-1" aria-label={h.watch.back}>↺ {h.watch.click}</button>
+                <span aria-live="polite" data-watch-live>Low Tide Radio</span>
+                <button type="button" class="chip" data-watch-step="1" aria-label={h.watch.forward}>{h.watch.click} ↻</button>
+              </div>
+              <p class="demo-foot">{h.watch.foot}</p>
+            </div>
+          )}
+
+          {f.slug === 'streaming' && (
+            <div class="card demo stream" data-stream data-note-on={h.stream.noteOn} data-note-off={h.stream.noteOff}>
+              <div class="search-box" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>{h.stream.query}</div>
+              <div class="chips" role="group" aria-label={h.stream.where}>
+                <span class="chip on">{h.stream.library}</span>
+                <button type="button" class="chip" data-online aria-pressed="false">{h.stream.online}</button>
+              </div>
+              <ul class="songs">
+                <li><Cover art="lines" accent="#8B7CF6" /><span><b>Night Bus Home</b><i>Sol Varga · {h.stream.onPhone}</i></span></li>
+                <li class="online"><Cover art="waves" accent="#A855F7" /><span><b>Night Bus (Live)</b><i>Sol Varga · {h.stream.onlineTag}</i></span></li>
+                <li class="online"><Cover art="orbit" accent="#A855F7" /><span><b>Night Bus Radio</b><i>{h.stream.station} · {h.stream.onlineTag}</i></span></li>
+              </ul>
+              <p class="demo-foot" data-stream-note>{h.stream.noteOff}</p>
+            </div>
+          )}
+
+          {f.slug === 'backup' && (
+            <div class="card demo backup">
+              <div class="file"><Cover art="stack" accent="#8C7A54" /><span><b>{h.backup.file}</b><i>{h.backup.contents}</i></span></div>
+              <p class="demo-cap">{h.backup.caption}</p>
+              <ol class="steps3">
+                {h.backup.steps.map((s, n) => <li><b>{n + 1}</b>{s}</li>)}
+              </ol>
+              <p class="demo-foot">{h.backup.foot}</p>
+            </div>
+          )}
+
+          {f.slug === 'everyday' && (
+            <div class="demo widgets" role="img" aria-label={h.widgets.aria}>
+              <div class="w w-now card"><Cover art="spark" accent="#E2603A" /><span><b>Ember Season</b><i>Halden</i></span></div>
+              <div class="w w-art"><Cover art="rings" accent="#C2410C" /></div>
+              <div class="w w-stat card"><i>{h.widgets.thisWeek}</i><b>8 h 33</b></div>
+              <div class="w w-queue card"><i>{h.widgets.queue}</i><span>Paper Lanterns</span><span>Low Tide Radio</span><span>Glass Orchard</span></div>
+              <div class="w w-garden card"><Cover art="leaf" accent="#5C9E31" /><span><i>{h.widgets.garden}</i><b>{h.widgets.day}</b></span></div>
+            </div>
+          )}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="outro">
+    <div class="wrap outro-grid">
+      <div>
+        <p class="kicker">{h.outro.kicker}</p>
+        <h2>{h.outro.title}</h2>
+        <p class="lede" set:html={T(h.outro.lede, { faq: L('/faq/') })} />
+      </div>
+      <Faq items={homeFaqs} open={1} />
+    </div>
+  </section>
+
+  <section class="origin">
+    <div class="wrap origin-grid">
+      <div>
+        <p class="kicker">{h.origin.kicker}</p>
+        <h2>{h.origin.title}</h2>
+      </div>
+      <div class="origin-copy">
+        <p set:html={T(h.origin.p1, { compare: L('/compare/lmusic-vs-pixelplayer/') })} />
+        <p set:html={T(h.origin.p2, { about: L('/about/'), changelog: L('/changelog/') })} />
+      </div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="wrap">
+      <h2>{h.finale.title}</h2>
+      <div class="cta">
+        <a class="btn" href={apkUrl} data-download>{T(h.finale.button)}</a>
+        <a class="btn ghost" href={L('/download/')}>{h.finale.more}</a>
+      </div>
+      <p class="hero-note">{T(h.finale.note)}</p>
+    </div>
+  </section>
+  <script>
+    import '@/scripts/home.ts';
+  </script>
+</Base>

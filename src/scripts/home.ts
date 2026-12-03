@@ -14,7 +14,7 @@ document.addEventListener('lm:track', (e) => {
   if (!el) return;
   phone.style.setProperty('--accent', el.dataset.accent || '');
   phone.querySelector('[data-phone-title]')!.textContent = el.dataset.trackTitle || '';
-  phone.querySelector('[data-phone-sub]')!.textContent = `${el.dataset.kicker} · track ${idx + 1}`;
+  phone.querySelector('[data-phone-sub]')!.textContent = `${el.dataset.kicker} · ${(phone.dataset.trackLabel || '').replace('{{n}}', String(idx + 1))}`;
   phone.querySelector('[data-phone-count]')!.textContent = `${String(idx + 1).padStart(2, '0')} / ${String(all.length).padStart(2, '0')}`;
   const cover = el.querySelector('svg.cover');
   if (cover) phone.querySelector('[data-phone-art]')!.replaceChildren(cover.cloneNode(true));
@@ -151,11 +151,9 @@ document.addEventListener('click', (e) => {
   } else if (t.matches('[data-online]')) {
     const on = t.getAttribute('aria-pressed') !== 'true';
     t.setAttribute('aria-pressed', String(on));
-    const card = t.closest('[data-stream]')!;
+    const card = t.closest<HTMLElement>('[data-stream]')!;
     card.classList.toggle('show-online', on);
-    card.querySelector('[data-stream-note]')!.textContent = on
-      ? 'Now the search also asks the online source you chose.'
-      : 'Nothing has left the phone. Turn on Online to search further.';
+    card.querySelector('[data-stream-note]')!.textContent = (on ? card.dataset.noteOn : card.dataset.noteOff) || '';
   } else if (t.dataset.layer) {
     const on = t.getAttribute('aria-pressed') !== 'true';
     t.setAttribute('aria-pressed', String(on));

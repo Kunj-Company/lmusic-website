@@ -4,12 +4,11 @@ import satori from 'satori';
 import sharp from 'sharp';
 import { site } from '@/data/site';
 
-/** `/features/equalizer/` -> `features/equalizer`; `/` -> `home`; nested one-off pages use their last segment. */
-export function ogSlugFor(pagePath: string): string {
-  const parts = pagePath.split('/').filter(Boolean);
-  if (!parts.length) return 'home';
-  if (parts[0] === 'compare') return 'compare';
-  return parts.join('/');
+/** `/features/equalizer/` -> `features/equalizer`; `/` -> `home`. Other languages are prefixed: `de/features/equalizer`. */
+export function ogSlugFor(key: string, locale = 'en'): string {
+  const parts = key.split('/').filter(Boolean);
+  const slug = !parts.length ? 'home' : parts[0] === 'compare' ? 'compare' : parts.join('/');
+  return locale === 'en' ? slug : `${locale}/${slug}`;
 }
 
 const font = (pkg: string, file: string) => fs.readFileSync(path.join(process.cwd(), 'node_modules/@fontsource', pkg, 'files', file));
@@ -19,7 +18,7 @@ let icon: string | undefined;
 type Node = { type: string; props: Record<string, any> };
 const h = (type: string, style: Record<string, any>, children?: any): Node => ({ type, props: { style, children } });
 
-export async function ogImage(o: { title: string; kicker: string; accent: string }): Promise<Buffer> {
+export async function ogImage(o: { title: string; kicker: string; accent: string; footer: string }): Promise<Buffer> {
   fonts ??= [
     { name: 'Bricolage', data: font('bricolage-grotesque', 'bricolage-grotesque-latin-800-normal.woff'), weight: 800, style: 'normal' },
     { name: 'Figtree', data: font('figtree', 'figtree-latin-500-normal.woff'), weight: 500, style: 'normal' },
@@ -39,13 +38,13 @@ export async function ogImage(o: { title: string; kicker: string; accent: string
         h('div', { fontFamily: 'Bricolage', fontSize: 40, letterSpacing: -1.5 }, site.name),
       ]),
       h('div', { display: 'flex', flexDirection: 'column', gap: 22 }, [
-        h('div', { display: 'flex', alignItems: 'center', gap: 14, fontSize: 24, fontWeight: 600, letterSpacing: 2.5, textTransform: 'uppercase', color: '#d4d4d8' }, [
+        h('div', { display: o.kicker ? 'flex' : 'none', alignItems: 'center', gap: 14, fontSize: 24, fontWeight: 600, letterSpacing: 2.5, textTransform: 'uppercase', color: '#d4d4d8' }, [
           h('div', { width: 18, height: 18, borderRadius: 5, background: o.accent }),
           o.kicker,
         ]),
         h('div', { fontFamily: 'Bricolage', fontSize: size, lineHeight: 1.04, letterSpacing: -size * 0.04, maxWidth: 640 }, o.title),
       ]),
-      h('div', { fontSize: 24, color: '#a1a1aa', fontWeight: 500 }, `${site.url.replace('https://', '')} · Free music player for Android and Wear OS`),
+      h('div', { fontSize: 24, color: '#a1a1aa', fontWeight: 500 }, [site.url.replace('https://', ''), o.footer].filter(Boolean).join(' · ')),
     ]),
   ]);
   const svg = await satori(tree as any, { width: 1200, height: 630, fonts: fonts as any });

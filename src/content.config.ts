@@ -1,17 +1,20 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+// Every collection is laid out as src/content/<collection>/<language>/<slug>.md.
+// A translation keeps the same file names, the same front matter keys and the same list lengths as English.
 const qa = z.object({ q: z.string(), a: z.string() });
+const files = (name: string) => glob({ pattern: '*/*.md', base: `./src/content/${name}` });
 
 const features = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/features' }),
+  loader: files('features'),
   schema: z.object({
     track: z.number(),
     short: z.string(),
     title: z.string(),
-    seoTitle: z.string().max(51).optional(),
+    seoTitle: z.string().optional(),
     kicker: z.string(),
-    description: z.string().min(120).max(160),
+    description: z.string(),
     answer: z.string(),
     accent: z.string(),
     art: z.enum(['rings', 'bars', 'lines', 'grid', 'dots', 'leaf', 'orbit', 'waves', 'stack', 'spark']),
@@ -24,11 +27,11 @@ const features = defineCollection({
 });
 
 const guides = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/guides' }),
+  loader: files('guides'),
   schema: z.object({
     title: z.string(),
-    seoTitle: z.string().max(51).optional(),
-    description: z.string().max(160),
+    seoTitle: z.string().optional(),
+    description: z.string(),
     answer: z.string(),
     time: z.string(),
     minutes: z.number(),
@@ -42,7 +45,7 @@ const guides = defineCollection({
 });
 
 const changelog = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/changelog' }),
+  loader: files('changelog'),
   schema: z.object({
     version: z.string(),
     date: z.coerce.date(),
@@ -51,4 +54,18 @@ const changelog = defineCollection({
   }),
 });
 
-export const collections = { features, guides, changelog };
+/** One-off pages: home, download, FAQ, about and so on. */
+const pages = defineCollection({
+  loader: files('pages'),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string(),
+    description: z.string(),
+    kicker: z.string().default(''),
+    answer: z.string().default(''),
+    faqs: z.array(qa).default([]),
+    updated: z.coerce.date(),
+  }),
+});
+
+export const collections = { features, guides, changelog, pages };

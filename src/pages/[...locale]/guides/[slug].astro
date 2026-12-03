@@ -1,0 +1,64 @@
+---
+import { render } from 'astro:content';
+import Base from '@/layouts/Base.astro';
+import DocHead from '@/components/DocHead.astro';
+import Faq from '@/components/Faq.astro';
+import { getGuides, getFeatures, activeLocales } from '@/lib/routes';
+import { schemaFor } from '@/lib/schema';
+import { ui, lp, tx } from '@/i18n';
+import { ogSlugFor } from '@/lib/og';
+
+export async function getStaticPaths() {
+  const out = [];
+  for (const l of activeLocales())
+    for (const g of await getGuides(l.code))
+      out.push({ params: { locale: l.code === 'en' ? undefined : l.code, slug: g.slug }, props: { locale: l.code, g } });
+  return out;
+}
+const { locale, g } = Astro.props;
+const t = ui(locale);
+const d = g.data;
+const { Content } = await render(g.entry);
+const features = (await getFeatures(locale)).filter((f) => d.related.includes(f.slug));
+const others = (await getGuides(locale)).filter((x) => x.slug !== g.slug);
+const key = `/guides/${g.slug}/`;
+const L = (p: string) => lp(locale, p);
+const trail = [{ name: 'LMusic', path: '/' }, { name: t.nav.guides, path: '/guides/' }, { name: d.title, path: key }];
+const S = await schemaFor(locale);
+const nodes: object[] = [
+  S.webPage({ path: key, title: d.title, description: d.description, modified: d.updated, speakable: ['#answer'] }),
+  S.article({ path: key, title: d.title, description: d.description, published: d.published, modified: d.updated, image: `/og/${ogSlugFor(key, locale)}.png` }),
+  S.howTo({ path: key, name: d.title, description: d.description, totalTime: d.time, needs: d.needs, steps: d.steps }),
+  S.breadcrumbs(trail),
+];
+if (d.faqs.length) nodes.push(S.faqPage(d.faqs, key));
+---
+<Base locale={locale} pageKey={key} title={d.seoTitle ?? d.title} description={d.description} schema={S.graph(...nodes)} md={L(`/guides/${g.slug}.md`)} accent="#3B82F6" ogType="article" modified={d.updated}>
+  <article class="doc wrap" style="--accent:#3B82F6">
+    <DocHead locale={locale} trail={trail} kicker={tx(locale, t.doc.guideKicker, { n: d.minutes })} title={d.title} answer={d.answer} updated={d.updated} art="stack" accent="#3B82F6" />
+    <div class="doc-grid">
+      <div class="prose">
+        <h2 id="what-you-need">{t.doc.whatYouNeed}</h2>
+        <ul>{d.needs.map((n) => <li>{n}</li>)}</ul>
+        <h2 id="steps">{t.doc.steps}</h2>
+        <ol class="steps">
+          {d.steps.map((s, i) => <li id={`step-${i + 1}`}><div><h3>{s.name}</h3><p>{s.text}</p></div></li>)}
+        </ol>
+        <Content />
+        {d.faqs.length > 0 && (<><h2 id="faq">{t.doc.commonQuestions}</h2><Faq items={d.faqs} open={1} /></>)}
+      </div>
+      <aside>
+        {features.length > 0 && (
+          <nav class="side-card" aria-label={t.doc.relatedFeatures}>
+            <h2>{t.doc.relatedFeatures}</h2>
+            <ul>{features.map((f) => <li><a href={L(`/features/${f.slug}/`)}>{f.data.short}</a></li>)}</ul>
+          </nav>
+        )}
+        <nav class="side-card" aria-label={t.doc.moreGuides}>
+          <h2>{t.doc.moreGuides}</h2>
+          <ul>{others.map((o) => <li><a href={L(`/guides/${o.slug}/`)}>{o.data.title}</a></li>)}</ul>
+        </nav>
+      </aside>
+    </div>
+  </article>
+</Base>
