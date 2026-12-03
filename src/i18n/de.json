@@ -225,7 +225,7 @@
   },
   "press": {
     "icon": "App-Icon",
-    "iconAlt": "Das App-Icon von LMusic: ein abgerundetes blaues Play-Dreieck mit einer Musiknote darin",
+    "iconAlt": "Das App-Symbol von LMusic: ein weißes L mit einem orangefarbenen Punkt auf einem dunklen, abgerundeten Quadrat",
     "iconDownload": "Icon herunterladen (PNG, 512 × 512)",
     "colours": "Farben",
     "colourNames": ["Tinte", "Papier", "Glut", "Minze", "Lavendel", "Pfirsich"]

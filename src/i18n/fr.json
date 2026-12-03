@@ -225,7 +225,7 @@
   },
   "press": {
     "icon": "Icône de l'application",
-    "iconAlt": "L'icône de l'application LMusic : un triangle de lecture bleu aux coins arrondis, avec une note de musique à l'intérieur",
+    "iconAlt": "L’icône de l’application LMusic : une lettre L blanche avec un point orange, sur un carré sombre aux coins arrondis",
     "iconDownload": "Télécharger l'icône (PNG, 512 × 512)",
     "colours": "Couleurs",
     "colourNames": ["Encre", "Papier", "Ember", "Menthe", "Lavande", "Pêche"]

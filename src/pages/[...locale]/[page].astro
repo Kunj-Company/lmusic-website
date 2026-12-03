@@ -37,8 +37,8 @@ const colours = ['#18181B', '#FAFAF9', '#C2410C', '#7EE8C4', '#B9AEFF', '#FDE7C8
         {slug === 'press' && (
           <>
             <h2 id="icon">{t.press.icon}</h2>
-            <p><img src="/icon-512.png" alt={t.press.iconAlt} width="160" height="160" loading="lazy" style="border-radius:36px;border:1px solid var(--border)" /></p>
-            <p><a href="/icon-512.png" download>{t.press.iconDownload}</a></p>
+            <p><img src="/icon-512.png" alt={t.press.iconAlt} width="160" height="160" loading="lazy" style="border-radius:36px;border:1px solid var(--border-strong)" /></p>
+            <p><a href="/icon-512.png" download>{t.press.iconDownload}</a> · <a href="/icon.svg" download>SVG</a></p>
             <h2 id="colours">{t.press.colours}</h2>
             <ul class="swatches">
               {colours.map((hex, i) => <li><i style={`background:${hex}`}></i><span><b>{t.press.colourNames[i]}</b><br />{hex}</span></li>)}
