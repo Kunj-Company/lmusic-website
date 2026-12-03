@@ -1,0 +1,355 @@
+{
+  "site": {
+    "tagline": "把你的音乐放在第一位的音乐播放器。",
+    "ogAlt": "{{title}}。LMusic，适用于 Android 和 Wear OS 的音乐播放器。",
+    "ogFooter": "适用于 Android 和 Wear OS 的免费音乐播放器",
+    "appNote": "LMusic 应用的部分界面已翻译成简体中文，其余界面仍显示英文。"
+  },
+  "nav": {
+    "features": "功能",
+    "guides": "指南",
+    "changelog": "更新日志",
+    "faq": "常见问题",
+    "download": "下载",
+    "about": "关于",
+    "menu": "菜单",
+    "main": "主导航",
+    "skip": "跳到正文",
+    "theme": "切换浅色和深色",
+    "home": "LMusic 首页",
+    "breadcrumb": "面包屑导航",
+    "language": "语言"
+  },
+  "footer": {
+    "blurb": "把你的音乐放在第一位的音乐播放器。免费、开源，适用于 Android 13 及以上和 Wear OS。",
+    "product": "产品",
+    "help": "帮助",
+    "project": "项目",
+    "compare": "LMusic 与 PixelPlayer 对比",
+    "howToInstall": "安装方法",
+    "report": "报告问题",
+    "press": "媒体资料包",
+    "privacy": "隐私",
+    "source": "源代码",
+    "copyright": "© 2026 {{author}}。LMusic 以 MIT 许可证发布。",
+    "rss": "RSS",
+    "sitemap": "网站地图"
+  },
+  "player": {
+    "region": "页面播放器",
+    "play": "播放一小段在你的浏览器里生成的 lofi 循环",
+    "prev": "上一节",
+    "next": "下一节"
+  },
+  "home": {
+    "downloadApk": "下载 APK",
+    "seeTracklist": "查看曲目表",
+    "note": "版本 {{version}} · {{apkMb}} MB · 发布于 {{versionDate}}",
+    "howToInstall": "安装方法",
+    "facts": {
+      "price": "价格",
+      "priceValue": "免费，无广告",
+      "licence": "许可证",
+      "licenceValue": "MIT，开源",
+      "phone": "手机",
+      "watch": "手表"
+    },
+    "phone": {
+      "aria": "LMusic 正在播放界面的示意图。它会跟着你读到的章节变化。",
+      "nowPlaying": "正在播放",
+      "track": "第 {{n}} 首",
+      "hint": "按下播放。这段循环是在你的浏览器里生成的，LMusic 的 lofi 空间在手机上也是这样生成音乐的。"
+    },
+    "tracklist": {
+      "title": "十首曲目，一个播放器。",
+      "intro": "这个页面按一张专辑来编排。每首曲目讲 LMusic 的一项功能。滚动页面就是拖动进度，也可以直接选一首。",
+      "readingTime": "读完整页所需的时间"
+    },
+    "linerNotes": "内页说明：{{name}}",
+    "library": {
+      "airplane": "飞行模式已开启",
+      "stillPlaying": "仍在播放",
+      "foot": "歌曲是虚构的，专为本页绘制。这里放的是你自己的音乐库。"
+    },
+    "eq": {
+      "caption": "图形 · 10 段",
+      "undo": "撤销",
+      "compare": "按住对比",
+      "compareTitle": "按住可以听到不经过均衡器的声音",
+      "curve": "当前均衡器设置的频率响应曲线",
+      "band": "{{label}} 赫兹频段，单位为分贝",
+      "presets": "预设",
+      "presetNames": ["平直", "低音增强", "人声", "摇滚", "电子", "小型扬声器", "深夜"],
+      "hear": "试听",
+      "hint": "循环播放时拖动一个频段试试。这些就是应用里的预设数值。"
+    },
+    "lyrics": {
+      "synced": "同步",
+      "caption": "循环播放时逐行跟随",
+      "lines": [
+        "开着飞行模式，歌照样在放",
+        "每个文件都在我放下的地方",
+        "听满三十秒，才算播放一次",
+        "火车上，低音再暖一点",
+        "封面把颜色借给了房间",
+        "表圈转一格，切过一首歌",
+        "这里没有什么会偷偷联网",
+        "按下播放，它就是你的"
+      ]
+    },
+    "tags": {
+      "autofill": "自动填充",
+      "field": "字段",
+      "now": "当前",
+      "new": "新值",
+      "fields": ["标题", "艺术家", "专辑", "专辑艺术家", "年份", "音轨"],
+      "unknown": "未知",
+      "empty": "空",
+      "foot": "点一下“自动填充”。在应用里，保存之前由你勾选想要的字段。"
+    },
+    "stats": {
+      "thisWeek": "本周",
+      "sample": "示例数据",
+      "total": "{{h}} 小时 {{m}} 分钟",
+      "sub": "收听时长 · 播放 142 次 · 跳过 9%",
+      "bars": "按星期几显示的示例收听分钟数",
+      "minutes": "{{n}} 分钟",
+      "days": ["周一", "周二", "周三", "周四", "周五", "周六", "周日"],
+      "topSong": "最常听的歌",
+      "topArtist": "最常听的艺术家",
+      "streak": "连续听歌",
+      "streakValue": "12 天"
+    },
+    "spaces": {
+      "pill": "Lofi 空间",
+      "caption": "在你的浏览器里生成",
+      "lead": "一层一层搭出这段循环。",
+      "layers": "lofi 循环的各个声音层",
+      "drums": "鼓",
+      "melody": "旋律",
+      "crackle": "唱片噼啪声",
+      "rain": "雨声",
+      "play": "播放循环",
+      "hint": "应用里的生成器还能调情绪、速度、调性、摇摆感、磁带抖动和温暖感。"
+    },
+    "watch": {
+      "aria": "手表应用的示意图。用方向键或按钮转动表圈。",
+      "click": "咔嗒",
+      "back": "表圈往回转一格",
+      "forward": "表圈往前转一格",
+      "foot": "拖动表圈。转一格切一首歌，和手表上一样。"
+    },
+    "stream": {
+      "query": "night bus",
+      "where": "搜索范围",
+      "library": "你的音乐库",
+      "online": "在线",
+      "onPhone": "在你的手机上",
+      "onlineTag": "在线",
+      "station": "电台",
+      "noteOff": "没有任何内容离开手机。打开“在线”可以搜得更远。",
+      "noteOn": "现在搜索也会查询你选的在线音源。"
+    },
+    "backup": {
+      "file": "LMusic 备份",
+      "contents": "播放列表 · 喜欢 · 历史 · 歌词 · 均衡器 · 设置",
+      "caption": "到了新手机上，每首歌依次按这些信息匹配",
+      "steps": ["文件路径", "标题和艺术家", "专辑和时长"],
+      "foot": "这样播放次数就会记在对的歌上。"
+    },
+    "widgets": {
+      "aria": "LMusic 主屏幕小组件的示意图",
+      "thisWeek": "本周",
+      "queue": "播放队列",
+      "garden": "花园",
+      "day": "第 30 天"
+    },
+    "outro": {
+      "kicker": "问题",
+      "title": "简短回答",
+      "lede": "这里是精简版。<a href=\"{{faq}}\">完整的常见问题</a>里还有更多。"
+    },
+    "origin": {
+      "kicker": "它从哪里来",
+      "title": "基于 PixelPlayer，公开开发",
+      "p1": "LMusic 以 <a href=\"{{compare}}\">PixelPlayer</a> 为起点。PixelPlayer 是 theovilardo 和贡献者们开发的开源 Android 播放器，LMusic 用的是它最后一个采用 MIT 许可证的版本。在此之上，LMusic 加入了 Yuyu 设计、均衡器、更深入的标签编辑器、终身统计、Spaces，以及一个能独立使用的手表应用。",
+      "p2": "它由 <a href=\"{{about}}\">{{author}}</a> 制作，由 {{org}} 发布。<a href=\"{{repo}}\" rel=\"noopener\">源代码</a>是公开的，每个版本都列在<a href=\"{{changelog}}\">更新日志</a>里。"
+    },
+    "finale": {
+      "title": "你的音乐已经在手机里了。按下播放吧。",
+      "button": "下载 LMusic {{version}}",
+      "more": "系统要求和校验和",
+      "note": "免费。无需账号。需要 {{minAndroid}} 或更高版本。"
+    }
+  },
+  "doc": {
+    "updated": "最后更新",
+    "onThisPage": "本页内容",
+    "questions": "问题",
+    "questionsAbout": "{{name}}：问与答",
+    "keepListening": "继续听",
+    "otherTracks": "其他曲目",
+    "allFeatures": "全部功能",
+    "getLmusic": "获取 LMusic",
+    "freeFor": "免费，适用于 {{minAndroid}} 及更高版本。",
+    "downloadVersion": "下载 {{version}}",
+    "track": "第 {{n}} 首",
+    "feature": "功能",
+    "guide": "指南",
+    "guideKicker": "指南 · 约 {{n}} 分钟",
+    "guideMeta": "{{steps}} 个步骤 · 约 {{n}} 分钟",
+    "whatYouNeed": "你需要准备",
+    "steps": "步骤",
+    "commonQuestions": "常见问题",
+    "relatedFeatures": "相关功能",
+    "moreGuides": "更多指南",
+    "readMore": "了解更多"
+  },
+  "download": {
+    "button": "下载 {{apkName}}",
+    "installGuide": "安装指南",
+    "version": "版本",
+    "released": "发布日期",
+    "size": "大小",
+    "requires": "系统要求",
+    "price": "价格",
+    "free": "免费",
+    "licence": "许可证",
+    "newIn": "{{version}} 的新内容",
+    "newInText": "可以在 Settings 里报告问题，完整播放器也更流畅了。<a href=\"{{changelog}}\">查看更新日志</a>。",
+    "faqTitle": "关于安装的问题"
+  },
+  "changelog": {
+    "rss": "用 <a href=\"/rss.xml\">RSS 订阅</a>关注新版本。",
+    "version": "版本 {{v}}"
+  },
+  "press": {
+    "icon": "应用图标",
+    "iconAlt": "LMusic 应用图标：一个蓝色的圆角播放三角形，里面有一个音符",
+    "iconDownload": "下载图标（PNG，512 × 512）",
+    "colours": "颜色",
+    "colourNames": ["墨色", "纸色", "余烬橙", "薄荷", "薰衣草", "蜜桃"]
+  },
+  "faq": {
+    "byFeature": "关于某项功能的问题",
+    "byFeatureIntro": "每个功能页面的末尾都有它自己的问与答。",
+    "groups": [
+      {
+        "title": "基本情况",
+        "items": [
+          {
+            "q": "LMusic 是什么？",
+            "a": "LMusic 是一款免费、开源的音乐播放器，适用于 Android 13 及更高版本，并配有 Wear OS 手表应用。它优先播放你手机里的音频文件，另有内置均衡器、同步歌词、标签编辑器、终身听歌统计，还可以选择从在线音源播放。"
+          },
+          {
+            "q": "LMusic 是免费的吗？",
+            "a": "是的。LMusic 可以免费下载和使用，没有广告，没有订阅，也没有应用内购买。源代码以 MIT 许可证公开。"
+          },
+          {
+            "q": "LMusic 是谁做的？",
+            "a": "LMusic 由 Abhiram NJ（Twilight Abhi）制作，由 Kunj Company 发布。它基于 theovilardo 和贡献者们开发的 PixelPlayer，从其最后一个以 MIT 许可证发布的版本开始开发。"
+          },
+          {
+            "q": "LMusic 是开源的吗？",
+            "a": "是的。手机应用和手表应用的全部源代码都在 GitHub 上，采用 MIT 许可证。任何人都可以阅读、构建或参与贡献。"
+          },
+          {
+            "q": "LMusic 支持哪些设备？",
+            "a": "运行 Android 13 或更高版本的手机，以及运行 Wear OS 2 或更高版本的圆形或方形屏幕手表。没有 iPhone、Windows 或网页版本。"
+          }
+        ]
+      },
+      {
+        "title": "安装和更新",
+        "items": [
+          {
+            "q": "怎么安装 LMusic？",
+            "a": "在手机上下载 APK 文件，打开它，在 Android 询问时允许安装。大约需要两分钟。LMusic 没有上架 Google Play 商店。"
+          },
+          {
+            "q": "LMusic 在 Google Play 商店或 F-Droid 上架了吗？",
+            "a": "没有。目前 LMusic 只以 APK 文件的形式，通过它的 GitHub 发布页分发。"
+          },
+          {
+            "q": "更新会删除我的播放列表或统计吗？",
+            "a": "不会。每个版本都用同一个密钥签名，直接覆盖安装在你现有的版本上。你的音乐库、播放列表、听歌统计和设置都保持原样。"
+          },
+          {
+            "q": "安装包有多大？",
+            "a": "版本 {{version}} 的 APK 约为 {{apkMb}} MB。"
+          },
+          {
+            "q": "怎么知道有新版本了？",
+            "a": "LMusic 每周检查一次新版本，并发出通知。你可以在 Settings › About 里关掉它。本站的更新日志列出了每个版本，并提供 RSS 订阅。"
+          }
+        ]
+      },
+      {
+        "title": "隐私",
+        "items": [
+          {
+            "q": "LMusic 会收集我的数据吗？",
+            "a": "不会。LMusic 不含任何统计分析或广告软件，也没有账号系统。你的音乐库、听歌历史和设置都保存在你的手机上。"
+          },
+          {
+            "q": "LMusic 什么时候会联网？",
+            "a": "只在功能需要时：为正在播放的歌曲查找同步歌词、你点按标签自动填充时、每周一次的更新检查、屏保上的天气，以及你选择在线音源时的在线播放。每一项都可以关闭，或者干脆不用。"
+          },
+          {
+            "q": "LMusic 在飞行模式下能用吗？",
+            "a": "能。凡是和手机里存储的音乐有关的功能，在完全没有网络时都能用。"
+          },
+          {
+            "q": "LMusic 为什么要申请相机、位置或附近设备权限？",
+            "a": "每项权限都只在你用到相应功能时才会申请。相机用来扫描派对队列和口味匹配的二维码，位置用来给屏保提供天气，附近设备权限让 LMusic 能发现蓝牙音箱、你的手表和投放设备。"
+          }
+        ]
+      },
+      {
+        "title": "使用 LMusic",
+        "items": [
+          {
+            "q": "LMusic 能替代我现在的音乐播放器吗？",
+            "a": "如果你的音乐是手机里的文件，可以。LMusic 具备基本功能（音乐库、播放列表、播放队列、无缝播放、交叉淡化、睡眠定时器、小组件、Android Auto、Chromecast），另外还有均衡器、标签编辑器、歌词和统计。"
+          },
+          {
+            "q": "LMusic 支持 FLAC 和高解析度音频吗？",
+            "a": "支持。LMusic 可以播放 FLAC 文件。关闭均衡器时，Hi-Fi 模式会以浮点格式原样输出高解析度音频。"
+          },
+          {
+            "q": "可以导入播放列表吗？",
+            "a": "可以。备份里的播放列表会被恢复，在线音源的播放列表和专辑也可以导入你的音乐库。"
+          },
+          {
+            "q": "怎么报告错误或提出功能建议？",
+            "a": "在应用里打开 Settings › About › Report a problem。它会准备一份去掉了隐私信息的 GitHub issue，并在发送任何内容之前先给你看。你也可以直接在 GitHub 上提交 issue。"
+          }
+        ]
+      }
+    ]
+  },
+  "schema": {
+    "category": "音乐播放器",
+    "os": "Android 13 或更高版本，Wear OS 2 或更高版本",
+    "features": [
+      "离线播放本地音频文件",
+      "内置均衡器，有图形和参数两种模式",
+      "按时间同步的歌词",
+      "直接写入文件的标签编辑器",
+      "听歌统计和回顾",
+      "不依赖手机也能用的 Wear OS 手表应用",
+      "备份，并在新手机上匹配统计数据",
+      "主屏幕小组件、Android Auto 和 Chromecast"
+    ],
+    "keywords": "安卓音乐播放器, Android 音乐播放器, 离线音乐播放器, 本地音乐播放器, 安卓均衡器, Wear OS 音乐播放器, 同步歌词, 音乐标签编辑器, 开源音乐播放器"
+  },
+  "md": {
+    "source": "来源",
+    "updated": "最后更新",
+    "download": "下载",
+    "fullPage": "完整页面",
+    "more": "更多",
+    "whatItDoes": "LMusic 能做什么",
+    "time": "用时：约 {{n}} 分钟。"
+  }
+}
