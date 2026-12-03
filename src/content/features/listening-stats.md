@@ -2,6 +2,7 @@
 track: 5
 short: Listening stats
 title: Listening stats and recaps that stay on your phone
+seoTitle: Listening stats and recaps for your music
 kicker: Stats
 description: LMusic counts a play after 30 seconds and keeps your history for life. Top songs, artists, genres, streaks, skip rate and shareable recaps, all on-device.
 answer: LMusic keeps your full listening history on your phone and turns it into stats. A play counts after 30 seconds of listening. You can see listening time, top songs, artists, albums and genres, streaks and skip rate for today, a week, a month, a year, all time or any custom date range.

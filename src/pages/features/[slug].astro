@@ -26,7 +26,7 @@ const schema = graph(
   faqPage(f.faqs, path),
 );
 ---
-<Base title={f.title} description={f.description} path={path} og={`features/${entry.id}`} schema={schema} md={`/features/${entry.id}.md`} accent={f.accent} ogType="article" modified={f.updated}
+<Base title={f.seoTitle ?? f.title} description={f.description} path={path} og={`features/${entry.id}`} schema={schema} md={`/features/${entry.id}.md`} accent={f.accent} ogType="article" modified={f.updated}
   prev={prev ? `/features/${prev.id}/` : '/features/'} next={next ? `/features/${next.id}/` : '/download/'}>
   <article class="doc wrap" style={`--accent:${f.accent}`}>
     <DocHead trail={trail} kicker={`Track ${String(f.track).padStart(2, '0')} · ${f.kicker}`} title={f.title} answer={f.answer} updated={f.updated} art={f.art} accent={f.accent}>

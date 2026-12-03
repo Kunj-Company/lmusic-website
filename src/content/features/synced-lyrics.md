@@ -2,6 +2,7 @@
 track: 3
 short: Synced lyrics
 title: Synced lyrics that follow the song, found for you
+seoTitle: Synced lyrics player for Android
 kicker: Lyrics
 description: LMusic shows time-synced lyrics from the file, a .lrc beside it, or a free online lookup on LRCLIB. Nothing is written into your audio files.
 answer: LMusic shows lyrics line by line in time with the song. It uses timed lyrics the song already has (stored in the app, embedded in the file, or a .lrc file next to it) and, when there are none, looks the song up on LRCLIB, a free lyrics database. The lookup is on by default and can be turned off.

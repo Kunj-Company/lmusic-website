@@ -2,6 +2,7 @@
 track: 7
 short: On your wrist
 title: A Wear OS music player that works without your phone
+seoTitle: Wear OS music player that works without a phone
 kicker: Watch
 description: LMusic for Wear OS plays music stored on the watch, searches and streams on its own, saves playlists offline and hands playback to and from your phone.
 answer: LMusic has a Wear OS app that stays useful when your phone is not there. It plays songs saved on the watch, searches the watch first and then the phone, can stream over the watch's own connection, and hands playback between watch and phone at the same position. It runs on Wear OS 2 and newer, on round and square screens.

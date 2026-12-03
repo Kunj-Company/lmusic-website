@@ -2,6 +2,7 @@
 track: 1
 short: Your files first
 title: An offline music player for the files on your phone
+seoTitle: Offline music player for Android files
 kicker: Local library
 description: LMusic plays the MP3, FLAC, M4A, OGG, Opus and WAV files on your Android phone without an account or a connection. Gapless, crossfade, folders, playlists.
 answer: LMusic is an offline-first music player. It plays the audio files stored on your phone without an account or an internet connection, and your own songs never go online to be played. Queue, playlists, folders, genres, gapless playback and crossfade all work with the network switched off.

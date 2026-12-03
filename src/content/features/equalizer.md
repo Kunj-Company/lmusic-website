@@ -2,6 +2,7 @@
 track: 2
 short: Equalizer
 title: A built-in equalizer that sounds the same on every phone
+seoTitle: Android equalizer built into the music player
 kicker: Sound
 description: LMusic's equalizer runs inside the player, with simple, graphic (10, 15 or 31 bands) and parametric modes, 20 presets and a separate profile per output.
 answer: LMusic has its own equalizer that processes the audio inside the player instead of handing it to the phone's system effect. That is why it sounds the same on every phone, speaker and headphone. It has simple, graphic and parametric modes, 20 presets, undo, hold-to-compare and a separate profile for each output.

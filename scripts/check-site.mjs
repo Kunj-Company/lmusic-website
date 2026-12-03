@@ -40,13 +40,13 @@ for (const file of pages) {
   const rel = path.relative(dist, file);
   const html = fs.readFileSync(file, 'utf8');
   const is404 = rel === '404.html';
-  const title = html.match(/<title>([^<]*)<\/title>/)?.[1];
+  const title = html.match(/<title>([^<]*)<\/title>/)?.[1]?.replace(/&#39;/g, "'").replace(/&amp;/g, '&');
   const desc = html.match(/<meta name="description" content="([^"]*)"/)?.[1];
   const canonical = html.match(/<link rel="canonical" href="([^"]*)"/)?.[1];
   if (!title) problems.push(`${rel}: no <title>`);
-  else if (title.length > 65) problems.push(`${rel}: title is ${title.length} characters (max 65): "${title}"`);
+  else if (!is404 && (title.length < 30 || title.length > 60)) problems.push(`${rel}: title is ${title.length} characters (30 to 60): "${title}"`);
   if (!desc) problems.push(`${rel}: no meta description`);
-  else if (desc.length < 70 || desc.length > 165) problems.push(`${rel}: description is ${desc.length} characters (70 to 165)`);
+  else if (!is404 && (desc.length < 120 || desc.length > 160)) problems.push(`${rel}: description is ${desc.length} characters (120 to 160)`);
   if (!canonical?.startsWith(SITE)) problems.push(`${rel}: canonical is missing or not on ${SITE}`);
   if ((html.match(/<h1[\s>]/g) || []).length !== 1) problems.push(`${rel}: needs exactly one <h1>`);
   if (!is404) {

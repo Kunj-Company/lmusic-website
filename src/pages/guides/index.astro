@@ -18,7 +18,13 @@ const schema = graph(
   <div class="doc wrap" style="--accent:#3B82F6">
     <DocHead trail={trail} kicker="How to" title="Guides" art="stack" accent="#3B82F6" updated={info.lastmod}
       answer="Short, step-by-step guides for the things people most often ask how to do in LMusic, from installing the app to moving it to a new phone." />
-    <ul class="grid-cards">
+    <div class="prose" style="max-width:var(--prose);margin-top:32px">
+      <h2 id="start">Where should I start?</h2>
+      <p>If LMusic is not on your phone yet, begin with <a href="/guides/install-lmusic-apk/">how to install it</a>. It takes about two minutes and needs Android 13 or newer. Once your library has been scanned, <a href="/guides/fix-music-tags-autofill/">fixing missing tags and covers</a> makes everything else look and sort better.</p>
+      <p>The other guides cover single jobs: giving each pair of headphones its own equalizer, copying a playlist to a Wear OS watch so it plays without the phone, and taking your playlists and listening stats to a new phone. Each guide lists what you need, the steps in order and the questions people ask most. Menu names are written the way they appear in the app, such as <strong>Settings › Library › Library health</strong>.</p>
+      <h2 id="all">All guides</h2>
+    </div>
+    <ul class="grid-cards" style="margin-top:20px">
       {guides.map((g) => (
         <li>
           <a class="tile" href={`/guides/${g.id}/`}>

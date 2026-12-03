@@ -2,6 +2,7 @@
 track: 8
 short: Streaming
 title: Streaming from online sources, only when you ask
+seoTitle: Music streaming that is off until you ask
 kicker: Online
 description: LMusic can search, stream and download from online music sources and your own media server. They are contacted only when you choose them.
 answer: LMusic is a local player first, and it can also search, stream and download from online music sources. Those sources are searched only when you pick their chip in Search or open their page. Songs you play this way join your library, so likes, playlists, lyrics and stats work for them too.

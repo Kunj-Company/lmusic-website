@@ -25,7 +25,7 @@ const nodes: object[] = [
 ];
 if (g.faqs.length) nodes.push(faqPage(g.faqs, path));
 ---
-<Base title={g.title} description={g.description} path={path} og={`guides/${entry.id}`} schema={graph(...nodes)} md={`/guides/${entry.id}.md`} accent="#3B82F6" ogType="article" modified={g.updated}>
+<Base title={g.seoTitle ?? g.title} description={g.description} path={path} og={`guides/${entry.id}`} schema={graph(...nodes)} md={`/guides/${entry.id}.md`} accent="#3B82F6" ogType="article" modified={g.updated}>
   <article class="doc wrap" style="--accent:#3B82F6">
     <DocHead trail={trail} kicker={`Guide · about ${g.minutes} min`} title={g.title} answer={g.answer} updated={g.updated} art="stack" accent="#3B82F6" />
     <div class="doc-grid">

@@ -2,6 +2,7 @@
 track: 6
 short: Spaces
 title: 'Spaces: lofi, focus and sleep sounds made on your phone'
+seoTitle: Lofi, focus, noise and sleep sounds on Android
 kicker: Spaces
 description: LMusic Spaces has an on-device lofi generator, a focus timer, 15 noise and ambience sounds, a sleep space, party queue over Wi-Fi and taste match by QR code.
 answer: Spaces is the part of LMusic for when you want sound without choosing songs. It has a lofi generator that makes music on the phone, a focus timer, coloured noise and ambience sounds you can mix, a sleep space with a fading timer, a party queue friends can add to over Wi-Fi, and a taste match by QR code.

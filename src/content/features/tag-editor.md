@@ -2,6 +2,7 @@
 track: 4
 short: Tag editor
 title: A tag editor that writes into the file, with autofill
+seoTitle: Music tag editor for Android with autofill
 kicker: Tags
 description: Edit title, artist, album artist, year, composer, lyrics, ReplayGain and cover art in MP3, FLAC and M4A files. Autofill from MusicBrainz or your filenames.
 answer: LMusic's tag editor saves changes into the audio file itself, so they survive a new phone or another player. It edits title, artist, album, album artist, year, genre, track, disc, composer, lyrics, ReplayGain and cover art. Autofill suggests tags from your filenames and folders, or from MusicBrainz when you ask.

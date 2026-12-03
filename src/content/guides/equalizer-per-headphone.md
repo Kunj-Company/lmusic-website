@@ -1,5 +1,6 @@
 ---
 title: Set a different equalizer for each pair of headphones
+seoTitle: A different equalizer for each headphone
 description: Turn on per-output profiles in LMusic so your earbuds, wired headphones and phone speaker each keep their own equalizer settings and switch automatically.
 answer: Open the equalizer in LMusic, open its menu and turn on "Separate settings per output". From then on, LMusic keeps one equalizer profile for each output (phone speaker, wired headphones and each Bluetooth or USB device by name) and applies the right one when you connect it.
 time: PT3M

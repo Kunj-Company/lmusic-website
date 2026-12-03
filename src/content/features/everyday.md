@@ -2,6 +2,7 @@
 track: 10
 short: Everyday touches
 title: Widgets, gestures, a screensaver and the small things
+seoTitle: Music widgets, gestures and a screensaver
 kicker: Everyday
 description: LMusic has seven home-screen widgets, a lock-screen player, Quick Settings tiles, screen-off gestures, an OLED-safe screensaver, Android Auto and Chromecast.
 answer: Around the player, LMusic has the things you use every day without thinking about them. That means home-screen and lock-screen widgets, Quick Settings tiles, optional shake and face-down gestures that work with the screen off, a charging screensaver made for OLED screens, haptics you can tune, Android Auto and Chromecast.

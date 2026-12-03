@@ -2,6 +2,7 @@
 track: 9
 short: Backups
 title: Backups that move your stats and settings to a new phone
+seoTitle: Back up and move music stats to a new phone
 kicker: Data
 description: LMusic backs up playlists, likes, listening history, lyrics, equalizer profiles and settings to one file, weekly if you want, and matches stats on a new phone.
 answer: LMusic can save your playlists, likes, listening history, lyrics, equalizer profiles and settings into one backup file. Restoring it on a new phone matches your stats to the songs there by file path, then title and artist, then album and length. Backups can also run on their own every week.

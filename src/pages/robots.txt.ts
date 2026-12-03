@@ -12,6 +12,7 @@ export const GET: APIRoute = () => {
   const lines = [
     '# LMusic: search engines and AI systems are welcome to read and cite this site.',
     'User-agent: *',
+    'Content-Signal: search=yes, ai-input=yes, ai-train=yes',
     'Allow: /',
     '',
     ...AI_CRAWLERS.flatMap((bot) => [`User-agent: ${bot}`, 'Allow: /', '']),

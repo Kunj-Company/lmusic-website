@@ -8,7 +8,7 @@ export const site = {
   definition:
     'LMusic is a free, open-source music player for Android 13 and newer, with a companion app for Wear OS. It plays the files on your phone first, has a built-in equalizer, synced lyrics, a tag editor and lifetime listening stats, and can stream from online sources when you ask it to.',
   description:
-    'LMusic is a free, open-source music player for Android 13+ and Wear OS. Offline first, with a built-in equalizer, synced lyrics, a tag editor and listening stats.',
+    'LMusic is a free, open-source music player for Android 13+ and Wear OS. Offline first, with an equalizer, synced lyrics, a tag editor and listening stats.',
   version: '1.5.1',
   versionDate: '2026-12-03',
   firstReleaseDate: '2026-10-16',
