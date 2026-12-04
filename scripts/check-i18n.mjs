@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'yaml';
-import { LOCALES } from '../src/data/facts.mjs';
+import { LOCALES, facts } from '../src/data/facts.mjs';
 
 const COLLECTIONS = ['features', 'guides', 'changelog', 'pages'];
 const FIXED = { features: ['track', 'accent', 'art', 'published', 'updated'], guides: ['time', 'minutes', 'related', 'published', 'updated'], changelog: ['version', 'date'], pages: ['updated'] };
@@ -63,10 +63,10 @@ function lengths(locale, collection, slug, data, out, where) {
   const title = data.seoTitle ?? data.title;
   if (collection !== 'changelog') {
     const isHome = collection === 'pages' && slug === 'home';
-    const full = String(title).replace(/\{\{version\}\}/g, '1.5.1').length + (isHome ? 0 : ' | LMusic'.length);
+    const full = String(title).replace(/\{\{version\}\}/g, facts.version).length + (isHome ? 0 : ' | LMusic'.length);
     const [lo, hi] = wide ? [12, 60] : [30, 60];
     if (full < lo || full > hi) out.push(`${where}: the page title is ${full} characters with " | LMusic" added; it must be ${lo} to ${hi}. Shorten or lengthen ${data.seoTitle ? 'seoTitle' : 'title'}`);
-    const d = String(data.description).replace(/\{\{version\}\}/g, '1.5.1').length;
+    const d = String(data.description).replace(/\{\{version\}\}/g, facts.version).length;
     const [dl, dh] = wide ? [50, 110] : [120, 160];
     if (d < dl || d > dh) out.push(`${where}: description is ${d} characters; it must be ${dl} to ${dh}`);
   }
