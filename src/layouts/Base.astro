@@ -184,7 +184,7 @@ const fontFaces = `
         )}
         {t.site.appNote && <p class="app-note">{t.site.appNote}</p>}
         <div class="fine">
-          <span>{tx(locale, t.footer.copyright)}</span>
+          <span>{tx(locale, t.footer.copyright)} <a href={site.org.url}>{t.footer.studio}</a></span>
           <span>
             <a href="/rss.xml">{t.footer.rss}</a> · <a href="/sitemap-index.xml">{t.footer.sitemap}</a> · <a href="/llms.txt">llms.txt</a>
             {analyticsOn && <> · <button type="button" class="linklike" data-consent-open>{t.consent.settings}</button></>}

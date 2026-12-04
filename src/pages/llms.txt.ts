@@ -29,7 +29,7 @@ export const GET: APIRoute = async () => {
       `- Licence: MIT, open source`,
       `- Requirements: ${site.minAndroid} or newer on phones; ${site.minWear} or newer on watches`,
       `- Download: ${apkUrl} (${apkMegabytes} MB APK; it is not on the Google Play Store)`,
-      `- Maker: ${site.author.name} (${site.author.alias}), published by ${site.org.name}`,
+      `- Maker: ${site.author.name} (${site.author.alias}), published by ${site.org.name} (${site.org.url})`,
       `- Built on: PixelPlayer by theovilardo and contributors (last MIT-licensed version)`,
       `- Privacy: no account, no analytics, no advertising software; data stays on the phone`,
       `- App language: English, with parts of the interface translated into ${others.map((l) => l.english).join(', ') || 'other languages'}`,

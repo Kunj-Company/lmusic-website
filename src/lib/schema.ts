@@ -4,7 +4,7 @@ import { getPage } from '@/lib/routes';
 
 export interface QA { q: string; a: string; }
 
-const ORG_ID = `${site.url}/#organization`;
+const ORG_ID = site.org.id;
 const PERSON_ID = `${site.url}/#author`;
 
 /** Structured-data builders for one language. */
@@ -22,7 +22,7 @@ export async function schemaFor(locale: Locale) {
     '@id': ORG_ID,
     name: site.org.name,
     url: site.org.url,
-    logo: { '@type': 'ImageObject', url: abs('/icon-512.png'), width: 512, height: 512 },
+    logo: { '@type': 'ImageObject', url: site.org.logo, width: 512, height: 512 },
     sameAs: [site.org.github],
   });
   const person = () => ({
