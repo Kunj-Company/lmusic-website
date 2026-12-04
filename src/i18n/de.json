@@ -389,7 +389,7 @@
   },
   "consent": {
     "aria": "Cookie-Auswahl",
-    "text": "Darf diese Website Besuche zählen? Mit deinem OK nutzt sie Analysetools von Drittanbietern, die anonyme, nicht sensible Nutzungsdaten erfassen, um zu sehen, welche Seiten helfen. Nichts wird geladen, bevor du wählst.",
+    "text": "Darf diese Website Besuche zählen? Sie nutzt Analysetools von Drittanbietern, die anonyme, nicht sensible Nutzungsdaten erfassen, um zu sehen, welche Seiten helfen. Du kannst deine Wahl jederzeit ändern.",
     "accept": "Erlauben",
     "decline": "Nein, danke",
     "more": "Details",
@@ -397,7 +397,7 @@
   },
   "privacy": {
     "answerNone": "Diese Website setzt keine Cookies und nutzt keine Tracker.",
-    "answerAnalytics": "Diese Website nutzt Analysetools nur, wenn du es erlaubst.",
+    "answerAnalytics": "Diese Website nutzt anonyme Analysen, die du jederzeit abschalten kannst.",
     "siteTitle": "Was erfasst diese Website?",
     "siteNone": [
       "Diese Website besteht aus statischen Seiten. Sie setzt keine Cookies, hat keine Analyse- oder Werbeskripte und lädt keine Schriften oder Skripte von Dritten. Deine Wahl zwischen hell und dunkel wird im lokalen Speicher deines Browsers abgelegt und verlässt ihn nie. Die Klangdemo entsteht in deinem Browser und lädt nichts herunter.",
@@ -405,9 +405,9 @@
     ],
     "siteOther": "Alles andere bleibt in deinem Browser. Deine Wahl zwischen hell und dunkel und deine Cookie-Wahl werden im lokalen Speicher abgelegt und verlassen ihn nie. Die Klangdemo entsteht in deinem Browser und lädt nichts herunter.",
     "siteAnalytics": [
-      "Nur, was du erlaubst. Bei deinem ersten Besuch fragt ein Hinweis, ob diese Website Analysen nutzen darf. Solange du nicht <strong>Erlauben</strong> wählst, wird kein Analysetool geladen und kein Cookie gesetzt. Sendet dein Browser ein Global-Privacy-Control-Signal, gilt das als <strong>Nein, danke</strong>.",
+      "In den meisten Ländern ist die Analyse standardmäßig an. In Europa fragt zuerst ein Hinweis: Solange du nicht <strong>Erlauben</strong> wählst, wird kein Analysetool geladen und kein Cookie gesetzt. Sendet dein Browser ein Global-Privacy-Control-Signal, bleibt die Analyse überall aus.",
       "Mit deinem OK erfassen Analysetools von Drittanbietern anonyme, nicht sensible Nutzungsdaten: welche Seiten gelesen werden, wie gescrollt und geklickt wird, Land und Sprache, die Art des Geräts, woher Besucher kommen und ob der Download-Button oder die Klangdemo genutzt wurde. Sie erfassen weder deinen Namen noch deine E-Mail-Adresse noch etwas, das du eintippst. Die Daten werden bis zu 14 Monate aufbewahrt und nur genutzt, um diese Website zu verbessern.",
-      "Die Analyse wird nie für Werbung genutzt. Du kannst deine Wahl jederzeit über <strong>Cookie-Einstellungen</strong> unten auf jeder Seite ändern. Wenn du <strong>Nein, danke</strong> wählst, wird die Analyse gestoppt und ihre Cookies werden gelöscht."
+      "Die Analyse wird nie für Werbung genutzt. Du kannst sie jederzeit über <strong>Cookie-Einstellungen</strong> unten auf jeder Seite abschalten. Wenn du <strong>Nein, danke</strong> wählst, wird die Analyse gestoppt und ihre Cookies werden gelöscht."
     ],
     "askTitle": "Wen kann ich fragen?",
     "ask": "Leg ein Issue auf <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a> an. Weil der Code öffentlich ist, kann jeder diese Aussagen anhand des <a href=\"{{repo}}\" rel=\"noopener\">Quellcodes</a> prüfen."

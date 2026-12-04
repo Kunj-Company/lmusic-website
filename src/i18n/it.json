@@ -389,7 +389,7 @@
   },
   "consent": {
     "aria": "Scelta sui cookie",
-    "text": "Possiamo contare le visite? Con il tuo consenso questo sito usa strumenti di analisi di terze parti che raccolgono dati di utilizzo anonimi e non sensibili, per capire quali pagine sono utili. Non viene caricato nulla finché non scegli.",
+    "text": "Possiamo contare le visite? Questo sito usa strumenti di analisi di terze parti che raccolgono dati di utilizzo anonimi e non sensibili, per capire quali pagine sono utili. Puoi cambiare scelta in qualsiasi momento.",
     "accept": "Consenti",
     "decline": "No, grazie",
     "more": "Dettagli",
@@ -397,7 +397,7 @@
   },
   "privacy": {
     "answerNone": "Questo sito non imposta cookie e non usa tracker.",
-    "answerAnalytics": "Questo sito usa strumenti di analisi solo se lo consenti.",
+    "answerAnalytics": "Questo sito usa un'analisi anonima, che puoi disattivare in qualsiasi momento.",
     "siteTitle": "Che cosa raccoglie questo sito?",
     "siteNone": [
       "Questo sito è un insieme di pagine statiche. Non imposta cookie, non ha script di analisi o di pubblicità e non carica caratteri o script di terze parti. La tua scelta tra tema chiaro e scuro è salvata nell'archiviazione locale del browser e non ne esce mai. La demo audio viene generata nel tuo browser e non scarica nulla.",
@@ -405,9 +405,9 @@
     ],
     "siteOther": "Tutto il resto rimane nel tuo browser. La tua scelta tra tema chiaro e scuro e la tua scelta sui cookie sono salvate nell'archiviazione locale e non ne escono mai. La demo audio viene generata nel tuo browser e non scarica nulla.",
     "siteAnalytics": [
-      "Solo ciò che consenti. Alla tua prima visita, un avviso ti chiede se questo sito può usare strumenti di analisi. Finché non scegli <strong>Consenti</strong>, nessuno strumento di analisi viene caricato e non viene impostato alcun cookie. Se il tuo browser invia un segnale Global Privacy Control, vale come <strong>No, grazie</strong>.",
+      "Nella maggior parte del mondo l'analisi è attiva per impostazione predefinita. In Europa un avviso chiede prima il consenso: finché non scegli <strong>Consenti</strong>, nessuno strumento di analisi viene caricato e non viene impostato alcun cookie. Se il tuo browser invia un segnale Global Privacy Control, l'analisi resta disattivata ovunque tu sia.",
       "Con il tuo consenso, strumenti di analisi di terze parti raccolgono dati di utilizzo anonimi e non sensibili: quali pagine vengono lette, come vengono scorse e dove si fa clic, il paese e la lingua, il tipo di dispositivo, da dove arrivano i visitatori e se è stato usato il pulsante di download o la demo audio. Non raccolgono il tuo nome, il tuo indirizzo email né nulla di ciò che digiti. I dati sono conservati fino a 14 mesi e servono solo a migliorare questo sito.",
-      "L'analisi non è mai usata per la pubblicità. Puoi cambiare scelta in qualsiasi momento con <strong>Impostazioni cookie</strong>, in fondo a ogni pagina. Scegliendo <strong>No, grazie</strong> l'analisi si ferma e i suoi cookie vengono eliminati."
+      "L'analisi non è mai usata per la pubblicità. Puoi disattivarla in qualsiasi momento con <strong>Impostazioni cookie</strong>, in fondo a ogni pagina. Scegliendo <strong>No, grazie</strong> l'analisi si ferma e i suoi cookie vengono eliminati."
     ],
     "askTitle": "A chi posso chiedere?",
     "ask": "Apri una segnalazione su <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Il codice è pubblico, quindi chiunque può verificare queste affermazioni confrontandole con il <a href=\"{{repo}}\" rel=\"noopener\">codice sorgente</a>."
