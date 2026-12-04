@@ -401,7 +401,7 @@
     "siteTitle": "Was erfasst diese Website?",
     "siteNone": [
       "Diese Website besteht aus statischen Seiten. Sie setzt keine Cookies, hat keine Analyse- oder Werbeskripte und lädt keine Schriften oder Skripte von Dritten. Deine Wahl zwischen hell und dunkel wird im lokalen Speicher deines Browsers abgelegt und verlässt ihn nie. Die Klangdemo entsteht in deinem Browser und lädt nichts herunter.",
-      "Die Website wird von Vercel gehostet. Vercel führt übliche Server-Logs (IP-Adresse, Uhrzeit, aufgerufene Seite), um den Dienst zu betreiben und zu schützen. Der Download-Button verweist auf eine Datei bei GitHub, das eine eigene Datenschutzerklärung hat."
+      "Wie bei jeder Website führt der Server, auf dem diese Website liegt, übliche Logs (IP-Adresse, Uhrzeit, aufgerufene Seite), um den Dienst zu betreiben und zu schützen. Der Download-Button verweist auf eine Datei beim öffentlichen Code-Hoster, auf dem LMusic veröffentlicht wird und der eine eigene Datenschutzerklärung hat."
     ],
     "siteOther": "Alles andere bleibt in deinem Browser. Deine Wahl zwischen hell und dunkel und deine Cookie-Wahl werden im lokalen Speicher abgelegt und verlassen ihn nie. Die Klangdemo entsteht in deinem Browser und lädt nichts herunter.",
     "siteAnalytics": [

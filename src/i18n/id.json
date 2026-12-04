@@ -401,7 +401,7 @@
     "siteTitle": "Apa yang dikumpulkan situs web ini?",
     "siteNone": [
       "Situs ini adalah kumpulan halaman statis. Situs ini tidak memasang cookie, tidak punya skrip analitik atau iklan, dan tidak memuat font atau skrip pihak ketiga. Pilihan tema terang atau gelap Anda disimpan di penyimpanan lokal browser dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.",
-      "Situs ini di-hosting oleh Vercel, yang menyimpan log server standar (alamat IP, waktu, halaman yang diminta) untuk menjalankan dan melindungi layanannya. Tombol unduh menaut ke berkas di GitHub, yang punya pernyataan privasinya sendiri."
+      "Seperti situs web lainnya, server yang meng-hosting situs ini menyimpan log standar (alamat IP, waktu, halaman yang diminta) untuk menjalankan dan melindungi layanannya. Tombol unduh menaut ke berkas di layanan hosting kode publik tempat LMusic diterbitkan, yang punya pernyataan privasinya sendiri."
     ],
     "siteOther": "Semua hal lain tetap di browser Anda. Pilihan tema terang atau gelap dan pilihan cookie Anda disimpan di penyimpanan lokal dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.",
     "siteAnalytics": [

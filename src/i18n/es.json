@@ -401,7 +401,7 @@
     "siteTitle": "¿Qué recopila este sitio web?",
     "siteNone": [
       "Este sitio es un conjunto de páginas estáticas. No usa cookies, no tiene scripts de analítica ni de publicidad y no carga fuentes ni scripts de terceros. Tu elección de tema claro u oscuro se guarda en el almacenamiento local de tu navegador y nunca sale de él. La demostración de sonido se genera en tu navegador y no descarga nada.",
-      "El sitio está alojado en Vercel, que mantiene registros de servidor estándar (dirección IP, hora, página solicitada) para operar y proteger el servicio. El botón de descarga enlaza a un archivo en GitHub, que tiene su propia declaración de privacidad."
+      "Como cualquier sitio web, el servidor que aloja este sitio guarda registros estándar (dirección IP, hora, página solicitada) para operar y proteger el servicio. El botón de descarga enlaza a un archivo en el alojamiento público de código donde se publica LMusic, que tiene su propia declaración de privacidad."
     ],
     "siteOther": "Todo lo demás se queda en tu navegador. Tu elección de tema claro u oscuro y tu elección sobre las cookies se guardan en el almacenamiento local y nunca salen de él. La demostración de sonido se genera en tu navegador y no descarga nada.",
     "siteAnalytics": [
