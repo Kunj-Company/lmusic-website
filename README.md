@@ -98,14 +98,18 @@ Google Analytics 4 and Microsoft Clarity are wired in but off until their IDs ar
 `src/data/site.ts` (`analytics.ga4`, `analytics.clarity`), or as the environment variables
 `PUBLIC_GA4_ID` and `PUBLIC_CLARITY_ID` in Vercel's project settings, then redeploy.
 
-- **Nothing loads before consent.** With an ID set, a notice asks every new visitor. Neither tool
-  loads, and no cookie is set, until they choose Allow. A Global Privacy Control signal counts as
-  "No thanks". The choice is kept in `localStorage` (`lm-consent`), and **Cookie settings** in the
-  footer reopens the notice. Choosing No thanks later stops both tools and deletes their cookies.
+- **On by default, opt-in in Europe** (owner's decision, 2026-12-04). Visitors whose browser time
+  zone is in Europe (`OPT_IN_ZONES` in `consent.ts`; an unknown zone counts as Europe) get a notice,
+  and nothing loads or sets a cookie until they choose Allow. Everyone else gets analytics from the
+  first page, with no notice. A Global Privacy Control signal counts as "No thanks" everywhere. The
+  choice is kept in `localStorage` (`lm-consent`), and **Cookie settings** in the footer opens the
+  notice. Choosing No thanks stops both tools and deletes their cookies.
+- **The site never names the tools or its host** in visible text (owner's decision, 2026-12-04).
+  `check-site.mjs` fails the build if it does.
 - **Only on the real site.** Analytics runs only on the hosts in `analytics.hosts`
   (`lmusic.kunj.company`, `lmusic-website.vercel.app`), never on localhost or preview deployments.
 - **The privacy page follows the setting.** Without IDs it says the site sets no cookies; with IDs
-  it describes both tools. The text is in `privacy` in `src/i18n/<language>.json`.
+  it describes analytics in general terms. The text is in `privacy` in `src/i18n/<language>.json`.
 - **Page views are sent by the site**, on every page change (`src/scripts/consent.ts`), because pages
   change without a full reload. In GA4, turn **off** "Page changes based on browser history events"
   in the data stream's Enhanced measurement settings, or page views are counted twice.
