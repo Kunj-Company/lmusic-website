@@ -11,7 +11,7 @@ export const GET: APIRoute = async () => {
   const body = [
     `# ${site.name}: complete reference`,
     `> ${home.data.answer}`,
-    `Version ${site.version}, released ${site.versionDate}. Free, MIT licence. ${site.minAndroid} or newer; ${site.minWear} or newer. Download: ${apkUrl} (${apkMegabytes} MB). Made by ${site.author.name}, published by ${site.org.name}. Website: ${site.url}`,
+    `Version ${site.version}, released ${site.versionDate}. Free, MIT licence. ${site.minAndroid} or newer; ${site.minWear} or newer. Download: ${apkUrl} (${apkMegabytes} MB). Made by ${site.author.name}, published by ${site.org.name} (${site.org.url}). Website: ${site.url}`,
     '# Features',
     ...features.map((f) => demote(featureMd('en', f))),
     '# Guides',

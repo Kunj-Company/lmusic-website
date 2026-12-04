@@ -13,7 +13,14 @@ export const facts = {
   repo: 'https://github.com/Kunj-Company/LMusic-player',
   siteRepo: 'https://github.com/Kunj-Company/lmusic-website',
   author: { name: 'Abhiram NJ', alias: 'Twilight Abhi', url: 'https://github.com/twilighty-abhi' },
-  org: { name: 'Kunj Company', url: 'https://kunj.company', github: 'https://github.com/Kunj-Company' },
+  org: {
+    name: 'Kunj Company',
+    url: 'https://www.kunj.company/',
+    /** The studio's own JSON-LD entity, shared by every Kunj Company site. */
+    id: 'https://www.kunj.company/#organization',
+    logo: 'https://www.kunj.company/icon-512.png',
+    github: 'https://github.com/Kunj-Company',
+  },
 };
 
 /** Languages the site is published in. English lives at the root; the others under /<code>/. */
@@ -58,7 +65,7 @@ export function placeholders(code) {
     alias: f.author.alias,
     authorUrl: f.author.url,
     org: f.org.name,
-    orgUrl: f.org.github,
+    orgUrl: f.org.url,
   };
 }
 
