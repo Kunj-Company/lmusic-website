@@ -7,7 +7,7 @@
   "license": "MIT",
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/check-i18n.mjs && astro build && node scripts/check-site.mjs",
+    "build": "node scripts/check-i18n.mjs && astro build --force && node scripts/check-site.mjs",
     "preview": "astro preview",
     "check": "node scripts/check-site.mjs",
     "indexnow": "node scripts/indexnow.mjs",
