@@ -39,7 +39,9 @@ so the `npm run` commands work even when the system Node is slightly older.
 | `scripts/check-site.mjs` | Checks the built site after the build |
 
 Content may use placeholders such as `{{version}}`, `{{apkMb}}` and `{{versionDate}}`. They are filled
-from `facts.mjs`, with dates written in the page's language.
+from `facts.mjs`, with dates written in the page's language. The build runs `astro build --force`, which clears
+Astro's content cache: the cache (kept between Vercel builds) does not notice a change in `facts.mjs`,
+so without it pages would keep the old values.
 
 ## Languages
 
