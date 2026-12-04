@@ -389,7 +389,7 @@
   },
   "consent": {
     "aria": "Valg av informasjonskapsler",
-    "text": "Kan vi telle besøk? Med ditt ja bruker nettstedet analyseverktøy fra tredjeparter som samler inn anonyme, ikke-sensitive bruksdata, for å se hvilke sider som hjelper. Ingenting lastes før du har valgt.",
+    "text": "Kan vi telle besøk? Nettstedet bruker analyseverktøy fra tredjeparter som samler inn anonyme, ikke-sensitive bruksdata, for å se hvilke sider som hjelper. Du kan endre valget når som helst.",
     "accept": "Tillat",
     "decline": "Nei takk",
     "more": "Detaljer",
@@ -397,7 +397,7 @@
   },
   "privacy": {
     "answerNone": "Dette nettstedet setter ingen informasjonskapsler og kjører ingen sporere.",
-    "answerAnalytics": "Dette nettstedet bruker bare analyse hvis du tillater det.",
+    "answerAnalytics": "Dette nettstedet bruker anonym analyse, som du kan slå av når som helst.",
     "siteTitle": "Hva samler dette nettstedet inn?",
     "siteNone": [
       "Dette nettstedet er et sett med statiske sider. Det setter ingen informasjonskapsler, har ingen analyse- eller reklameskript og laster ingen skrifter eller skript fra tredjeparter. Valget ditt mellom lyst og mørkt lagres i nettleserens lokale lagring og forlater den aldri. Lyddemoen lages i nettleseren din og laster ikke ned noe.",
@@ -405,9 +405,9 @@
     ],
     "siteOther": "Alt annet blir i nettleseren din. Valget ditt mellom lyst og mørkt og valget ditt om informasjonskapsler lagres i lokal lagring og forlater den aldri. Lyddemoen lages i nettleseren din og laster ikke ned noe.",
     "siteAnalytics": [
-      "Bare det du tillater. Første gang du besøker nettstedet, spør en melding om det kan bruke analyse. Før du velger <strong>Tillat</strong>, lastes ingen analyseverktøy, og ingen informasjonskapsel settes. Hvis nettleseren din sender et Global Privacy Control-signal, regnes det som <strong>Nei takk</strong>.",
+      "I de fleste land er analyse slått på som standard. I Europa spør en melding først: før du velger <strong>Tillat</strong>, lastes ingen analyseverktøy, og ingen informasjonskapsel settes. Hvis nettleseren din sender et Global Privacy Control-signal, forblir analysen av uansett hvor du er.",
       "Med ditt ja samler analyseverktøy fra tredjeparter inn anonyme, ikke-sensitive bruksdata: hvilke sider som leses, hvordan det rulles og klikkes, land og språk, type enhet, hvor besøkende kom fra, og om nedlastingsknappen eller lyddemoen ble brukt. De samler ikke inn navnet ditt, e-postadressen din eller noe du skriver. Dataene lagres i opptil 14 måneder og brukes bare til å forbedre nettstedet.",
-      "Analysen brukes aldri til reklame. Du kan endre valget når som helst med <strong>Innstillinger for informasjonskapsler</strong> nederst på hver side. Velger du <strong>Nei takk</strong>, stoppes analysen, og informasjonskapslene slettes."
+      "Analysen brukes aldri til reklame. Du kan slå den av når som helst med <strong>Innstillinger for informasjonskapsler</strong> nederst på hver side. Velger du <strong>Nei takk</strong>, stoppes analysen, og informasjonskapslene slettes."
     ],
     "askTitle": "Hvem spør jeg?",
     "ask": "Opprett en sak på <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Fordi koden er offentlig, kan alle sjekke disse påstandene mot <a href=\"{{repo}}\" rel=\"noopener\">kildekoden</a>."

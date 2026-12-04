@@ -389,7 +389,7 @@
   },
   "consent": {
     "aria": "Pilihan cookie",
-    "text": "Bolehkah situs ini menghitung kunjungan? Dengan izin Anda, situs ini memakai alat analitik pihak ketiga yang mengumpulkan data penggunaan anonim dan tidak sensitif, untuk melihat halaman mana yang membantu. Tidak ada yang dimuat sebelum Anda memilih.",
+    "text": "Bolehkah situs ini menghitung kunjungan? Situs ini memakai alat analitik pihak ketiga yang mengumpulkan data penggunaan anonim dan tidak sensitif, untuk melihat halaman mana yang membantu. Anda bisa mengubah pilihan kapan saja.",
     "accept": "Izinkan",
     "decline": "Tidak, terima kasih",
     "more": "Detail",
@@ -397,7 +397,7 @@
   },
   "privacy": {
     "answerNone": "Situs web ini tidak memasang cookie dan tidak menjalankan pelacak.",
-    "answerAnalytics": "Situs web ini hanya memakai analitik jika Anda mengizinkannya.",
+    "answerAnalytics": "Situs web ini memakai analitik anonim, yang bisa Anda matikan kapan saja.",
     "siteTitle": "Apa yang dikumpulkan situs web ini?",
     "siteNone": [
       "Situs ini adalah kumpulan halaman statis. Situs ini tidak memasang cookie, tidak punya skrip analitik atau iklan, dan tidak memuat font atau skrip pihak ketiga. Pilihan tema terang atau gelap Anda disimpan di penyimpanan lokal browser dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.",
@@ -405,9 +405,9 @@
     ],
     "siteOther": "Semua hal lain tetap di browser Anda. Pilihan tema terang atau gelap dan pilihan cookie Anda disimpan di penyimpanan lokal dan tidak pernah keluar dari sana. Demo suara dibuat di browser Anda dan tidak mengunduh apa pun.",
     "siteAnalytics": [
-      "Hanya yang Anda izinkan. Saat pertama kali berkunjung, sebuah pemberitahuan menanyakan apakah situs ini boleh memakai analitik. Sebelum Anda memilih <strong>Izinkan</strong>, tidak ada alat analitik yang dimuat dan tidak ada cookie yang dipasang. Jika browser Anda mengirim sinyal Global Privacy Control, itu dianggap sebagai <strong>Tidak, terima kasih</strong>.",
+      "Di sebagian besar negara, analitik aktif secara bawaan. Di Eropa, sebuah pemberitahuan bertanya lebih dulu: sebelum Anda memilih <strong>Izinkan</strong>, tidak ada alat analitik yang dimuat dan tidak ada cookie yang dipasang. Jika browser Anda mengirim sinyal Global Privacy Control, analitik tetap mati di mana pun Anda berada.",
       "Dengan izin Anda, alat analitik pihak ketiga mengumpulkan data penggunaan anonim dan tidak sensitif: halaman mana yang dibaca, cara halaman digulir dan diklik, negara dan bahasa, jenis perangkat, dari mana pengunjung datang, serta apakah tombol unduh atau demo suara dipakai. Alat ini tidak mengumpulkan nama, alamat email, atau apa pun yang Anda ketik. Data disimpan hingga 14 bulan dan hanya dipakai untuk memperbaiki situs ini.",
-      "Analitik tidak pernah dipakai untuk iklan. Anda bisa mengubah pilihan kapan saja lewat <strong>Pengaturan cookie</strong> di bagian bawah setiap halaman. Memilih <strong>Tidak, terima kasih</strong> menghentikan analitik dan menghapus cookie-nya."
+      "Analitik tidak pernah dipakai untuk iklan. Anda bisa mematikannya kapan saja lewat <strong>Pengaturan cookie</strong> di bagian bawah setiap halaman. Memilih <strong>Tidak, terima kasih</strong> menghentikan analitik dan menghapus cookie-nya."
     ],
     "askTitle": "Kepada siapa saya bertanya?",
     "ask": "Buat issue di <a href=\"{{issuesUrl}}\" rel=\"noopener\">GitHub</a>. Karena kodenya terbuka, siapa pun bisa memeriksa pernyataan ini dengan membandingkannya dengan <a href=\"{{repo}}\" rel=\"noopener\">kode sumbernya</a>."

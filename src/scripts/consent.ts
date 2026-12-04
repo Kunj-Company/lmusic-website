@@ -1,9 +1,11 @@
 /**
  * Consent notice and analytics loader.
  *
- * Nothing from Google or Microsoft loads until the visitor chooses Allow. The choice is kept in
- * localStorage ('lm-consent'). A Global Privacy Control signal counts as "No thanks" until the
- * visitor says otherwise. Pages change without a full reload (Astro's client router), so page
+ * Visitors whose time zone is in Europe (EU, EEA, UK, Switzerland and neighbours) get an opt-in
+ * notice: nothing loads until they choose Allow. Everywhere else analytics starts by default, with
+ * no notice, and "Cookie settings" in the footer turns it off (owner's decision, 2026-12-04). The
+ * choice is kept in localStorage ('lm-consent'). A Global Privacy Control signal counts as
+ * "No thanks" everywhere until the visitor says otherwise. Pages change without a full reload (Astro's client router), so page
  * views are sent by hand on every 'astro:page-load' instead of by GA's history tracking.
  */
 type Choice = 'granted' | 'denied';
@@ -11,7 +13,19 @@ interface Config { el: HTMLElement; ga: string; clarity: string; }
 
 const KEY = 'lm-consent';
 const w = window as any;
-let loaded = false;
+let loaded = false; // scripts injected
+let active = false; // allowed to send right now
+
+/** Opt-in is required where the visitor's clock says Europe. Unknown time zones count as Europe. */
+const OPT_IN_ZONES = /^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Faeroe|Madeira|Reykjavik)|Asia\/(Nicosia|Famagusta)|Arctic\/)/;
+function needsOptIn(): boolean {
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    return !tz || OPT_IN_ZONES.test(tz);
+  } catch {
+    return true;
+  }
+}
 
 function config(): Config | null {
   const el = document.getElementById('consent');
@@ -43,6 +57,7 @@ function inject(src: string) {
 const lang = () => document.documentElement.lang || 'en';
 
 function pageView() {
+  if (!active) return;
   w.gtag?.('event', 'page_view', {
     page_location: location.href,
     page_path: location.pathname,
@@ -53,8 +68,15 @@ function pageView() {
 }
 
 function load(c: Config) {
-  if (loaded) return;
+  if (loaded) {
+    if (active) return;
+    active = true;
+    w.gtag?.('consent', 'update', { analytics_storage: 'granted' });
+    w.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'granted' });
+    return pageView();
+  }
   loaded = true;
+  active = true;
   if (c.ga) {
     w.dataLayer = w.dataLayer || [];
     w.gtag = function gtag() { w.dataLayer.push(arguments); };
@@ -73,6 +95,7 @@ function load(c: Config) {
 
 /** Stops both tools and removes their cookies. */
 function revoke() {
+  active = false;
   w.gtag?.('consent', 'update', { analytics_storage: 'denied' });
   w.clarity?.('consentv2', { ad_Storage: 'denied', analytics_Storage: 'denied' });
   const host = location.hostname;
@@ -95,13 +118,13 @@ function init() {
   if (!c) return;
   if (loaded) return pageView();
   const choice = read();
-  if (choice === 'granted') idle(() => load(c));
+  if (choice === 'granted' || (!choice && !needsOptIn())) idle(() => load(c));
   else if (!choice) show(c);
 }
 
-/** Sends a named event to whichever tools are running. Does nothing without consent. */
+/** Sends a named event to whichever tools are running. Does nothing while analytics is off. */
 function track(name: string, params: Record<string, string | number> = {}) {
-  if (!loaded) return;
+  if (!active) return;
   w.gtag?.('event', name, { page_language: lang(), ...params });
   w.clarity?.('event', name);
 }
@@ -116,7 +139,7 @@ document.addEventListener('click', (e) => {
     write(v);
     c.el.hidden = true;
     if (v === 'granted') load(c);
-    else if (loaded) revoke();
+    else if (active) revoke();
     return;
   }
   if (t.closest('[data-consent-open]')) {
