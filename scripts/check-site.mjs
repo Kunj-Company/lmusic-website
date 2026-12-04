@@ -24,11 +24,11 @@ const files = [];
   }
 })(dist);
 const rel = (f) => path.relative(dist, f);
-const ANALYTICS_TOOLS = /google analytics|\bclarity\b|microsoft|\bgtag\b|tag manager/i;
+const ANALYTICS_TOOLS = /google analytics|\bclarity\b|microsoft|\bgtag\b|tag manager|vercel/i;
 
 for (const file of files.filter((f) => /\.(md|txt)$/.test(f))) {
   const hit = fs.readFileSync(file, 'utf8').match(ANALYTICS_TOOLS);
-  if (hit) add(rel(file), `names an analytics tool ("${hit[0]}")`);
+  if (hit) add(rel(file), `names a tool or service the site runs on ("${hit[0]}")`);
 }
 
 for (const file of files.filter((f) => /\.(html|txt|xml|md|json|webmanifest|js|css)$/.test(f))) {
@@ -71,9 +71,9 @@ for (const file of pages) {
   const visible = html.replace(/<(script|style)[\s\S]*?<\/\1>/g, ' ').replace(/<[^>]+>/g, ' ');
   const raw = visible.match(/\{\{\w+\}\}/);
   if (raw) add(name, `unfilled placeholder ${raw[0]}`);
-  // The site says it uses analytics but never names the tools (owner's decision, 2026-12-04).
+  // The site never names the analytics tools or its host (owner's decision, 2026-12-04).
   const tool = visible.match(ANALYTICS_TOOLS);
-  if (tool) add(name, `names an analytics tool ("${tool[0]}")`);
+  if (tool) add(name, `names a tool or service the site runs on ("${tool[0]}")`);
   for (const m of html.matchAll(/<img\b[^>]*>/g)) if (!/\balt=/.test(m[0])) add(name, '<img> without alt');
   for (const m of html.matchAll(/href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
     if (m[1].startsWith('/_astro/')) continue;

@@ -401,7 +401,7 @@
     "siteTitle": "Hva samler dette nettstedet inn?",
     "siteNone": [
       "Dette nettstedet er et sett med statiske sider. Det setter ingen informasjonskapsler, har ingen analyse- eller reklameskript og laster ingen skrifter eller skript fra tredjeparter. Valget ditt mellom lyst og mørkt lagres i nettleserens lokale lagring og forlater den aldri. Lyddemoen lages i nettleseren din og laster ikke ned noe.",
-      "Nettstedet ligger hos Vercel, som fører vanlige serverlogger (IP-adresse, tidspunkt, forespurt side) for å drive og beskytte tjenesten. Nedlastingsknappen lenker til en fil på GitHub, som har sin egen personvernerklæring."
+      "Som for alle nettsteder fører serveren som har dette nettstedet, vanlige logger (IP-adresse, tidspunkt, forespurt side) for å drive og beskytte tjenesten. Nedlastingsknappen lenker til en fil hos den offentlige kodetjenesten der LMusic publiseres, som har sin egen personvernerklæring."
     ],
     "siteOther": "Alt annet blir i nettleseren din. Valget ditt mellom lyst og mørkt og valget ditt om informasjonskapsler lagres i lokal lagring og forlater den aldri. Lyddemoen lages i nettleseren din og laster ikke ned noe.",
     "siteAnalytics": [

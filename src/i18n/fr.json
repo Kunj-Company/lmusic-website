@@ -401,7 +401,7 @@
     "siteTitle": "Que collecte ce site ?",
     "siteNone": [
       "Ce site est un ensemble de pages statiques. Il ne dépose aucun cookie, n'a aucun script d'analyse ou de publicité et ne charge aucune police ni aucun script tiers. Votre choix du thème clair ou sombre est enregistré dans le stockage local de votre navigateur et n'en sort jamais. La démo sonore est générée dans votre navigateur et ne télécharge rien.",
-      "Le site est hébergé par Vercel, qui conserve des journaux de serveur standards (adresse IP, heure, page demandée) pour faire fonctionner et protéger le service. Le bouton de téléchargement pointe vers un fichier hébergé sur GitHub, qui a sa propre déclaration de confidentialité."
+      "Comme tout site web, le serveur qui héberge ce site conserve des journaux standards (adresse IP, heure, page demandée) pour faire fonctionner et protéger le service. Le bouton de téléchargement pointe vers un fichier sur l'hébergeur de code public où LMusic est publié, qui a sa propre déclaration de confidentialité."
     ],
     "siteOther": "Tout le reste reste dans votre navigateur. Votre choix du thème clair ou sombre et votre choix sur les cookies sont enregistrés dans le stockage local et n'en sortent jamais. La démo sonore est générée dans votre navigateur et ne télécharge rien.",
     "siteAnalytics": [

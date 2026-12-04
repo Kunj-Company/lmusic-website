@@ -401,7 +401,7 @@
     "siteTitle": "What does this website collect?",
     "siteNone": [
       "This site is a set of static pages. It sets no cookies, has no analytics or advertising scripts and loads no third-party fonts or scripts. Your light or dark choice is saved in your browser's local storage and never leaves it. The sound demo is generated in your browser and downloads nothing.",
-      "The site is hosted by Vercel, which keeps standard server logs (IP address, time, page requested) to run and protect the service. The download button links to a file on GitHub, which has its own privacy statement."
+      "Like every website, the server that hosts this site keeps standard logs (IP address, time, page requested) to run and protect the service. The download button links to a file on the public code host where LMusic is published, which has its own privacy statement."
     ],
     "siteOther": "Everything else stays in your browser. Your light or dark choice and your cookie choice are saved in local storage and never leave it. The sound demo is generated in your browser and downloads nothing.",
     "siteAnalytics": [
